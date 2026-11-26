@@ -1,0 +1,4 @@
+# Testbilder und Test-ZIPs
+tests/*.png
+tests/*.zip
+__pycache__/

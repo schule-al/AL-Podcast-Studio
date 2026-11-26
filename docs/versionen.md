@@ -1,0 +1,60 @@
+# Podcast-App: Versionen und Entwicklungsstand
+
+Stand: 26.11.2026 · aktuelle Version: **Alpha 0.19**
+
+## Zwei Varianten – ein Programm
+Es gibt **einen gemeinsamen Programmcode**. Die beiden Varianten unterscheiden sich nur im Marken-Block (Name, Logo, angebotene Themes). Alles andere ist Byte für Byte identisch (wird beim Bauen automatisch geprüft). Details: `docs/code-aufbau.md`.
+
+**Bis zur Beta pausiert (Entscheid 25.11.2026):** Während der Alpha wird nur die AL-Version gebaut, getestet und ausgeliefert. Die Schweiz-Version (`brands/pausiert/ch.json`) wird erst beim Beta-Start bzw. vor dem Release wieder gebaut und getestet. Das spart Rechenaufwand; der Code bleibt trotzdem für beide gleich.
+
+| | AL-Podcast-Studio (Schule Altstetterstrasse) | Podcast-Studio (ganze Schweiz) – pausiert |
+|---|---|---|
+| Datei | AL-Podcast-Studio.html | Podcast-Studio-Schweiz.html |
+| Name | AL-Podcast-Studio | Podcast-Studio |
+| Logo | R1: Schulhaus im Mikrofon mit kleinen Funkwellen am Turm (blau/schwarz/weiss) | gelber Kreis, schwarzes Mikrofon, rote Lampe |
+| Themes | Standard, Altstetten, Hoher Kontrast | Standard, Hoher Kontrast |
+
+Projekte als ZIP lassen sich in beiden Varianten öffnen.
+
+## GitHub
+- Repository: `mrprimeminister6/AL-Podcast-Studio` (privat), seit Alpha 0.19 (26.11.2026) mit Code, fertiger Datei, Changelog und Doku.
+- Jede neue Version wird dort hochgeladen (Code in `src/`, fertige Datei in `dist/`, Changelog, diese Übersicht).
+- Ob die App veröffentlicht wird (Repository öffentlich, Download-Seite), besprechen wir beim Beta-Start.
+
+## Beim Beta-Start (Checkliste)
+- **Mit Nic besprechen, ob und wie die App veröffentlicht wird.**
+- Schweiz-Version wieder aktivieren, bauen, testen und ebenfalls auf GitHub hochladen.
+
+## Zielgeräte
+- **Hauptziel: Tablets/Laptops mit HD-Auflösung (1280×720, 1366×768) und eine Grösse darunter (1024×768)**, Windows, Edge und Chrome. Jedes Kind hat ein eigenes Gerät.
+- Layout wird bei jeder Version automatisch geprüft für: 1920×1080, 1366×768, 1280×720, 1280×800, 1024×768 (keine seitliche Scrollleiste, Kopfzeile einzeilig, Aufnahme-Knopf ohne Scrollen sichtbar, Fenster-Knöpfe erreichbar).
+- Safari/iPhone/iPad: nur Sonderregeln, die ausschliesslich in Safari gelten; das normale Layout bleibt für die Tablets ausgelegt.
+- Synchronisation über OneDrive (kein Google Drive).
+- Mac und Chromebook: noch nicht getestet (siehe Offene Punkte).
+
+## Versionen
+Was sich in jeder Version geändert hat, steht kurz im Changelog: `CHANGELOG.md` (dieselbe Liste in der App unter ⚙ Einstellungen › «Was ist neu?»).
+
+## Dateinamen
+Alles, was gespeichert wird (ZIP, fertige WAV, WAV im ZIP), heisst «Projektname_JJJJ-MM-TT_HH-MM» – Projektname zuerst, Datum und Uhrzeit am Schluss.
+
+## Klang-Grundsatz
+Die App ist für Podcasts, keine Spass-Show: Stimm-Effekte bleiben dezent und angenehm (Studio-Klang, Raumklang, Sanftes Echo, Telefon), Stimmhöhe nur leicht (−4 bis +4 Halbtöne). Jingles sind kurze, angenehme Melodien, nach Themen sortiert (Allgemein, Jazz & Melodie, Wissen & News, Natur, Gaming), Lautstärke automatisch angeglichen.
+
+**Loops (ab 0.18):** One-Shots (Intros, Outros, Akzente, alles mit Spannungsbogen) bleiben wie sie sind. Gleichmässige Melodien und Klangteppiche sind nahtlose Loops: Retro-Melodie, Sanfte Melodie, Jazz-Groove, Nachrichten-Hintergrund, Vogelgezwitscher, Bach, Wald, Regen. Beim Schneiden: + 1 Runde / − 1 Runde / «Bis zum Ende von Spur 1», Ausblenden ist standardmässig an.
+
+## Arbeitsweise
+- Jede ausgelieferte Version bekommt die nächste Nummer (Alpha 0.20, 0.21 …) und einen kurzen Changelog-Eintrag (Neu / Geändert / Behoben) – im Projekt, in der App und auf GitHub. Changelog insgesamt höchstens etwa 100 Zeilen.
+- Während der Alpha: nur die AL-Version bauen und mit den automatischen Tests prüfen (Funktionen, Bildschirmgrössen, Safari-Fenster, Jingles/Klang, Loops, Dateinamen). Ab Beta wieder beide Varianten. Die Benutzeroberfläche nur ab und zu von Hand kontrollieren.
+- Im gemeinsamen Code keine Markennamen fest einbauen (das Build-Skript prüft das).
+- Änderungen für einzelne Browser (z.B. Safari) nur gezielt für diesen Browser – nie auf Kosten der Tablets.
+- Ab und zu bei Nic nachfragen: Konnte das Programm schon im Unterricht gebraucht werden? Sind wir bereit für die Beta?
+
+## Offene Punkte
+- Beta-Start: siehe Checkliste oben (Veröffentlichung, Schweiz-Version).
+- Test auf Mac und Chromebook (Aufnahme + Speicherordner) – Test-Checkliste erstellen.
+- Option: Version im Internet (installierbare Web-App) statt HTML-Datei.
+- Testen auf einem Schul-Gerät: Funktioniert «Ordner wählen», wenn die App als Datei per Doppelklick geöffnet wird? Bietet Edge/Chrome «Bei jedem Besuch erlauben» an?
+- Auf Tablets mit Touch testen: Ziehen von Bausteinen und Teilen in der Zeitleiste mit dem Finger (die Knöpfe +1/+2 und «früher/später» funktionieren in jedem Fall).
+- Neue Jingles, Loops und Stimm-Klänge von Ohr prüfen (bisher nur technisch gemessen).
+- Tutorialvideos zeigen noch einen älteren Stand (vor Alpha 0.4) und den alten Namen.
