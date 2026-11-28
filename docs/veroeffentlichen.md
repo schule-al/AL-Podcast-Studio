@@ -11,10 +11,11 @@ Mit einem kostenlosen GitHub-Konto funktioniert GitHub Pages nur bei **öffentli
 - `.nojekyll` – GitHub liefert alle Dateien unverändert aus.
 - `docs/bilder/` – Bildschirmfotos (1366×768) für Startseite und README.
 - README mit beiden Adressen und Bildern.
+- `LICENSE`: CC BY-NC 4.0 (frei nutzbar für Schulen, nicht kommerziell, Herkunft nennen).
 - Geprüft: keine E-Mail-Adressen, Namen von Kindern oder anderen persönlichen Daten im Code; die Git-Geschichte enthält nur Programm-Dateien und Doku.
 
 ## Wenn wir veröffentlichen (ca. 5 Minuten)
-1. Kurz entscheiden: Soll eine Lizenz dazu (z.B. «frei nutzbar für Schulen»)? Ohne Lizenz dürfen andere den Code ansehen, aber rechtlich nicht weiterverwenden.
+1. Lizenz ist entschieden (28.11.2026): «frei nutzbar für Schulen», CC BY-NC 4.0, siehe `LICENSE`. Schullogo und -name sind ausgenommen.
 2. Auf GitHub im Repository: **Settings → General → ganz unten «Danger Zone» → Change visibility → Make public**.
 3. **Settings → Pages**: bei *Source* «Deploy from a branch», Branch `main`, Ordner `/ (root)`, *Save*.
 4. 1–2 Minuten warten, dann https://mrprimeminister6.github.io/AL-Podcast-Studio/ öffnen und testen: Startseite, «App öffnen», Mikrofon-Freigabe, Aufnahme, ZIP speichern.

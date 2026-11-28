@@ -51,3 +51,6 @@ python3 tests/mobile.py   # Safari/iPhone-Fenster
 ```
 
 Mehr zum Aufbau: [docs/code-aufbau.md](docs/code-aufbau.md) · Stand und offene Punkte: [docs/versionen.md](docs/versionen.md) · Veröffentlichen: [docs/veroeffentlichen.md](docs/veroeffentlichen.md)
+
+## Lizenz
+**Frei nutzbar für Schulen:** [CC BY-NC 4.0](LICENSE). Nutzen, weitergeben und anpassen ist erlaubt, wenn die Herkunft genannt wird und die App nicht kommerziell verwendet wird. Name und Logo des Schulhauses Altstetterstrasse sind davon ausgenommen.
