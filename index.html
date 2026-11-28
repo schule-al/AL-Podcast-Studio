@@ -3,13 +3,174 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>AL-Podcast-Studio</title>
-<meta http-equiv="refresh" content="0; url=dist/AL-Podcast-Studio.html">
-<link rel="canonical" href="dist/AL-Podcast-Studio.html">
-<script>location.replace("dist/AL-Podcast-Studio.html" + location.search + location.hash);</script>
-<style>body{font-family:system-ui,sans-serif;display:grid;place-items:center;min-height:90vh;color:#333}a{color:#0a66c2}</style>
+<title>AL-Podcast-Studio – Podcasts planen, aufnehmen und schneiden</title>
+<meta name="description" content="Eine einfache Podcast-App für Schulkinder. Läuft im Browser, ohne Installation. Entwickelt am Schulhaus Altstetterstrasse, Zürich.">
+<meta property="og:title" content="AL-Podcast-Studio">
+<meta property="og:description" content="Eine einfache Podcast-App für Schulkinder: planen, aufnehmen, schneiden – direkt im Browser.">
+<meta property="og:image" content="https://mrprimeminister6.github.io/AL-Podcast-Studio/docs/bilder/start.png">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%20250%20250%22%3E%3Ccircle%20cx%3D%22125%22%20cy%3D%22125%22%20r%3D%22118%22%20fill%3D%22%231f4fa6%22/%3E%3Crect%20x%3D%2268%22%20y%3D%2222%22%20width%3D%22114%22%20height%3D%22160%22%20rx%3D%2257%22%20fill%3D%22%23111318%22/%3E%3Crect%20x%3D%2277%22%20y%3D%2231%22%20width%3D%2296%22%20height%3D%22142%22%20rx%3D%2248%22%20fill%3D%22%23fff%22/%3E%3CclipPath%20id%3D%22lp-clip%22%3E%3Crect%20x%3D%2277%22%20y%3D%2231%22%20width%3D%2296%22%20height%3D%22142%22%20rx%3D%2248%22/%3E%3C/clipPath%3E%3Cg%20clip-path%3D%22url%28%23lp-clip%29%22%3E%3Csvg%20x%3D%2270%22%20y%3D%2260%22%20width%3D%22112%22%20height%3D%22110%22%20viewBox%3D%220%200%20220%20215%22%3E%0A%20%20%20%3Cg%20fill%3D%22%231f4fa6%22%3E%0A%20%20%20%20%3Cpath%20d%3D%22M8%20101H46V123H10Z%22/%3E%3Cpath%20d%3D%22M210%20103L160%20161L170%20167L211%20120Z%22/%3E%0A%20%20%20%20%3Cpath%20d%3D%22M98%20166H152L162%20180H78L90%20172Z%22/%3E%3Cpath%20d%3D%22M107%20182a13%2013%200%200%201%2026%200Z%22/%3E%0A%20%20%20%3C/g%3E%0A%20%20%20%3Cg%20fill%3D%22none%22%20stroke%3D%22%23111318%22%20stroke-width%3D%223.6%22%20stroke-linejoin%3D%22round%22%20stroke-linecap%3D%22round%22%3E%0A%20%20%20%20%3Cpath%20d%3D%22M75%2020V31M75%2031L57%2077M75%2031L90%2075%22/%3E%3Cpath%20d%3D%22M45%2087Q46%2077%2075%2076Q103%2077%20104%2089%22/%3E%0A%20%20%20%20%3Cpath%20d%3D%22M47%2087V183M101%2090V166%22/%3E%3Cpath%20d%3D%22M90%2075L131%2028L208%2097%22/%3E%3Cpath%20d%3D%22M16%20145H46%22/%3E%0A%20%20%20%20%3Cpath%20d%3D%22M78%20180V206M162%20180V197%22/%3E%3Cpath%20d%3D%22M107%20206V182a13%2013%200%200%201%2026%200V206%22/%3E%0A%20%20%20%3C/g%3E%0A%20%20%20%3Cg%20fill%3D%22%23111318%22%3E%0A%20%20%20%20%3Crect%20x%3D%2252%22%20y%3D%2285%22%20width%3D%226%22%20height%3D%2212%22%20rx%3D%221%22/%3E%3Crect%20x%3D%2266%22%20y%3D%2284%22%20width%3D%229%22%20height%3D%2212%22%20rx%3D%221%22/%3E%3Crect%20x%3D%2288%22%20y%3D%2285%22%20width%3D%226%22%20height%3D%2212%22%20rx%3D%221%22/%3E%0A%20%20%20%20%3Crect%20x%3D%2252%22%20y%3D%22111%22%20width%3D%226%22%20height%3D%2214%22%20rx%3D%221%22/%3E%3Crect%20x%3D%2266%22%20y%3D%22110%22%20width%3D%229%22%20height%3D%2214%22%20rx%3D%221%22/%3E%3Crect%20x%3D%2288%22%20y%3D%22111%22%20width%3D%226%22%20height%3D%2214%22%20rx%3D%221%22/%3E%0A%20%20%20%20%3Crect%20x%3D%2252%22%20y%3D%22143%22%20width%3D%226%22%20height%3D%2215%22%20rx%3D%221%22/%3E%3Crect%20x%3D%2266%22%20y%3D%22142%22%20width%3D%229%22%20height%3D%2215%22%20rx%3D%221%22/%3E%3Crect%20x%3D%2288%22%20y%3D%22143%22%20width%3D%226%22%20height%3D%2215%22%20rx%3D%221%22/%3E%0A%20%20%20%20%3Cpath%20d%3D%22M116%2080v-6a3.5%203.5%200%200%201%207%200v6z%22/%3E%3Cpath%20d%3D%22M137%2080v-6a3.5%203.5%200%200%201%207%200v6z%22/%3E%0A%20%20%20%20%3Cpath%20d%3D%22M103%20104v-7a5%205%200%200%201%2010%200v7z%22/%3E%3Cpath%20d%3D%22M125%20104v-7a5%205%200%200%201%2010%200v7z%22/%3E%3Cpath%20d%3D%22M148%20104v-7a5%205%200%200%201%2010%200v7z%22/%3E%0A%20%20%20%20%3Crect%20x%3D%22103%22%20y%3D%22118%22%20width%3D%2210%22%20height%3D%2213%22%20rx%3D%221%22/%3E%3Crect%20x%3D%22125%22%20y%3D%22118%22%20width%3D%2210%22%20height%3D%2213%22%20rx%3D%221%22/%3E%3Crect%20x%3D%22148%22%20y%3D%22118%22%20width%3D%2210%22%20height%3D%2213%22%20rx%3D%221%22/%3E%0A%20%20%20%20%3Crect%20x%3D%22103%22%20y%3D%22148%22%20width%3D%2210%22%20height%3D%2213%22%20rx%3D%221%22/%3E%3Crect%20x%3D%22125%22%20y%3D%22148%22%20width%3D%2210%22%20height%3D%2213%22%20rx%3D%221%22/%3E%3Crect%20x%3D%22148%22%20y%3D%22148%22%20width%3D%2210%22%20height%3D%2213%22%20rx%3D%221%22/%3E%0A%20%20%20%20%3Crect%20x%3D%2262%22%20y%3D%22185%22%20width%3D%2210%22%20height%3D%229%22%20rx%3D%221%22/%3E%0A%20%20%20%3C/g%3E%0A%20%20%20%3Cpath%20stroke%3D%22%23fff%22%20stroke-width%3D%221.2%22%20d%3D%22M108%20118v13M130%20118v13M153%20118v13M108%20148v13M130%20148v13M153%20148v13M70.5%2084v12M70.5%20110v14M70.5%20142v15M103%20124.5h10M125%20124.5h10M148%20124.5h10M103%20154.5h10M125%20154.5h10M148%20154.5h10%22/%3E%0A%20%20%3C/svg%3E%3Cpath%20d%3D%22M113.0%2065.9A6.5%206.5%200%200%201%20113.0%2074.6%22%20fill%3D%22none%22%20stroke%3D%22%231f4fa6%22%20stroke-width%3D%222.8%22%20stroke-linecap%3D%22round%22/%3E%3Cpath%20d%3D%22M103.4%2074.6A6.5%206.5%200%200%201%20103.4%2065.9%22%20fill%3D%22none%22%20stroke%3D%22%231f4fa6%22%20stroke-width%3D%222.8%22%20stroke-linecap%3D%22round%22/%3E%3Cpath%20d%3D%22M116.4%2062.9A11%2011%200%200%201%20116.4%2077.6%22%20fill%3D%22none%22%20stroke%3D%22%231f4fa6%22%20stroke-width%3D%222.8%22%20stroke-linecap%3D%22round%22/%3E%3Cpath%20d%3D%22M100.0%2077.6A11%2011%200%200%201%20100.0%2062.9%22%20fill%3D%22none%22%20stroke%3D%22%231f4fa6%22%20stroke-width%3D%222.8%22%20stroke-linecap%3D%22round%22/%3E%3Cpath%20d%3D%22M119.7%2059.9A15.5%2015.5%200%200%201%20119.7%2080.6%22%20fill%3D%22none%22%20stroke%3D%22%231f4fa6%22%20stroke-width%3D%222.8%22%20stroke-linecap%3D%22round%22/%3E%3Cpath%20d%3D%22M96.7%2080.6A15.5%2015.5%200%200%201%2096.7%2059.9%22%20fill%3D%22none%22%20stroke%3D%22%231f4fa6%22%20stroke-width%3D%222.8%22%20stroke-linecap%3D%22round%22/%3E%3Ccircle%20cx%3D%22108.2%22%20cy%3D%2270.2%22%20r%3D%223.2%22%20fill%3D%22%231f4fa6%22/%3E%3C/g%3E%3Cpath%20d%3D%22M48%20128a77%2077%200%200%200%20154%200%22%20fill%3D%22none%22%20stroke%3D%22%23fff%22%20stroke-width%3D%2212%22%20stroke-linecap%3D%22round%22/%3E%3Crect%20x%3D%22118%22%20y%3D%22204%22%20width%3D%2214%22%20height%3D%2220%22%20fill%3D%22%23fff%22/%3E%3Crect%20x%3D%2288%22%20y%3D%22221%22%20width%3D%2274%22%20height%3D%2212%22%20rx%3D%226%22%20fill%3D%22%23fff%22/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#fff8ec;--ink:#231c33;--soft:#6b6380;--line:#ece3d3;--plan:#2f6fdf;--plan-l:#e3edff;--rec:#e2373f;--rec-l:#ffe3e3;--cut:#16935f;--cut-l:#dcf5ea;--yellow:#ffd23f}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+h1,h2,h3,.btn{font-family:Fredoka,system-ui,sans-serif;font-weight:600;letter-spacing:-.01em}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--plan);outline-offset:3px;border-radius:6px}
+.wrap{max-width:1080px;margin:0 auto;padding:0 24px}
+
+/* Studio-Band */
+.studio{background:var(--ink);color:#fff;padding:56px 0 64px}
+.studio .wrap{display:grid;grid-template-columns:auto 1fr;gap:40px;align-items:center}
+.logo{width:168px;height:168px;display:block}
+.onair{display:inline-flex;align-items:center;gap:8px;font:600 14px/1 Fredoka,system-ui;letter-spacing:.06em;color:#ffb3b6;border:2px solid #5a2830;border-radius:8px;padding:6px 10px;margin-bottom:14px}
+.onair i{width:10px;height:10px;border-radius:50%;background:var(--rec);box-shadow:0 0 10px 2px rgba(226,55,63,.8)}
+h1{font-size:clamp(40px,6vw,64px);line-height:1.02;margin:0 0 12px}
+.lead{font-size:20px;color:#d9d3e6;margin:0 0 28px;max-width:34em}
+.actions{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.btn{display:inline-flex;align-items:center;gap:10px;font-size:20px;text-decoration:none;border-radius:14px;padding:14px 24px;border:2px solid transparent}
+.btn.primary{background:var(--yellow);color:var(--ink)}
+.btn.primary:hover{background:#ffdf6e}
+.btn.ghost{border-color:#4a4160;color:#fff}
+.btn.ghost:hover{border-color:#8a80a3}
+.meta{margin-top:18px;font-size:15px;color:#a9a1bd}
+.meta a{color:#d9d3e6}
+
+/* Schritte */
+.steps{padding:72px 0 24px}
+.steps>.wrap>h2{font-size:34px;margin:0 0 8px}
+.steps>.wrap>p{color:var(--soft);margin:0 0 48px;max-width:40em}
+.step{display:grid;grid-template-columns:5fr 7fr;gap:40px;align-items:center;margin-bottom:72px}
+.step:nth-child(even) .txt{order:2}
+.num{display:inline-grid;place-items:center;width:44px;height:44px;border-radius:50%;color:#fff;font:600 22px/1 Fredoka,system-ui;margin-bottom:12px}
+.step h3{font-size:30px;margin:0 0 10px}
+.step p{margin:0 0 10px;max-width:30em}
+.step ul{margin:0;padding-left:1.2em;color:var(--soft)}
+.shot{border-radius:16px;padding:10px;margin:0}
+.shot img{display:block;width:100%;height:auto;border-radius:10px;border:1px solid rgba(0,0,0,.08)}
+.plan .num{background:var(--plan)}.plan .shot{background:var(--plan-l)}
+.rec .num{background:var(--rec)}.rec .shot{background:var(--rec-l)}
+.cut .num{background:var(--cut)}.cut .shot{background:var(--cut-l)}
+
+/* Gut zu wissen */
+.know{border-top:2px solid var(--line);padding:56px 0 64px}
+.know h2{font-size:30px;margin:0 0 24px}
+.know dl{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:28px 36px;margin:0}
+.know dt{font-weight:700;margin-bottom:4px}
+.know dd{margin:0;color:var(--soft)}
+footer{padding:28px 0 40px;color:var(--soft);font-size:15px;border-top:2px solid var(--line)}
+footer .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between}
+
+@media (max-width:760px){
+ .studio{padding:40px 0 48px}
+ .studio .wrap{grid-template-columns:1fr;gap:20px}
+ .logo{width:112px;height:112px}
+ .step{grid-template-columns:1fr;gap:20px;margin-bottom:56px}
+ .step:nth-child(even) .txt{order:0}
+}
+</style>
 </head>
 <body>
-<p>AL-Podcast-Studio wird geöffnet … Falls nichts passiert: <a href="dist/AL-Podcast-Studio.html">hier klicken</a>.</p>
+<header class="studio">
+ <div class="wrap">
+  <div aria-hidden="true"><svg class="logo" viewBox="0 0 250 250"><circle cx="125" cy="125" r="118" fill="#1f4fa6"/><rect x="68" y="22" width="114" height="160" rx="57" fill="#111318"/><rect x="77" y="31" width="96" height="142" rx="48" fill="#fff"/><clipPath id="lp-clip"><rect x="77" y="31" width="96" height="142" rx="48"/></clipPath><g clip-path="url(#lp-clip)"><svg x="70" y="60" width="112" height="110" viewBox="0 0 220 215">
+   <g fill="#1f4fa6">
+    <path d="M8 101H46V123H10Z"/><path d="M210 103L160 161L170 167L211 120Z"/>
+    <path d="M98 166H152L162 180H78L90 172Z"/><path d="M107 182a13 13 0 0 1 26 0Z"/>
+   </g>
+   <g fill="none" stroke="#111318" stroke-width="3.6" stroke-linejoin="round" stroke-linecap="round">
+    <path d="M75 20V31M75 31L57 77M75 31L90 75"/><path d="M45 87Q46 77 75 76Q103 77 104 89"/>
+    <path d="M47 87V183M101 90V166"/><path d="M90 75L131 28L208 97"/><path d="M16 145H46"/>
+    <path d="M78 180V206M162 180V197"/><path d="M107 206V182a13 13 0 0 1 26 0V206"/>
+   </g>
+   <g fill="#111318">
+    <rect x="52" y="85" width="6" height="12" rx="1"/><rect x="66" y="84" width="9" height="12" rx="1"/><rect x="88" y="85" width="6" height="12" rx="1"/>
+    <rect x="52" y="111" width="6" height="14" rx="1"/><rect x="66" y="110" width="9" height="14" rx="1"/><rect x="88" y="111" width="6" height="14" rx="1"/>
+    <rect x="52" y="143" width="6" height="15" rx="1"/><rect x="66" y="142" width="9" height="15" rx="1"/><rect x="88" y="143" width="6" height="15" rx="1"/>
+    <path d="M116 80v-6a3.5 3.5 0 0 1 7 0v6z"/><path d="M137 80v-6a3.5 3.5 0 0 1 7 0v6z"/>
+    <path d="M103 104v-7a5 5 0 0 1 10 0v7z"/><path d="M125 104v-7a5 5 0 0 1 10 0v7z"/><path d="M148 104v-7a5 5 0 0 1 10 0v7z"/>
+    <rect x="103" y="118" width="10" height="13" rx="1"/><rect x="125" y="118" width="10" height="13" rx="1"/><rect x="148" y="118" width="10" height="13" rx="1"/>
+    <rect x="103" y="148" width="10" height="13" rx="1"/><rect x="125" y="148" width="10" height="13" rx="1"/><rect x="148" y="148" width="10" height="13" rx="1"/>
+    <rect x="62" y="185" width="10" height="9" rx="1"/>
+   </g>
+   <path stroke="#fff" stroke-width="1.2" d="M108 118v13M130 118v13M153 118v13M108 148v13M130 148v13M153 148v13M70.5 84v12M70.5 110v14M70.5 142v15M103 124.5h10M125 124.5h10M148 124.5h10M103 154.5h10M125 154.5h10M148 154.5h10"/>
+  </svg><path d="M113.0 65.9A6.5 6.5 0 0 1 113.0 74.6" fill="none" stroke="#1f4fa6" stroke-width="2.8" stroke-linecap="round"/><path d="M103.4 74.6A6.5 6.5 0 0 1 103.4 65.9" fill="none" stroke="#1f4fa6" stroke-width="2.8" stroke-linecap="round"/><path d="M116.4 62.9A11 11 0 0 1 116.4 77.6" fill="none" stroke="#1f4fa6" stroke-width="2.8" stroke-linecap="round"/><path d="M100.0 77.6A11 11 0 0 1 100.0 62.9" fill="none" stroke="#1f4fa6" stroke-width="2.8" stroke-linecap="round"/><path d="M119.7 59.9A15.5 15.5 0 0 1 119.7 80.6" fill="none" stroke="#1f4fa6" stroke-width="2.8" stroke-linecap="round"/><path d="M96.7 80.6A15.5 15.5 0 0 1 96.7 59.9" fill="none" stroke="#1f4fa6" stroke-width="2.8" stroke-linecap="round"/><circle cx="108.2" cy="70.2" r="3.2" fill="#1f4fa6"/></g><path d="M48 128a77 77 0 0 0 154 0" fill="none" stroke="#fff" stroke-width="12" stroke-linecap="round"/><rect x="118" y="204" width="14" height="20" fill="#fff"/><rect x="88" y="221" width="74" height="12" rx="6" fill="#fff"/></svg></div>
+  <div>
+   <div class="onair"><i></i>ON AIR</div>
+   <h1>AL-Podcast-Studio</h1>
+   <p class="lead">Plant, nehmt auf und schneidet euren eigenen Podcast. Läuft direkt im Browser, ohne Installation und ohne Konto.</p>
+   <div class="actions">
+    <a class="btn primary" href="dist/AL-Podcast-Studio.html">▶ App öffnen</a>
+    <a class="btn ghost" href="dist/AL-Podcast-Studio.html" download="AL-Podcast-Studio.html">Herunterladen</a>
+   </div>
+   <p class="meta"><span id="ver">Alpha-Version</span> · für Chrome und Edge · <a href="https://github.com/mrprimeminister6/AL-Podcast-Studio/blob/main/CHANGELOG.md">Was ist neu?</a></p>
+  </div>
+ </div>
+</header>
+
+<main>
+<section class="steps">
+ <div class="wrap">
+  <h2>In drei Schritten zum Podcast</h2>
+  <p>Oben in der App sind die drei Schritte immer sichtbar. Ihr könnt jederzeit zurückspringen und etwas ändern.</p>
+
+  <article class="step plan">
+   <div class="txt">
+    <span class="num">1</span>
+    <h3>Planen</h3>
+    <p>Worum geht es, wer spricht, in welcher Reihenfolge? Der Ablauf wird später beim Aufnehmen zum Spickzettel.</p>
+    <ul><li>Thema, Team und Ablauf in Abschnitten</li><li>Eigene Dateien anhängen</li></ul>
+   </div>
+   <figure class="shot"><img src="docs/bilder/planen.png" alt="Schritt Planen: Felder für Name, Thema und Team, rechts der Ablauf mit Abschnitten wie Begrüssung und Thema vorstellen" width="1366" height="768" loading="lazy"></figure>
+  </article>
+
+  <article class="step rec">
+   <div class="txt">
+    <span class="num">2</span>
+    <h3>Aufnehmen</h3>
+    <p>Zuerst die Einstellungen prüfen, dann ab ins Aufnahme-Studio: Abschnitt wählen, Stichworte lesen, Aufnahme starten.</p>
+    <ul><li>Timer zeigt die geplante Zeit</li><li>Dezente Stimm-Klänge, Stimmhöhe</li><li>Mithören nur mit Headset</li></ul>
+   </div>
+   <figure class="shot"><img src="docs/bilder/aufnehmen.png" alt="Aufnahme-Studio: links der Ablauf, rechts Timer, Stichworte und der rote Knopf Aufnahme starten" width="1366" height="768" loading="lazy"></figure>
+  </article>
+
+  <article class="step cut">
+   <div class="txt">
+    <span class="num">3</span>
+    <h3>Schneiden</h3>
+    <p>Aufnahmen in die Zeitleiste ziehen, kürzen und mit Jingles oder Hintergrundmusik ergänzen. Am Schluss entsteht eine fertige WAV-Datei.</p>
+    <ul><li>Zwei Spuren: Sprache und Musik</li><li>Jingles nach Themen, Loops</li><li>Rückgängig und Wiederholen</li></ul>
+   </div>
+   <figure class="shot"><img src="docs/bilder/schneiden.png" alt="Schneiden: Zeitleiste mit zwei Spuren, oben Intro-Fanfare und Outro, unten der Loop Vogelgezwitscher" width="1366" height="768" loading="lazy"></figure>
+  </article>
+ </div>
+</section>
+
+<section class="know">
+ <div class="wrap">
+  <h2>Gut zu wissen</h2>
+  <dl>
+   <div><dt>Browser</dt><dd>Am besten Chrome oder Edge auf einem Laptop oder Tablet.</dd></div>
+   <div><dt>Headset</dt><dd>Zum Mithören beim Aufnehmen braucht es Kopfhörer, sonst pfeift es.</dd></div>
+   <div><dt>Speichern</dt><dd>Projekte bleiben auf eurem Gerät. Am Ende der Lektion als ZIP-Datei speichern, zum Beispiel in OneDrive.</dd></div>
+   <div><dt>Ohne Internet</dt><dd>Wer die Datei herunterlädt, kann sie per Doppelklick öffnen und auch offline arbeiten.</dd></div>
+  </dl>
+ </div>
+</section>
+</main>
+
+<footer>
+ <div class="wrap">
+  <span>Entwickelt mit Claude am Schulhaus Altstetterstrasse, Zürich</span>
+  <a href="https://github.com/mrprimeminister6/AL-Podcast-Studio">Code auf GitHub</a>
+ </div>
+</footer>
+<script>
+// Versionsnummer aus CHANGELOG.md lesen, damit diese Seite nie von Hand angepasst werden muss
+fetch('CHANGELOG.md').then(r=>r.ok?r.text():'').then(t=>{const m=t.match(/^##\s+((?:Alpha|Beta|Version)\s+[\d.]+)/m);if(m)document.getElementById('ver').textContent=m[1]}).catch(()=>{});
+</script>
 </body>
 </html>

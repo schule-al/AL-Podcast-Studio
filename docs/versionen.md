@@ -19,7 +19,8 @@ Projekte als ZIP lassen sich in beiden Varianten öffnen.
 ## GitHub
 - Repository: `mrprimeminister6/AL-Podcast-Studio` (privat), seit Alpha 0.19 (26.11.2026) mit Code, fertiger Datei, Changelog und Doku.
 - Jede neue Version wird dort hochgeladen (Code in `src/`, fertige Datei in `dist/`, Changelog, diese Übersicht).
-- Ob die App veröffentlicht wird (Repository öffentlich, Download-Seite), besprechen wir beim Beta-Start.
+- Startseite für GitHub Pages ist bereit (28.11.2026): `index.html` mit Bildern, «App öffnen» und «Herunterladen». Online erst, wenn das Repository öffentlich ist (kostenloses Konto). Schritte: `docs/veroeffentlichen.md`.
+- Ob die App veröffentlicht wird, besprechen wir beim Beta-Start.
 
 ## Beim Beta-Start (Checkliste)
 - **Mit Nic besprechen, ob und wie die App veröffentlicht wird.**

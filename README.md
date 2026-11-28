@@ -12,11 +12,20 @@ Gespeichert wird als ZIP-Datei («Projektname_JJJJ-MM-TT_HH-MM.zip»), auf Wunsc
 
 ## Online öffnen (GitHub Pages)
 
-Sobald GitHub Pages eingeschaltet ist, läuft die App direkt im Browser unter:
+![Startseite des AL-Podcast-Studio](docs/bilder/start.png)
 
-**https://mrprimeminister6.github.io/AL-Podcast-Studio/**
+Sobald das Repository öffentlich und GitHub Pages eingeschaltet ist, gibt es zwei Adressen:
 
-Einschalten: im Repo auf *Settings → Pages*, bei *Source* «Deploy from a branch» wählen, Branch `main` und Ordner `/ (root)`, dann *Save*. Die Seite `index.html` im Hauptordner leitet direkt zur App weiter. Die Datei `.nojekyll` sorgt dafür, dass GitHub die Dateien unverändert ausliefert.
+| Für wen | Adresse |
+|---|---|
+| Startseite (Lehrpersonen, Eltern) – mit Bildern, «App öffnen» und «Herunterladen» | https://mrprimeminister6.github.io/AL-Podcast-Studio/ |
+| Direkt zur App (z.B. für die Kinder) | https://mrprimeminister6.github.io/AL-Podcast-Studio/dist/AL-Podcast-Studio.html |
+
+Die Startseite (`index.html`) liest die Versionsnummer selbst aus `CHANGELOG.md` – sie muss bei neuen Versionen nicht angepasst werden. Die Datei `.nojekyll` sorgt dafür, dass GitHub alles unverändert ausliefert. Schritte zum Einschalten: [docs/veroeffentlichen.md](docs/veroeffentlichen.md).
+
+| Planen | Aufnehmen | Schneiden |
+|---|---|---|
+| ![Planen](docs/bilder/planen.png) | ![Aufnehmen](docs/bilder/aufnehmen.png) | ![Schneiden](docs/bilder/schneiden.png) |
 
 ## Was die App kann
 - **Planen:** Notizen, Ablauf, eigene Dateien
@@ -41,4 +50,4 @@ python3 tests/loops.py    # Loops
 python3 tests/mobile.py   # Safari/iPhone-Fenster
 ```
 
-Mehr zum Aufbau: [docs/code-aufbau.md](docs/code-aufbau.md) · Stand und offene Punkte: [docs/versionen.md](docs/versionen.md)
+Mehr zum Aufbau: [docs/code-aufbau.md](docs/code-aufbau.md) · Stand und offene Punkte: [docs/versionen.md](docs/versionen.md) · Veröffentlichen: [docs/veroeffentlichen.md](docs/veroeffentlichen.md)
