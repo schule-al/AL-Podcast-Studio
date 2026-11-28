@@ -48,12 +48,12 @@ async def run(b, brand):
     await pg.keyboard.press('Escape')
     # ZIP in den eigenen Ordner
     await pg.click('#btnZip'); await pg.wait_for_timeout(2500)
-    res['zip_im_ordner'] = await ev(r"""(async()=>{const r=await navigator.storage.getDirectory();const d=await r.getDirectoryHandle('Podcasts');for await (const [n,h] of d.entries()){if(/^Smoke_\d{4}-\d{2}-\d{2}_\d{2}-\d{2}\.zip$/.test(n)&&(await h.getFile()).size>1000)return true;}return false;})()""")
+    res['zip_im_ordner'] = await ev(r"""(async()=>{const r=await navigator.storage.getDirectory();const d=await r.getDirectoryHandle('Podcasts');for await (const [n,h] of d.entries()){if(/^Smoke_\d{4}-\d{2}-\d{2}_\d{2}-\d{2}\.alpod$/.test(n)&&(await h.getFile()).size>1000)return true;}return false;})()""")
     # Ordner zurücksetzen -> Download
     await pg.click('.topbar [data-settings]'); await pg.click('#resetDir'); await pg.click('#mBtns button')
     async with pg.expect_download() as d: await pg.click('#btnZip')
-    dl = await d.value; import re as _re; res['zip_download'] = bool(_re.match(r'^Smoke_\d{4}-\d{2}-\d{2}_\d{2}-\d{2}\.zip$', dl.suggested_filename))
-    path = ROOT / 'tests' / ('smoke_' + brand['id'] + '.zip'); await dl.save_as(path)
+    dl = await d.value; import re as _re; res['alpod_download'] = bool(_re.match(r'^Smoke_\d{4}-\d{2}-\d{2}_\d{2}-\d{2}\.alpod$', dl.suggested_filename))
+    path = ROOT / 'tests' / ('smoke_' + brand['id'] + '.alpod'); await dl.save_as(path)
     # WAV-Export: Projektname + Datum am Schluss; auch im ZIP
     await pg.click('.tabs [data-step=cut]'); await pg.wait_for_timeout(300)
     async with pg.expect_download() as dw: await pg.click('#exportWav')
@@ -62,7 +62,13 @@ async def run(b, brand):
     # ZIP wieder öffnen
     await pg.click('#btnHome'); await pg.wait_for_timeout(300)
     await pg.set_input_files('#zipIn', str(path)); await pg.wait_for_timeout(1500)
-    res['zip_oeffnen'] = await ev("__podcast.P&&__podcast.P.recordings.length===1&&__podcast.P.timeline.length===1")
+    res['alpod_oeffnen'] = await ev("__podcast.P&&__podcast.P.recordings.length===1&&__podcast.P.timeline.length===1")
+    # ältere ZIP-Projekte: dieselbe Datei mit Endung .zip muss weiterhin aufgehen
+    import shutil; zp = path.with_suffix('.zip'); shutil.copy(path, zp)
+    await pg.click('#btnHome'); await pg.wait_for_timeout(300)
+    await pg.set_input_files('#zipIn', str(zp)); await pg.wait_for_timeout(1500)
+    res['alte_zip_oeffnen'] = await ev("__podcast.P&&__podcast.P.recordings.length===1")
+    res['dateityp'] = (await pg.get_attribute('#zipIn','accept')).startswith('.alpod')
     res['version'] = await ev("document.querySelector('.credit [data-app-version]').textContent")
     res['js_fehler'] = errs
     await ctx.close()

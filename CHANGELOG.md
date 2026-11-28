@@ -2,6 +2,10 @@
 
 Kurz und für Nutzer: was neu ist, was sich geändert hat, welche bemerkten Fehler behoben wurden. Gilt für beide Varianten (Schulhaus Altstetterstrasse und Schweiz). Dieselbe Liste steht in der App unter ⚙ Einstellungen › «Was ist neu?».
 
+## Alpha 0.20
+- Neu: Eigenes Projekt-Format «.alpod», z.B. «Unser Podcast_2026-11-28_14-30.alpod». Innen weiterhin ein ZIP, aber Windows zeigt die Datei nicht mehr als Ordner an. Ältere ZIP-Projekte lassen sich weiterhin öffnen.
+- Geändert: Der Knopf heisst jetzt «Projekt speichern».
+
 ## Alpha 0.19
 - Geändert: Alle gespeicherten Dateien heissen wie das Projekt, Datum und Uhrzeit am Schluss: ZIP, fertige WAV-Datei und die WAV im ZIP, z.B. «Unser Podcast_2026-11-26_14-30.wav».
 

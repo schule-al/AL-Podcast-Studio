@@ -8,7 +8,7 @@
 <script>window.BRAND=null;</script>
 <!-- BRAND:END -->
 <script>
-window.APP={version:"0.19",stage:"Alpha"};
+window.APP={version:"0.20",stage:"Alpha"};
 (function(){var u=navigator.userAgent,ios=/iPad|iPhone|iPod/.test(u)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1),
  saf=/Safari/.test(u)&&!/Chrome|Chromium|CriOS|Edg|FxiOS|OPR|Android/.test(u);if(ios||saf)document.documentElement.classList.add("is-safari");})();
 (function(){var B=window.BRAND;document.title=B.name;
@@ -532,9 +532,9 @@ html.is-safari.modal-open,html.is-safari.modal-open body{overflow:hidden}
     </section>
     <section class="card">
       <h2>Projekt öffnen</h2>
-      <p>Ihr habt euer Projekt als ZIP-Datei gespeichert? Hier könnt ihr es wieder öffnen und weiterarbeiten.</p>
-      <label class="btn big" style="justify-content:center;margin-top:auto">ZIP-Datei auswählen
-        <input type="file" id="zipIn" accept=".zip,application/zip" hidden>
+      <p>Ihr habt euer Projekt als Projektdatei (.alpod) gespeichert? Hier könnt ihr es wieder öffnen und weiterarbeiten. Ältere ZIP-Dateien gehen auch.</p>
+      <label class="btn big" style="justify-content:center;margin-top:auto">Projektdatei auswählen
+        <input type="file" id="zipIn" accept=".alpod,.zip,application/zip" hidden>
       </label>
     </section>
   </div>
@@ -542,7 +542,7 @@ html.is-safari.modal-open,html.is-safari.modal-open body{overflow:hidden}
   <section class="card">
     <h2>Projekte auf diesem Computer</h2>
     <div id="projList"></div>
-    <p class="hint" style="margin-top:12px">Projekte werden automatisch hier im Browser gespeichert. Das ist praktisch, aber nicht sicher: Speichert euer Projekt am Ende der Lektion immer als ZIP-Datei (Knopf oben rechts im Projekt). Wohin, stellt ihr unter «⚙ Einstellungen» ein.</p>
+    <p class="hint" style="margin-top:12px">Projekte werden automatisch hier im Browser gespeichert. Das ist praktisch, aber nicht sicher: Speichert euer Projekt am Ende der Lektion immer als Projektdatei (Knopf oben rechts im Projekt). Wohin, stellt ihr unter «⚙ Einstellungen» ein.</p>
   </section>
   <p class="hint" id="browserHint"></p>
   <p class="credit">Entwickelt mit Claude am Schulhaus Altstetterstrasse · <span data-app-version></span></p>
@@ -558,7 +558,7 @@ html.is-safari.modal-open,html.is-safari.modal-open body{overflow:hidden}
     <span id="saveState"></span>
     <button data-settings title="Einstellungen" aria-label="Einstellungen">⚙<span class="tl"> Einstellungen</span></button>
     <button class="tutbtn" data-tut="" title="Tutorials" aria-label="Tutorials">▶<span class="tl"> Tutorials</span></button>
-    <button id="btnZip">Als ZIP speichern</button>
+    <button id="btnZip">Projekt speichern</button>
   </header>
   <nav class="tabs" aria-label="Arbeitsschritte">
     <button data-step="plan"><span class="tnum">1</span><span><b>Planen</b><small>Ideen, Ablauf, Dateien</small></span><span class="cnt" id="cntPlan"></span></button>
@@ -805,7 +805,7 @@ html.is-safari.modal-open,html.is-safari.modal-open body{overflow:hidden}
             <p>Hört euch den ganzen Podcast nochmals an. Dann könnt ihr ihn als Audio-Datei speichern.</p>
             <div class="row">
               <button id="exportWav" class="green big">Podcast als WAV-Datei speichern</button>
-              <button id="zip2" class="big">Ganzes Projekt als ZIP speichern</button>
+              <button id="zip2" class="big">Ganzes Projekt speichern (.alpod)</button>
             </div>
           </div>
         </div>
@@ -911,7 +911,7 @@ async function makeZip(entries){
 async function readZip(blob){
   const buf=new Uint8Array(await blob.arrayBuffer()),dv=new DataView(buf.buffer);
   let eo=-1;for(let i=buf.length-22;i>=Math.max(0,buf.length-65557);i--){if(dv.getUint32(i,true)===0x06054b50){eo=i;break;}}
-  if(eo<0)throw new Error('Das ist keine ZIP-Datei.');
+  if(eo<0)throw new Error('Das ist keine Projektdatei (.alpod oder .zip).');
   const n=dv.getUint16(eo+10,true);let p=dv.getUint32(eo+16,true);
   const out={},dec=new TextDecoder();
   for(let k=0;k<n;k++){
@@ -1283,7 +1283,7 @@ async function saveLocal(){
   try{
     await DB.put({...P,recordings:P.recordings.map(r=>({...r,wav:wavFor(r.id)}))});
     setSave('Im Browser gespeichert ✓');
-  }catch(e){console.warn(e);setSave('Nicht im Browser gespeichert – bitte als ZIP speichern!',true);}
+  }catch(e){console.warn(e);setSave('Nicht im Browser gespeichert – bitte «Projekt speichern» drücken!',true);}
 }
 function clearAudio(){for(const k of Object.keys(audio))if(!k.startsWith('j:'))delete audio[k];for(const k of Object.keys(wavCache))delete wavCache[k];}
 async function loadProject(obj){
@@ -1307,7 +1307,7 @@ async function renderStart(){
   $('#start').classList.remove('hidden');$('#app').classList.add('hidden');
   const box=$('#projList');
   let list=[];
-  try{list=await DB.all();}catch(e){box.innerHTML='<div class="empty">Dieser Browser kann hier keine Projekte speichern. Arbeitet mit ZIP-Dateien.</div>';return;}
+  try{list=await DB.all();}catch(e){box.innerHTML='<div class="empty">Dieser Browser kann hier keine Projekte speichern. Arbeitet mit Projektdateien (Knopf «Projekt speichern»).</div>';return;}
   list.sort((a,b)=>b.updated-a.updated);
   if(!list.length){box.innerHTML='<div class="empty">Noch keine Projekte. Erstellt oben ein neues!</div>';return;}
   box.innerHTML='<div class="projgrid">'+list.map(p=>{
@@ -1334,10 +1334,10 @@ $('#newName').onkeydown=e=>{if(e.key==='Enter')$('#btnNew').click();};
 $('#zipIn').onchange=async e=>{
   const f=e.target.files[0];e.target.value='';if(!f)return;
   try{
-    toast('ZIP wird geöffnet …');
+    toast('Projekt wird geöffnet …');
     const map=await readZip(f);
     const key=Object.keys(map).find(k=>k.split('/').pop()==='projekt.json');
-    if(!key)throw new Error('In dieser ZIP-Datei ist kein Podcast-Projekt.');
+    if(!key)throw new Error('In dieser Datei ist kein Podcast-Projekt.');
     const pre=key.slice(0,key.length-'projekt.json'.length);
     const j=JSON.parse(new TextDecoder().decode(map[key]));
     const obj={id:j.id||uid(),name:j.name||'Podcast',created:j.created||Date.now(),updated:j.updated||Date.now(),plan:j.plan,timeline:j.timeline||[],
@@ -1346,8 +1346,8 @@ $('#zipIn').onchange=async e=>{
       recordings:(j.recordings||[]).filter(x=>map[pre+x.path]).map(x=>({id:x.id,name:x.name,created:x.created,dur:x.dur,seg:x.seg??null,wav:new Blob([map[pre+x.path]],{type:'audio/wav'})}))};
     let local=null;try{local=await DB.get(obj.id);}catch(_){}
     if(local&&local.updated>obj.updated){
-      const v=await dialog(`<h2>Welche Version?</h2><p>Auf diesem Computer gibt es von «${esc(local.name)}» eine <b>neuere</b> Version als in der ZIP-Datei.</p>`,
-        [{label:'Neuere vom Computer',value:'local'},{label:'Die aus der ZIP-Datei',cls:'blue',value:'zip'}]);
+      const v=await dialog(`<h2>Welche Version?</h2><p>Auf diesem Computer gibt es von «${esc(local.name)}» eine <b>neuere</b> Version als in der Projektdatei.</p>`,
+        [{label:'Neuere vom Computer',value:'local'},{label:'Die aus der Projektdatei',cls:'blue',value:'zip'}]);
       if(v==='local'){await loadProject(local);return;}
     }
     await loadProject(obj);dirty();toast('Projekt geöffnet ✓');
@@ -2286,7 +2286,7 @@ async function saveZip(){
   if(!P)return;
   if(R.recording){toast('Stoppt zuerst die Aufnahme.');return;}
   const perm=await ensurePerm();
-  toast('ZIP-Datei wird erstellt …',6000);
+  toast('Projektdatei wird erstellt …',6000);
   try{
     const used=new Set(),uniq=path=>{let p=path,i=2;while(used.has(p.toLowerCase())){p=path.replace(/(\.[^./]*)?$/,m=>' ('+i+')'+m);i++;}used.add(p.toLowerCase());return p;};
     const entries=[],meta={app:BRAND.name,appVersion:APP.version,version:1,id:P.id,name:P.name,created:P.created,updated:P.updated,plan:P.plan,timeline:P.timeline,track2:T2(),files:[],recordings:[]};
@@ -2295,17 +2295,19 @@ async function saveZip(){
     if(total()){const b=await renderMix();entries.push({name:fname('wav'),data:encodeWav(b)});}
     entries.unshift({name:'Plan.txt',data:planText()});
     entries.unshift({name:'projekt.json',data:JSON.stringify(meta,null,1)});
-    const zip=await makeZip(entries);
-    const zipName=fname('zip');
+    // Projektdatei .alpod: innen ein ZIP, aussen eigene Endung (Windows zeigt sie nicht als Ordner)
+    const zip=(z=>z.slice(0,z.size,'application/octet-stream'))(await makeZip(entries));
+    const zipName=fname('alpod');
     const where=await saveBlob(zip,zipName,perm);
     await saveLocal();
-    toast(savedMsg('ZIP «'+zipName+'»',where),5000);
+    toast(savedMsg('Projekt «'+zipName+'»',where),5000);
   }catch(e){console.error(e);dialog('<h2>Speichern hat nicht geklappt</h2><p>'+esc(e.message)+'</p>',[{label:'OK',value:1}]);}
 }
 window.addEventListener('beforeunload',e=>{if(P){saveLocal();if(R.recording){e.preventDefault();e.returnValue='';}}});
 
 /* =============== Changelog (kurz, für Nutzer) =============== */
 const CHANGELOG=[
+ {v:'0.20',items:[['neu','Eigenes Projekt-Format: Projekte werden als «.alpod»-Datei gespeichert, z.B. «Unser Podcast_2026-11-28_14-30.alpod». Windows zeigt sie nicht mehr als Ordner an, so geht beim Öffnen nichts verloren. Ältere ZIP-Projekte lassen sich weiterhin öffnen.'],['geaendert','Der Knopf heisst jetzt «Projekt speichern».']]},
  {v:'0.19',items:[['geaendert','Auch die fertige Audio-Datei (WAV) heisst jetzt wie das Projekt, mit Datum und Uhrzeit am Schluss – z.B. «Unser Podcast_2026-11-26_14-30.wav». Gilt auch für die Datei im ZIP.']]},
  {v:'0.18',items:[['neu','Loops 🔁: Retro-Melodie, Sanfte Melodie und die Natur-Klänge lassen sich ohne Pause wiederholen – beliebig lang, z.B. bis zum Ende des Gesprächs.'],['neu','Zwei neue Loops zum Drunterlegen: Jazz-Groove und Nachrichten-Hintergrund.'],['neu','Themen-Knopf «🔁 Loops» zeigt alle wiederholbaren Jingles.']]},
  {v:'0.17',items:[['neu','16 neue Jingles in Themen: Jazz & Melodie, Wissen & News, Natur (Vögel, Bach, Wald, Regen) und Gaming. Beim Schneiden nach Thema auswählbar.'],['neu','Stimmhöhe: Stimme etwas höher oder tiefer machen, ohne das Tempo zu ändern.'],['geaendert','Neue, angenehmere Stimm-Klänge für Podcasts: Studio-Klang, Raumklang, Sanftes Echo, Telefon. Roboter, Unterwasser und andere laute Effekte entfernt.']]},
@@ -2352,7 +2354,7 @@ async function openSettings(){
       <span class="swatch">${t.sw.map(c=>`<i style="background:${c}"></i>`).join('')}</span>
       <span><b>${t.name}</b><small>${t.desc}</small></span></label>`).join('')}</div>
     <p class="hint" style="margin:0">Die Wahl wird auf diesem Computer gespeichert und gilt für alle Projekte.</p>
-    <h3 style="margin-top:20px">Speicherort für ZIP- und WAV-Dateien</h3>
+    <h3 style="margin-top:20px">Speicherort für Projekt- und WAV-Dateien</h3>
     <div class="savebox"><div class="savewhere" id="saveWhere"></div>
     ${FS_OK?`<div class="row" style="margin-top:8px"><button id="pickDir" class="blue small">📁 Ordner wählen …</button><button id="resetDir" class="small">Zurück zu «Downloads»</button></div>
       <p class="hint" style="margin:8px 0 0">Tipp: Wählt einen Ordner in OneDrive, z.B. «Dokumente › Podcasts». Dann wird alles automatisch synchronisiert. Den Ordner «Dokumente» selbst kann man nicht wählen – nehmt einen Unterordner.</p>`
@@ -2415,9 +2417,9 @@ const HELP=[
  ['.biglogo','Logo','Das Logo des Podcast-Studios.'],
  ['#newName','Name des Podcasts','Hier schreibt ihr, wie euer Podcast heissen soll. Zum Beispiel «Die Pausenplatz-Reporter» oder «Klasse 6b auf Sendung». Ihr könnt den Namen später noch ändern.'],
  ['#btnNew','Projekt erstellen','Erstellt ein neues, leeres Projekt mit dem Namen von oben. Danach geht es direkt zum Planen.'],
- ['label:has(#zipIn)','ZIP-Datei auswählen','Öffnet ein Projekt, das ihr früher mit «Als ZIP speichern» gesichert habt – zum Beispiel aus dem Ordner «Downloads».'],
+ ['label:has(#zipIn)','Projektdatei auswählen','Öffnet ein Projekt, das ihr früher mit «Projekt speichern» gesichert habt (Datei mit der Endung .alpod, ältere auch .zip) – zum Beispiel aus dem Ordner «Downloads».'],
  ['[data-open]','Projekt öffnen','Öffnet dieses Projekt. Es ist hier auf diesem Laptop im Browser gespeichert.'],
- ['#projList [data-del]','Projekt löschen','Löscht das Projekt von diesem Laptop. Achtung: Das kann man nicht rückgängig machen! Vorher besser als ZIP speichern.'],
+ ['#projList [data-del]','Projekt löschen','Löscht das Projekt von diesem Laptop. Achtung: Das kann man nicht rückgängig machen! Vorher besser mit «Projekt speichern» sichern.'],
  ['#projList .proj','Gespeichertes Projekt','Ein Projekt auf diesem Laptop. Ihr seht, wann es zuletzt geändert wurde und wie viele Aufnahmen es hat.'],
  ['#projList','Projekte auf diesem Laptop','Hier stehen alle Projekte, die im Browser gespeichert sind.'],
  ['.steps3','Die drei Schritte','So entsteht ein Podcast: 1 Planen – 2 Aufnehmen – 3 Schneiden.'],
@@ -2428,7 +2430,7 @@ const HELP=[
  ['#btnHome','Zurück zu den Projekten','Speichert und geht zurück zum Startbildschirm mit allen Projekten.'],
  ['#pTitle','Projektname','Der Name eures Podcasts. Ändern könnt ihr ihn im Schritt 1 · Planen.'],
  ['#saveState','Speicher-Anzeige','Zeigt, ob alles im Browser gespeichert ist. «Gespeichert ✓» heisst: alles in Ordnung.'],
- ['#btnZip','Als ZIP speichern','Speichert das ganze Projekt als eine Datei (Plan, Dateien, Aufnahmen, fertiger Podcast). Macht das am Ende jeder Lektion!'],
+ ['#btnZip','Projekt speichern','Speichert das ganze Projekt als eine Projektdatei mit der Endung .alpod (Plan, Dateien, Aufnahmen, fertiger Podcast). Macht das am Ende jeder Lektion!'],
  ['.tabs [data-step=plan]','1 · Planen','Hier plant ihr: Thema, Team, Ablauf, Notizen und Material.'],
  ['.tabs [data-step=rec]','2 · Aufnehmen','Hier prüft ihr das Mikrofon und nehmt die Abschnitte eures Podcasts auf.'],
  ['.tabs [data-step=cut]','3 · Schneiden','Hier setzt ihr Aufnahmen und Jingles zusammen und schneidet Fehler heraus.'],
@@ -2549,7 +2551,7 @@ const HELP=[
  ['#edDel','Teil entfernen','Nimmt den Teil aus der Zeitleiste. Die Aufnahme selbst bleibt erhalten.'],
  ['#editor','Teil bearbeiten','Hier bearbeitet ihr den Teil, den ihr in der Zeitleiste angeklickt habt.'],
  ['#exportWav','Als WAV speichern','Speichert den fertigen Podcast als Audio-Datei im Ordner «Downloads».'],
- ['#zip2','Ganzes Projekt speichern','Speichert alles als ZIP-Datei – zum Weiterarbeiten oder Abgeben.'],
+ ['#zip2','Ganzes Projekt speichern','Speichert alles als Projektdatei (.alpod) – zum Weiterarbeiten oder Abgeben.'],
 ];
 const HELP_NAV='#helpBtn, .tabs [data-step], [data-go], .subtabs [data-rp], .studiobar [data-rp], #btnHome, [data-open], [data-tut], #tutModal, #modal';
 const H={on:false,raf:0,last:null};

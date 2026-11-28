@@ -1,6 +1,6 @@
 # Podcast-App: Versionen und Entwicklungsstand
 
-Stand: 26.11.2026 · aktuelle Version: **Alpha 0.19**
+Stand: 28.11.2026 · aktuelle Version: **Alpha 0.20**
 
 ## Zwei Varianten – ein Programm
 Es gibt **einen gemeinsamen Programmcode**. Die beiden Varianten unterscheiden sich nur im Marken-Block (Name, Logo, angebotene Themes). Alles andere ist Byte für Byte identisch (wird beim Bauen automatisch geprüft). Details: `docs/code-aufbau.md`.
@@ -36,8 +36,11 @@ Projekte als ZIP lassen sich in beiden Varianten öffnen.
 ## Versionen
 Was sich in jeder Version geändert hat, steht kurz im Changelog: `CHANGELOG.md` (dieselbe Liste in der App unter ⚙ Einstellungen › «Was ist neu?»).
 
-## Dateinamen
-Alles, was gespeichert wird (ZIP, fertige WAV, WAV im ZIP), heisst «Projektname_JJJJ-MM-TT_HH-MM» – Projektname zuerst, Datum und Uhrzeit am Schluss.
+## Projektdatei und Dateinamen
+- Projekte werden als **.alpod** gespeichert (ab 0.20, für beide Varianten gleich). Technisch ist das ein ZIP mit eigener Endung: Windows zeigt sie nicht als Ordner, die Kinder können nichts versehentlich auspacken. Umbenennen in .zip öffnet sie bei Bedarf als normales Archiv.
+- Die App öffnet weiterhin auch ältere .zip-Projekte.
+- Doppelklick-Öffnen geht erst mit der installierbaren Web-App (Datei-Zuordnung über Chrome/Edge) – Thema für die Beta.
+- Alles, was gespeichert wird (Projektdatei, fertige WAV, WAV in der Projektdatei), heisst «Projektname_JJJJ-MM-TT_HH-MM» – Projektname zuerst, Datum und Uhrzeit am Schluss.
 
 ## Klang-Grundsatz
 Die App ist für Podcasts, keine Spass-Show: Stimm-Effekte bleiben dezent und angenehm (Studio-Klang, Raumklang, Sanftes Echo, Telefon), Stimmhöhe nur leicht (−4 bis +4 Halbtöne). Jingles sind kurze, angenehme Melodien, nach Themen sortiert (Allgemein, Jazz & Melodie, Wissen & News, Natur, Gaming), Lautstärke automatisch angeglichen.
@@ -45,7 +48,7 @@ Die App ist für Podcasts, keine Spass-Show: Stimm-Effekte bleiben dezent und an
 **Loops (ab 0.18):** One-Shots (Intros, Outros, Akzente, alles mit Spannungsbogen) bleiben wie sie sind. Gleichmässige Melodien und Klangteppiche sind nahtlose Loops: Retro-Melodie, Sanfte Melodie, Jazz-Groove, Nachrichten-Hintergrund, Vogelgezwitscher, Bach, Wald, Regen. Beim Schneiden: + 1 Runde / − 1 Runde / «Bis zum Ende von Spur 1», Ausblenden ist standardmässig an.
 
 ## Arbeitsweise
-- Jede ausgelieferte Version bekommt die nächste Nummer (Alpha 0.20, 0.21 …) und einen kurzen Changelog-Eintrag (Neu / Geändert / Behoben) – im Projekt, in der App und auf GitHub. Changelog insgesamt höchstens etwa 100 Zeilen.
+- Jede ausgelieferte Version bekommt die nächste Nummer (Alpha 0.21, 0.22 …) und einen kurzen Changelog-Eintrag (Neu / Geändert / Behoben) – im Projekt, in der App und auf GitHub. Changelog insgesamt höchstens etwa 100 Zeilen.
 - Während der Alpha: nur die AL-Version bauen und mit den automatischen Tests prüfen (Funktionen, Bildschirmgrössen, Safari-Fenster, Jingles/Klang, Loops, Dateinamen). Ab Beta wieder beide Varianten. Die Benutzeroberfläche nur ab und zu von Hand kontrollieren.
 - Im gemeinsamen Code keine Markennamen fest einbauen (das Build-Skript prüft das).
 - Änderungen für einzelne Browser (z.B. Safari) nur gezielt für diesen Browser – nie auf Kosten der Tablets.
@@ -54,7 +57,7 @@ Die App ist für Podcasts, keine Spass-Show: Stimm-Effekte bleiben dezent und an
 ## Offene Punkte
 - Beta-Start: siehe Checkliste oben (Veröffentlichung, Schweiz-Version).
 - Test auf Mac und Chromebook (Aufnahme + Speicherordner) – Test-Checkliste erstellen.
-- Option: Version im Internet (installierbare Web-App) statt HTML-Datei.
+- Option: Version im Internet (installierbare Web-App) statt HTML-Datei – damit liessen sich .alpod-Dateien per Doppelklick öffnen.
 - Testen auf einem Schul-Gerät: Funktioniert «Ordner wählen», wenn die App als Datei per Doppelklick geöffnet wird? Bietet Edge/Chrome «Bei jedem Besuch erlauben» an?
 - Auf Tablets mit Touch testen: Ziehen von Bausteinen und Teilen in der Zeitleiste mit dem Finger (die Knöpfe +1/+2 und «früher/später» funktionieren in jedem Fall).
 - Neue Jingles, Loops und Stimm-Klänge von Ohr prüfen (bisher nur technisch gemessen).

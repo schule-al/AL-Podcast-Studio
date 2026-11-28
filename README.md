@@ -1,14 +1,14 @@
 # AL-Podcast-Studio
 
 Eine einfache Podcast-App für Schulkinder – entwickelt mit Claude am Schulhaus Altstetterstrasse, Zürich.
-Aktuelle Version: **Alpha 0.19** (Änderungen: [CHANGELOG.md](CHANGELOG.md))
+Aktuelle Version: **Alpha 0.20** (Änderungen: [CHANGELOG.md](CHANGELOG.md))
 
 ## Benutzen
 1. [`dist/AL-Podcast-Studio.html`](dist/AL-Podcast-Studio.html) herunterladen.
 2. Per Doppelklick in **Chrome oder Edge** öffnen. Es braucht kein Internet und keine Installation.
 3. Projekt anlegen und die drei Schritte durchgehen: **Planen → Aufnehmen → Schneiden**.
 
-Gespeichert wird als ZIP-Datei («Projektname_JJJJ-MM-TT_HH-MM.zip»), auf Wunsch direkt in einen gewählten Ordner (z.B. OneDrive). Fürs Mithören beim Aufnehmen braucht es ein Headset.
+Gespeichert wird als Projektdatei «Projektname_JJJJ-MM-TT_HH-MM.alpod» (innen ein ZIP; ältere .zip-Projekte gehen auch), auf Wunsch direkt in einen gewählten Ordner (z.B. OneDrive). Fürs Mithören beim Aufnehmen braucht es ein Headset.
 
 ## Online öffnen (GitHub Pages)
 
