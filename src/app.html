@@ -8,7 +8,7 @@
 <script>window.BRAND=null;</script>
 <!-- BRAND:END -->
 <script>
-window.APP={version:"0.20",stage:"Alpha"};
+window.APP={version:"0.21",stage:"Alpha"};
 (function(){var u=navigator.userAgent,ios=/iPad|iPhone|iPod/.test(u)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1),
  saf=/Safari/.test(u)&&!/Chrome|Chromium|CriOS|Edg|FxiOS|OPR|Android/.test(u);if(ios||saf)document.documentElement.classList.add("is-safari");})();
 (function(){var B=window.BRAND;document.title=B.name;
@@ -208,7 +208,9 @@ label.ck{cursor:pointer}
 .ckb{width:24px;height:24px;border-radius:6px;border:2px solid #cfc6b4;display:grid;place-items:center;flex:none;font-size:15px;color:#fff;font-weight:700}
 .ck.ok{border-color:var(--cut);background:var(--cut-l)}
 .ck.ok .ckb{background:var(--cut);border-color:var(--cut)}
-.ck.ok .ckb::after{content:"✓"}
+.ck.ok .ckb::after{content:"";width:6px;height:11px;border:solid currentColor;border-width:0 3px 3px 0;transform:translate(0,-1px) rotate(45deg)}
+.pico{display:inline-block;vertical-align:-.2em;flex:none}
+.mbox .bigicon svg{width:64px;height:64px;display:block;margin:0 auto}
 .studiobar{display:flex;gap:12px;align-items:center;flex-wrap:wrap;background:#fff;border:1px solid var(--line);border-radius:16px;padding:10px 14px;margin-bottom:18px;box-shadow:var(--shadow)}
 .sbmic{font-weight:600;max-width:280px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .minimeter{position:relative;flex:1 1 140px;height:16px;border-radius:8px;overflow:hidden;background:linear-gradient(90deg,#29c46d 0%,#29c46d 60%,#ffd23f 75%,#ff4d4d 92%)}
@@ -512,7 +514,7 @@ html.is-safari.modal-open,html.is-safari.modal-open body{overflow:hidden}
       <h1 data-brand-name>Podcast-Studio</h1>
       <p>Plant, nehmt auf und schneidet euren eigenen Podcast.</p>
       <button class="tutbtn big" data-tut="0" style="margin-top:14px">▶ Tutorials anschauen</button>
-      <button class="big" data-settings style="margin-top:14px;margin-left:6px">⚙ Einstellungen</button>
+      <button class="big" data-settings style="margin-top:14px;margin-left:6px"><svg class="pico" viewBox="0 0 24 24" width="1.15em" height="1.15em" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg> Einstellungen</button>
     </div>
   </div>
 
@@ -542,7 +544,7 @@ html.is-safari.modal-open,html.is-safari.modal-open body{overflow:hidden}
   <section class="card">
     <h2>Projekte auf diesem Computer</h2>
     <div id="projList"></div>
-    <p class="hint" style="margin-top:12px">Projekte werden automatisch hier im Browser gespeichert. Das ist praktisch, aber nicht sicher: Speichert euer Projekt am Ende der Lektion immer als Projektdatei (Knopf oben rechts im Projekt). Wohin, stellt ihr unter «⚙ Einstellungen» ein.</p>
+    <p class="hint" style="margin-top:12px">Projekte werden automatisch hier im Browser gespeichert. Das ist praktisch, aber nicht sicher: Speichert euer Projekt am Ende der Lektion immer als Projektdatei (Knopf oben rechts im Projekt). Wohin, stellt ihr unter «Einstellungen» ein.</p>
   </section>
   <p class="hint" id="browserHint"></p>
   <p class="credit">Entwickelt mit Claude am Schulhaus Altstetterstrasse · <span data-app-version></span></p>
@@ -556,7 +558,7 @@ html.is-safari.modal-open,html.is-safari.modal-open body{overflow:hidden}
     <span class="toplogo" data-brand-logo aria-hidden="true"></span>
     <div class="ptitle" id="pTitle"></div>
     <span id="saveState"></span>
-    <button data-settings title="Einstellungen" aria-label="Einstellungen">⚙<span class="tl"> Einstellungen</span></button>
+    <button data-settings title="Einstellungen" aria-label="Einstellungen"><svg class="pico" viewBox="0 0 24 24" width="1.15em" height="1.15em" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg><span class="tl"> Einstellungen</span></button>
     <button class="tutbtn" data-tut="" title="Tutorials" aria-label="Tutorials">▶<span class="tl"> Tutorials</span></button>
     <button id="btnZip">Projekt speichern</button>
   </header>
@@ -661,7 +663,7 @@ html.is-safari.modal-open,html.is-safari.modal-open body{overflow:hidden}
             <div class="card">
               <h2><span class="stepn">2</span>Live mithören (nur mit Headset)</h2>
               <p>Mit einem Headset hört ihr euch beim Sprechen selbst und könnt testen, ob alles gut verständlich ist. Ohne Headset bleibt das Mithören aus – sonst pfeift es laut aus den Lautsprechern.</p>
-              <button id="hsBtnTop">🎧 Mithören mit Headset einschalten</button>
+              <button id="hsBtnTop"><svg class="pico" viewBox="0 0 24 24" width="1.15em" height="1.15em" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 18v-6a9 9 0 0 1 18 0v6"/><path d="M21 19a2 2 0 0 1-2 2h-1v-6h3zM3 19a2 2 0 0 0 2 2h1v-6H3z"/></svg> Mithören mit Headset einschalten</button>
               <input type="checkbox" id="monOn" hidden>
               <div class="hsstate warn" id="hsState">Mikrofon ist noch aus.</div>
               <label style="margin-top:10px">Lautstärke im Kopfhörer
@@ -708,14 +710,14 @@ html.is-safari.modal-open,html.is-safari.modal-open body{overflow:hidden}
           <div class="minimeter" title="Lautstärke"><div class="cover" id="meter2Cover" style="width:100%"></div></div>
           <span class="sbchip" id="sbFx"></span>
           <span class="sbchip" id="sbMon"></span>
-          <button class="small" data-rp="setup">⚙ Einstellungen ändern</button>
+          <button class="small" data-rp="setup"><svg class="pico" viewBox="0 0 24 24" width="1.15em" height="1.15em" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg> Einstellungen ändern</button>
         </div>
         <div class="studiogrid">
           <div class="card">
             <h2>Unser Ablauf</h2>
             <p class="hint">Klickt auf einen Abschnitt, um ihn aufzunehmen.</p>
             <div id="cheat"></div>
-            <button class="small blue" data-go="plan" style="margin-top:6px">✎ Ablauf ändern (zu 1 · Planen)</button>
+            <button class="small blue" data-go="plan" style="margin-top:6px"><svg class="pico" viewBox="0 0 24 24" width="1.15em" height="1.15em" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20l1-5L16 4l4 4L9 19z"/><path d="M13.5 6.5l4 4"/></svg> Ablauf ändern (zu 1 · Planen)</button>
           </div>
           <div>
             <div class="card recpanel">
@@ -770,7 +772,7 @@ html.is-safari.modal-open,html.is-safari.modal-open body{overflow:hidden}
           <div class="card">
             <div class="tlbar">
               <button id="tlPlay" class="green">▶ Abspielen</button>
-              <button id="tlStart" title="Zum Anfang">⏮ Anfang</button>
+              <button id="tlStart" title="Zum Anfang"><svg class="pico" viewBox="0 0 24 24" width="1.15em" height="1.15em" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 5v14"/><path d="M19 5L9 12l10 7z"/></svg> Anfang</button>
               <span class="tltime" id="tlTime">0:00.0 / 0:00.0</span>
               <span class="grow"></span>
               <button id="undoBtn" class="small" data-undo>↺ Rückgängig</button>
@@ -816,13 +818,13 @@ html.is-safari.modal-open,html.is-safari.modal-open body{overflow:hidden}
 </div>
 
 <button id="helpBtn" aria-pressed="false" title="Hilfe-Modus ein/aus"><span class="qm">?</span><span class="hl">Hilfe</span></button>
-<div id="helpBar" class="hidden" role="status">💡 Hilfe-Modus: Zeige mit der Maus auf etwas. Klicken ändert nichts.</div>
+<div id="helpBar" class="hidden" role="status"><svg class="pico" viewBox="0 0 24 24" width="1.15em" height="1.15em" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0 0 12 3z"/></svg> Hilfe-Modus: Zeige mit der Maus auf etwas. Klicken ändert nichts.</div>
 <div id="helpTip" class="hidden" role="tooltip"></div>
 <div id="helpBox" class="hidden"></div>
 <div id="modal" class="modal hidden" role="dialog" aria-modal="true"><div class="mbox"><div id="mContent"></div><div class="mbtns" id="mBtns"></div></div></div>
 <div id="tutModal" class="tmodal hidden" role="dialog" aria-modal="true" aria-label="Tutorials">
   <div class="tbox">
-    <div class="thead"><h2>Tutorials: So funktioniert das <span data-brand-name>Podcast-Studio</span></h2><button id="tutClose" aria-label="Schliessen">✕ Schliessen</button></div>
+    <div class="thead"><h2>Tutorials: So funktioniert das <span data-brand-name>Podcast-Studio</span></h2><button id="tutClose" aria-label="Schliessen"><svg class="pico" viewBox="0 0 24 24" width="1.15em" height="1.15em" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg> Schliessen</button></div>
     <div class="ttabs">
       <button data-t="0"><span class="tnum" style="background:var(--plan)">1</span><span><b>Planen</b><small>45 Sekunden</small></span></button>
       <button data-t="1"><span class="tnum" style="background:var(--rec)">2</span><span><b>Aufnehmen</b><small>1 Minute</small></span></button>
@@ -856,6 +858,8 @@ const fmtSize=b=>b<1024?b+' B':b<1048576?Math.round(b/1024)+' KB':(b/1048576).to
 const safe=n=>(String(n||'').replace(/[\\/:*?"<>|\u0000-\u001f]+/g,'_').trim().slice(0,70))||'datei';
 const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
 let toastT;
+const PIC={"gear": "<circle cx=\"12\" cy=\"12\" r=\"3\"/><path d=\"M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z\"/>", "headphones": "<path d=\"M3 18v-6a9 9 0 0 1 18 0v6\"/><path d=\"M21 19a2 2 0 0 1-2 2h-1v-6h3zM3 19a2 2 0 0 0 2 2h1v-6H3z\"/>", "headoff": "<path d=\"M3 18v-6a9 9 0 0 1 15.4-6.4M21 12v6\"/><path d=\"M21 19a2 2 0 0 1-2 2h-1v-6h3zM3 19a2 2 0 0 0 2 2h1v-6H3z\"/><path d=\"M2 2l20 20\"/>", "mic": "<rect x=\"9\" y=\"3\" width=\"6\" height=\"11\" rx=\"3\"/><path d=\"M5 11a7 7 0 0 0 14 0M12 18v3M8 21h8\"/>", "pencil": "<path d=\"M4 20l1-5L16 4l4 4L9 19z\"/><path d=\"M13.5 6.5l4 4\"/>", "skipback": "<path d=\"M6 5v14\"/><path d=\"M19 5L9 12l10 7z\"/>", "bulb": "<path d=\"M9 18h6M10 21h4\"/><path d=\"M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0 0 12 3z\"/>", "x": "<path d=\"M6 6l12 12M18 6L6 18\"/>", "check": "<path d=\"M5 12l5 5 9-10\"/>", "loop": "<path d=\"M17 2l4 4-4 4\"/><path d=\"M3 11v-1a4 4 0 0 1 4-4h14\"/><path d=\"M7 22l-4-4 4-4\"/><path d=\"M21 13v1a4 4 0 0 1-4 4H3\"/>", "cut": "<circle cx=\"6\" cy=\"7\" r=\"3\"/><circle cx=\"6\" cy=\"17\" r=\"3\"/><path d=\"M8.5 8.5L20 19M8.5 15.5L20 5\"/>", "folder": "<path d=\"M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z\"/>", "download": "<path d=\"M12 4v11M7 10l5 5 5-5M5 20h14\"/>", "list": "<path d=\"M9 6h12M9 12h12M9 18h12M4 6h.01M4 12h.01M4 18h.01\"/>", "warn": "<path d=\"M12 3l10 18H2z\"/><path d=\"M12 10v5M12 18h.01\"/>", "file": "<path d=\"M14 3H6v18h12V7z\"/><path d=\"M14 3v4h4\"/>", "filetext": "<path d=\"M14 3H6v18h12V7z\"/><path d=\"M14 3v4h4M9 12h6M9 16h6\"/>", "music": "<path d=\"M9 18V5l11-2v13\"/><circle cx=\"6\" cy=\"18\" r=\"3\"/><circle cx=\"17\" cy=\"16\" r=\"3\"/>", "book": "<path d=\"M12 6c-2-1.5-5-2-8-1.5V19c3-.5 6 0 8 1.5 2-1.5 5-2 8-1.5V4.5c-3-.5-6 0-8 1.5zM12 6v14.5\"/>"};
+const pico=(n,s='1.15em')=>`<svg class="pico" viewBox="0 0 24 24" width="${s}" height="${s}" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${PIC[n]||''}</svg>`;
 function toast(msg,ms=2600){const t=$('#toast');t.textContent=msg;t.classList.add('show');clearTimeout(toastT);toastT=setTimeout(()=>t.classList.remove('show'),ms);}
 function download(blob,name){const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),8000);}
 
@@ -1076,7 +1080,7 @@ const JINGLES=[
 ];
 /* ---- Weitere Jingles: Jazz & Melodie, Wissen & News, Natur, Gaming ---- */
 JINGLES.forEach(j=>{if(!j.cat)j.cat='allgemein';});
-const JCATS=[['alle','Alle'],['loop','🔁 Loops'],['allgemein','Allgemein'],['jazz','Jazz & Melodie'],['wissen','Wissen & News'],['natur','Natur'],['gaming','Gaming']];
+const JCATS=[['alle','Alle'],['loop','Loops'],['allgemein','Allgemein'],['jazz','Jazz & Melodie'],['wissen','Wissen & News'],['natur','Natur'],['gaming','Gaming']];
 function nm(s){const m=/^([A-G])(#|b)?(-?\d)$/.exec(s);const b={C:0,D:2,E:4,F:5,G:7,A:9,B:11}[m[1]]+(m[2]==='#'?1:m[2]==='b'?-1:0);return 440*Math.pow(2,(12*(+m[3]+1)+b-69)/12);}
 const mulberry=a=>()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296;};
 function env(g,t,a,peak,d,end=.0008){g.gain.setValueAtTime(0.0001,t);g.gain.linearRampToValueAtTime(peak,t+a);g.gain.exponentialRampToValueAtTime(end,t+d);}
@@ -1272,7 +1276,7 @@ function blankProject(name){
     plan:{thema:'',publikum:'',team:[{name:'',rolle:'Moderation'}],abschnitte:[],notizen:''},
     files:[],recordings:[],timeline:[]};
 }
-function setSave(t,warn){const e=$('#saveState');e.textContent=t;e.classList.toggle('warn',!!warn);}
+function setSave(t,warn,ok){const e=$('#saveState');e.innerHTML=esc(t)+(ok?' '+pico('check'):'');e.classList.toggle('warn',!!warn);}
 function updCounts(){if(!P)return;
   const a=P.plan.abschnitte.length,r=P.recordings.length,t=P.timeline.length+(P.track2||[]).length;
   $('#cntPlan').textContent=a?a+' Abschnitte':'';$('#cntRec').textContent=r?r+(r===1?' Aufnahme':' Aufnahmen'):'';$('#cntCut').textContent=t?fmtS(total())+' Min.':'';}
@@ -1282,7 +1286,7 @@ async function saveLocal(){
   clearTimeout(saveTimer);if(!P)return;
   try{
     await DB.put({...P,recordings:P.recordings.map(r=>({...r,wav:wavFor(r.id)}))});
-    setSave('Im Browser gespeichert ✓');
+    setSave('Im Browser gespeichert',false,true);
   }catch(e){console.warn(e);setSave('Nicht im Browser gespeichert – bitte «Projekt speichern» drücken!',true);}
 }
 function clearAudio(){for(const k of Object.keys(audio))if(!k.startsWith('j:'))delete audio[k];for(const k of Object.keys(wavCache))delete wavCache[k];}
@@ -1350,7 +1354,7 @@ $('#zipIn').onchange=async e=>{
         [{label:'Neuere vom Computer',value:'local'},{label:'Die aus der Projektdatei',cls:'blue',value:'zip'}]);
       if(v==='local'){await loadProject(local);return;}
     }
-    await loadProject(obj);dirty();toast('Projekt geöffnet ✓');
+    await loadProject(obj);dirty();toast('Projekt geöffnet');
   }catch(err){console.error(err);dialog(`<h2>Das hat nicht geklappt</h2><p>${esc(err.message)}</p>`,[{label:'OK',value:1}]);}
 };
 
@@ -1398,7 +1402,7 @@ function renderTeam(){
   $('#teamList').innerHTML=t.length?t.map((m,i)=>`<div class="trow">
     <input data-i="${i}" data-k="name" value="${esc(m.name)}" placeholder="Name" aria-label="Name">
     <input data-i="${i}" data-k="rolle" value="${esc(m.rolle)}" placeholder="Aufgabe" list="roles" aria-label="Aufgabe">
-    <button class="small" data-del="${i}" aria-label="Person entfernen">✕</button></div>`).join(''):'<p class="hint">Wer macht mit?</p>';
+    <button class="small" data-del="${i}" aria-label="Person entfernen">${pico('x')}</button></div>`).join(''):'<p class="hint">Wer macht mit?</p>';
   updateNames();
 }
 function updateNames(){$('#names').innerHTML=P.plan.team.filter(m=>m.name).map(m=>`<option value="${esc(m.name)}">`).join('')+'<option value="Alle">';}
@@ -1411,7 +1415,7 @@ function renderSegs(){
   $('#segList').innerHTML=a.length?a.map((s,i)=>`<div class="seg">
     <div class="seghead"><div class="segnum">${i+1}</div>
       <input data-i="${i}" data-k="titel" value="${esc(s.titel)}" placeholder="Titel, z.B. Begrüssung" aria-label="Titel">
-      <div class="segbtns"><button class="small" data-mv="${i}" data-d="-1" ${i?'':'disabled'} aria-label="nach oben">↑</button><button class="small" data-mv="${i}" data-d="1" ${i<a.length-1?'':'disabled'} aria-label="nach unten">↓</button><button class="small" data-del="${i}" aria-label="Abschnitt entfernen">✕</button></div></div>
+      <div class="segbtns"><button class="small" data-mv="${i}" data-d="-1" ${i?'':'disabled'} aria-label="nach oben">↑</button><button class="small" data-mv="${i}" data-d="1" ${i<a.length-1?'':'disabled'} aria-label="nach unten">↓</button><button class="small" data-del="${i}" aria-label="Abschnitt entfernen">${pico('x')}</button></div></div>
     <div class="segbody">
       <input data-i="${i}" data-k="wer" value="${esc(s.wer)}" placeholder="Wer spricht?" list="names" aria-label="Wer spricht">
       <input data-i="${i}" data-k="dauer" type="number" min="0" step="0.5" value="${esc(s.dauer)}" placeholder="Min." aria-label="Dauer in Minuten">
@@ -1440,11 +1444,11 @@ $('#exampleSeg').onclick=()=>{
 function renderFiles(){
   const f=P.files;
   $('#fileList').innerHTML=f.map(x=>{
-    let ic='📄';
+    let ic=pico('file','30');
     if(/^image\//.test(x.type))ic=`<img alt="" src="${URL.createObjectURL(x.blob)}">`;
-    else if(isAudio(x))ic='🎵';else if(/pdf/.test(x.type))ic='📕';else if(/text/.test(x.type))ic='📝';
+    else if(isAudio(x))ic=pico('music','30');else if(/pdf/.test(x.type))ic=pico('book','30');else if(/text/.test(x.type))ic=pico('filetext','30');
     return `<div class="frow"><div class="ficon">${ic}</div><div><div class="fname">${esc(x.name)}</div><div class="fsize">${fmtSize(x.size)}${isAudio(x)?' · kann im Schnitt eingefügt werden':''}</div></div>
-      <div class="row"><button class="small" data-view="${esc(x.id)}">Öffnen</button><button class="small" data-del="${esc(x.id)}" aria-label="Datei entfernen">✕</button></div></div>`;
+      <div class="row"><button class="small" data-view="${esc(x.id)}">Öffnen</button><button class="small" data-del="${esc(x.id)}" aria-label="Datei entfernen">${pico('x')}</button></div></div>`;
   }).join('');
 }
 async function addFiles(list){
@@ -1524,10 +1528,10 @@ function updChecklist(){
   $('#ckQuietL').classList.toggle('ok',$('#ckQuiet').checked);
 }
 function updStudioBar(){
-  let lbl='Mikrofon aus';try{if(R.stream)lbl='🎙 '+(R.stream.getAudioTracks()[0]?.label||'Mikrofon');}catch(e){}
-  $('#sbMic').textContent=lbl;$('#sbMic').title=lbl;
+  let lbl='Mikrofon aus';try{if(R.stream)lbl=(R.stream.getAudioTracks()[0]?.label||'Mikrofon');}catch(e){}
+  $('#sbMic').innerHTML=(R.stream?pico('mic')+' ':'')+esc(lbl);$('#sbMic').title=lbl;
   $('#sbFx').textContent='Klang: '+(FX.find(f=>f.id===R.fx)||FX[0]).name+(R.pitch?' · Stimme '+(R.pitch>0?'+':'')+R.pitch:'');
-  $('#sbMon').textContent=R.monOn?'🎧 Mithören an':'Mithören aus';$('#sbMon').classList.toggle('on',R.monOn);
+  $('#sbMon').innerHTML=R.monOn?pico('headphones')+' Mithören an':'Mithören aus';$('#sbMon').classList.toggle('on',R.monOn);
 }
 
 async function listMics(){
@@ -1663,17 +1667,17 @@ async function showHsState(){
   if(!R.stream){el.className='hsstate warn';el.textContent='Mikrofon ist noch aus.';return;}
   const h=await headsetCheck();
   el.className='hsstate '+(h.state==='ok'?'ok':h.state==='bad'?'bad':'warn');
-  el.textContent=h.state==='ok'?'🎧 Headset erkannt – Mithören ist möglich.':h.state==='bad'?'⚠ Das sieht nach Laptop-Mikrofon oder Lautsprechern aus. Steckt das Headset ein und wählt es oben aus.':'? Headset nicht sicher erkannt. Prüft, ob das Headset eingesteckt und oben ausgewählt ist.';
+  el.innerHTML=h.state==='ok'?pico('headphones')+' Headset erkannt – Mithören ist möglich.':h.state==='bad'?pico('warn')+' Das sieht nach Laptop-Mikrofon oder Lautsprechern aus. Steckt das Headset ein und wählt es oben aus.':'? Headset nicht sicher erkannt. Prüft, ob das Headset eingesteckt und oben ausgewählt ist.';
 }
 async function monitorOn(){
   if(!R.stream&&!await startMic())return false;
   const h=await headsetCheck();
   const info=h.state==='ok'
-    ?`<p class="hsstate ok">🎧 Headset erkannt: ${esc(h.inLabel||h.outLabel)}</p>`
+    ?`<p class="hsstate ok">${pico('headphones')} Headset erkannt: ${esc(h.inLabel||h.outLabel)}</p>`
     :h.state==='bad'
-    ?`<p class="hsstate bad">⚠ Achtung: Das Mikrofon oder der Ton sieht nach dem <b>Laptop</b> aus${h.inLabel?' («'+esc(h.inLabel)+'»)':''}. Steckt zuerst das Headset ein und wählt es oben bei «Mikrofon» aus.</p>`
+    ?`<p class="hsstate bad">${pico('warn')} Achtung: Das Mikrofon oder der Ton sieht nach dem <b>Laptop</b> aus${h.inLabel?' («'+esc(h.inLabel)+'»)':''}. Steckt zuerst das Headset ein und wählt es oben bei «Mikrofon» aus.</p>`
     :`<p class="hsstate warn">? Der Computer kann nicht sicher erkennen, ob ein Headset angeschlossen ist${h.inLabel?' (Mikrofon: «'+esc(h.inLabel)+'»)':''}.</p>`;
-  const ok=await dialog(`<div class="bigicon">🎧</div><h2>Live mithören</h2>
+  const ok=await dialog(`<div class="bigicon">${pico('headphones','64')}</div><h2>Live mithören</h2>
     <p>Ihr hört eure Stimme im Kopfhörer, genau so, wie sie aufgenommen wird. So könnt ihr testen, ob alles gut hörbar ist.</p>${info}
     <label class="check"><input type="checkbox" id="hsOk1"> Wir tragen ein Headset (Kopfhörer mit Mikrofon).</label>
     <label class="check"><input type="checkbox" id="hsOk2"> Die Lautsprecher vom Computer sind still.</label>
@@ -1686,7 +1690,7 @@ async function monitorOn(){
   return true;
 }
 function monitorOff(msg){R.monOn=false;$('#monOn').checked=false;if(R.monitor)R.monitor.gain.value=0;updHsBtn();updStudioBar();if(msg)toast(msg,4000);}
-function updHsBtn(){const b=$('#hsBtnTop');if(b){b.textContent=R.monOn?'🎧 Mithören ausschalten':'🎧 Mithören mit Headset einschalten';b.classList.toggle('red',R.monOn);}}
+function updHsBtn(){const b=$('#hsBtnTop');if(b){b.innerHTML=pico('headphones')+(R.monOn?' Mithören ausschalten':' Mithören mit Headset einschalten');b.classList.toggle('red',R.monOn);}}
 $('#hsBtnTop').onclick=()=>{if(R.monOn)monitorOff();else monitorOn();};
 document.addEventListener('change',e=>{if(e.target.id==='hsOk1'||e.target.id==='hsOk2')$('#hsBtn').disabled=!($('#hsOk1').checked&&$('#hsOk2').checked);});
 
@@ -1696,7 +1700,7 @@ function meterLoop(){
   let pk=0;for(let i=0;i<d.length;i++){const x=Math.abs(d[i]);if(x>pk)pk=x;}
   R.lvl=Math.max(pk,R.lvl*.93);
   if(R.monOn){R.howl=pk>.8?(R.howl||0)+1:Math.max(0,(R.howl||0)-2);
-    if(R.howl>45){R.howl=0;monitorOff();dialog('<div class="bigicon">🔇</div><h2>Mithören ausgeschaltet</h2><p>Es war sehr laut – vielleicht hat es gepfiffen. Prüft, ob das Headset richtig eingesteckt und als Mikrofon ausgewählt ist. Dreht auch die Lautstärke im Kopfhörer etwas zurück.</p>',[{label:'OK',cls:'red',value:1}]);}}
+    if(R.howl>45){R.howl=0;monitorOff();dialog('<div class="bigicon">'+pico('headoff','64')+'</div><h2>Mithören ausgeschaltet</h2><p>Es war sehr laut – vielleicht hat es gepfiffen. Prüft, ob das Headset richtig eingesteckt und als Mikrofon ausgewählt ist. Dreht auch die Lautstärke im Kopfhörer etwas zurück.</p>',[{label:'OK',cls:'red',value:1}]);}}
   const pct=clamp(Math.sqrt(R.lvl)*100,0,100);
   $('#meterCover').style.width=(100-pct)+'%';$('#meter2Cover').style.width=(100-pct)+'%';
   if(!R.lvlOk){R.lvlGood=(R.lvl>=.12&&R.lvl<.9)?(R.lvlGood||0)+1:0;if(R.lvlGood>20){R.lvlOk=1;updChecklist();}}
@@ -1778,7 +1782,7 @@ function finishRec(){
   const name=$('#recName').value.trim()||segName(seg);
   P.recordings.push({id,name,created:Date.now(),dur:b.duration,seg:seg>=0?seg:null});
   const a=P.plan.abschnitte;
-  if(seg>=0&&seg<a.length-1){R.seg=seg+1;toast('Gespeichert ✓ Weiter mit: '+segTitle(R.seg),3500);}
+  if(seg>=0&&seg<a.length-1){R.seg=seg+1;toast('Gespeichert. Weiter mit: '+segTitle(R.seg),3500);}
   else toast('Aufnahme gespeichert: '+name);
   $('#recName').value=segName(R.seg);
   renderRecList(id);renderCheat();renderNow();dirty();
@@ -1792,7 +1796,7 @@ function renderRecList(flash){
     <input data-ren="${esc(r.id)}" value="${esc(r.name)}" aria-label="Name der Aufnahme">
     <span class="dur">${fmt(r.dur)}</span>
     <button class="small green" data-tocut="${esc(r.id)}">+ In den Schnitt</button>
-    <button class="small" data-del="${esc(r.id)}" aria-label="Löschen">✕</button></div>`).join('');
+    <button class="small" data-del="${esc(r.id)}" aria-label="Löschen">${pico('x')}</button></div>`).join('');
 }
 $('#recList').oninput=e=>{const id=e.target.dataset.ren;if(!id)return;const r=P.recordings.find(x=>x.id===id);if(r){r.name=e.target.value;dirty();}};
 $('#recList').onclick=async e=>{
@@ -1802,7 +1806,7 @@ $('#recList').onclick=async e=>{
     const b=audio[pl.dataset.play];if(!b)return;
     playBuf(b,0,b.duration,1,()=>{pl.textContent='▶';});PL.btn=pl;pl.textContent='■';
   }
-  if(tc){addClip(tc.dataset.tocut,1);toast('In Spur 1 eingefügt ✓');}
+  if(tc){addClip(tc.dataset.tocut,1);toast('In Spur 1 eingefügt');}
   if(dl){
     const r=P.recordings.find(x=>x.id===dl.dataset.del);if(!r)return;
     const used=P.timeline.some(c=>c.src===r.id)||T2().some(c=>c.src===r.id);
@@ -1819,9 +1823,9 @@ function renderCheat(){
   box.innerHTML=a.map((s,i)=>{
     const done=segDone(i),cur=i===R.seg;
     return `<div class="aseg ${cur?'cur':''} ${done?'done':''}" data-seg="${i}" tabindex="0" role="button">
-      <span class="anum">${done&&!cur?'✓':i+1}</span>
+      <span class="anum">${done&&!cur?pico('check'):i+1}</span>
       <div><b>${esc(segTitle(i))}</b><small>${[s.wer,s.dauer?'ca. '+esc(s.dauer)+' Min.':''].filter(Boolean).map(esc).join(' · ')||'&nbsp;'}</small></div>
-      ${cur?`<span class="nowtag">${R.recording?'● läuft':'Jetzt'}</span>`:done?'<span class="donetag">✓ fertig</span>':''}</div>`;
+      ${cur?`<span class="nowtag">${R.recording?'● läuft':'Jetzt'}</span>`:done?'<span class="donetag">'+pico('check')+' fertig</span>':''}</div>`;
   }).join('')+`<div class="aseg ${R.seg===-1?'cur':''}" data-seg="-1" tabindex="0" role="button"><span class="anum">+</span><div><b>Freie Aufnahme</b><small>nicht im Ablauf</small></div>${R.seg===-1?'<span class="nowtag">Jetzt</span>':''}</div>`;
 }
 $('#cheat').onclick=e=>{const c=e.target.closest('[data-seg]');if(!c)return;if(R.recording){toast('Während der Aufnahme bleibt der Abschnitt gleich.');return;}setSeg(+c.dataset.seg);};
@@ -1896,12 +1900,12 @@ function renderCut(){
 function renderSources(){
   const f=findClip(S.sel);
   $('#insHint').innerHTML=`Bausteine in eine Spur <b>ziehen</b> – oder klicken:<br><b>+1</b> = Spur 1, ${f&&f.tr===1?'nach «'+esc(srcInfo(f.cl.src).name)+'»':'ans Ende'}<br><b>+2</b> = Spur 2, bei der roten Linie (${fmt(S.pos)})`;
-  const row=(src,name,sub,color,ren)=>`<div class="src" draggable="true" data-src="${esc(src)}"><button class="small" data-pre="${esc(src)}" aria-label="Probehören">▶</button>
-    <div class="nm"><span class="dot" style="display:inline-block;background:${color};margin-right:6px"></span><span class="nmt">${esc(name)}</span>${ren?`<button class="renbtn" data-ren="${esc(src)}" title="Umbenennen" aria-label="Aufnahme umbenennen">✎</button>`:''}<small>${esc(sub)}</small></div>
+  const row=(src,name,sub,color,ren,loop)=>`<div class="src" draggable="true" data-src="${esc(src)}"><button class="small" data-pre="${esc(src)}" aria-label="Probehören">▶</button>
+    <div class="nm"><span class="dot" style="display:inline-block;background:${color};margin-right:6px"></span><span class="nmt">${esc(name)}</span>${ren?`<button class="renbtn" data-ren="${esc(src)}" title="Umbenennen" aria-label="Aufnahme umbenennen">${pico('pencil')}</button>`:''}<small>${loop?pico('loop','1em')+' ':''}${esc(sub)}</small></div>
     <div class="adds"><button class="green addb" data-add="${esc(src)}" data-tr="1" title="In Spur 1 einfügen">+1</button><button class="purple addb" data-add="${esc(src)}" data-tr="2" title="In Spur 2 bei der roten Linie einfügen">+2</button></div></div>`;
   $('#srcRec').innerHTML=P.recordings.length?P.recordings.filter(r=>audio[r.id]).map(r=>row(r.id,r.name,fmt(r.dur),'var(--w-rec)',true)).join(''):'<p class="hint">Noch keine Aufnahmen – geht zu Schritt 2.</p>';
-  $('#jCats').innerHTML=JCATS.map(([id,n])=>`<button class="jcat ${S.jcat===id?'on':''}" data-jcat="${id}">${n}</button>`).join('');
-  $('#srcJingle').innerHTML=JINGLES.filter(j=>audio['j:'+j.id]&&(S.jcat==='alle'||(S.jcat==='loop'?j.loop:j.cat===S.jcat))).map(j=>row('j:'+j.id,j.name,j.loop?'🔁 Loop · '+j.hint:j.hint+' · '+j.dur.toFixed(1)+' s','var(--w-jin)')).join('');
+  $('#jCats').innerHTML=JCATS.map(([id,n])=>`<button class="jcat ${S.jcat===id?'on':''}" data-jcat="${id}">${id==='loop'?pico('loop')+' ':''}${n}</button>`).join('');
+  $('#srcJingle').innerHTML=JINGLES.filter(j=>audio['j:'+j.id]&&(S.jcat==='alle'||(S.jcat==='loop'?j.loop:j.cat===S.jcat))).map(j=>row('j:'+j.id,j.name,j.loop?'Loop · '+j.hint:j.hint+' · '+j.dur.toFixed(1)+' s','var(--w-jin)',false,j.loop)).join('');
   const af=P.files.filter(f=>audio['f:'+f.id]);
   $('#srcFileWrap').classList.toggle('hidden',!af.length);
   $('#srcFile').innerHTML=af.map(f=>row('f:'+f.id,f.name,fmt(audio['f:'+f.id].duration),'var(--w-file)')).join('');
@@ -1916,7 +1920,7 @@ function renameRec(id,host){
   let done=false;
   const fin=ok=>{if(done)return;done=true;
     const v=inp.value.trim();
-    if(ok&&v&&v!==r.name){r.name=v;dirty();toast('Umbenannt in «'+v+'» ✓');}
+    if(ok&&v&&v!==r.name){r.name=v;dirty();toast('Umbenannt in «'+v+'»');}
     renderSources();renderTimeline();renderEditor();if(step==='rec')renderRecList();};
   inp.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();fin(true);}else if(e.key==='Escape'){e.preventDefault();e.stopPropagation();fin(false);}});
   inp.addEventListener('blur',()=>fin(true));
@@ -1927,7 +1931,7 @@ aside.onclick=e=>{
   const jc=e.target.closest('[data-jcat]');if(jc){S.jcat=jc.dataset.jcat;renderSources();return;}
   const pre=e.target.closest('[data-pre]'),add=e.target.closest('[data-add]');
   if(pre){if(PL.btn===pre){stopPlay();return;}const b=audio[pre.dataset.pre];if(!b)return;const lp=loopLen(pre.dataset.pre);playBuf(b,0,lp?Math.min(b.duration,2*lp):b.duration,1,()=>{pre.textContent='▶';setPlayBtn(false);});PL.btn=pre;pre.textContent='■';}
-  if(add){stopPlay();addClip(add.dataset.add,+add.dataset.tr);toast(add.dataset.tr==='2'?'In Spur 2 eingefügt ✓':'In Spur 1 eingefügt ✓');}
+  if(add){stopPlay();addClip(add.dataset.add,+add.dataset.tr);toast(add.dataset.tr==='2'?'In Spur 2 eingefügt':'In Spur 1 eingefügt');}
 };
 aside.ondragstart=e=>{const r=e.target.closest('.src[data-src]');if(!r)return;stopPlay();
   S.drag={type:'new',src:r.dataset.src,off:0};e.dataTransfer.effectAllowed='copy';try{e.dataTransfer.setData('text/plain',r.dataset.src);}catch(_){}};
@@ -1967,7 +1971,7 @@ function renderTimeline(){
   x.fillStyle=cssv('--w-tick');x.font='12px Fredoka, sans-serif';x.strokeStyle=cssv('--w-tick');
   const st=rulerStep(z);
   for(let t=0;10+t*z<=W;t+=st){const px=10+t*z;x.beginPath();x.moveTo(px+.5,14);x.lineTo(px+.5,24);x.stroke();x.fillText(tlab(t,st),px+3,12);}
-  const ch=(c,s,tr)=>{const i=srcInfo(c.src);return `<div class="clip k-${i.kind} ${c.id===S.sel?'sel':''}" draggable="true" data-id="${esc(c.id)}" data-tr="${tr}" style="left:${10+s*z}px;width:${Math.max(3,dur(c)*z)}px;background:${i.light}" title="${esc(i.name)} (${fmt(dur(c))})"><canvas></canvas><div class="lbl">${loopLen(c.src)?'🔁 ':''}${esc(i.name)}</div></div>`;};
+  const ch=(c,s,tr)=>{const i=srcInfo(c.src);return `<div class="clip k-${i.kind} ${c.id===S.sel?'sel':''}" draggable="true" data-id="${esc(c.id)}" data-tr="${tr}" style="left:${10+s*z}px;width:${Math.max(3,dur(c)*z)}px;background:${i.light}" title="${esc(i.name)} (${fmt(dur(c))})"><canvas></canvas><div class="lbl">${loopLen(c.src)?pico('loop','1em')+' ':''}${esc(i.name)}</div></div>`;};
   $('#tr1').innerHTML=P.timeline.length?layout1().map(o=>ch(o.c,o.s,1)).join(''):'<div class="thint">Spur 1: Zieht eine Aufnahme hierher – an jede beliebige Stelle.</div>';
   $('#tr2').innerHTML=T2().length?T2().map(c=>ch(c,c.at,2)).join(''):'<div class="thint">Spur 2: Hierher einen Jingle ziehen. Er darf über die Sprache laufen.</div>';
   inner.querySelectorAll('.clip').forEach(el=>{
@@ -2050,7 +2054,7 @@ tlInner.ondrop=e=>{
   else{const f=findClip(dr.id);if(!f)return;pushUndo();cl=f.cl;f.arr.splice(f.i,1);}
   cl.at=d.at;(d.tr===1?P.timeline:T2()).push(cl);
   S.sel=cl.id;S.a=S.b=null;S.cursor=0;
-  afterEdit();toast('In Spur '+d.tr+' bei '+fmt(d.at)+' ✓');
+  afterEdit();toast('In Spur '+d.tr+' bei '+fmt(d.at));
 };
 document.addEventListener('dragend',()=>{S.drag=null;hideDrop();});
 
@@ -2087,13 +2091,13 @@ function renderEditor(){
   if(!f){ed.innerHTML='<div class="edhead"><h2>Teil bearbeiten</h2><span class="grow"></span><button class="small" data-undo>↺ Rückgängig</button><button class="small" data-redo>↻ Wiederholen</button></div><div class="empty">Klickt oben in der Zeitleiste auf einen Teil, um ihn zu kürzen, zu teilen oder leiser zu machen.</div>';updUndo();return;}
   const cl=f.cl,i=srcInfo(cl.src);
   const where=`Spur ${f.tr} · beginnt bei ${fmt(cl.at)}`;
-  ed.innerHTML=`<div class="edhead"><span class="badge" style="background:${i.color}">${i.kind==='rec'?'Aufnahme':i.kind==='jingle'?'Jingle':'Eigener Ton'}</span><h2>${esc(i.name)}</h2>${i.kind==='rec'?`<button class="renbtn" data-ren="${esc(cl.src)}" title="Umbenennen" aria-label="Aufnahme umbenennen">✎</button>`:''}<span class="hint">${where} · ${fmt(dur(cl))}</span><span class="grow"></span>
+  ed.innerHTML=`<div class="edhead"><span class="badge" style="background:${i.color}">${i.kind==='rec'?'Aufnahme':i.kind==='jingle'?'Jingle':'Eigener Ton'}</span><h2>${esc(i.name)}</h2>${i.kind==='rec'?`<button class="renbtn" data-ren="${esc(cl.src)}" title="Umbenennen" aria-label="Aufnahme umbenennen">${pico('pencil')}</button>`:''}<span class="hint">${where} · ${fmt(dur(cl))}</span><span class="grow"></span>
       <button class="small" data-undo>↺ Rückgängig</button><button class="small" data-redo>↻ Wiederholen</button></div>
     <div class="edwave" id="edWave"><canvas id="edCv"></canvas></div>
     <div class="selinfo" id="selInfo"></div>
     <div class="edtools">
       <button id="edPlay" class="green">▶ Anhören</button>
-      <button id="edCut" class="red">✂ Markiertes herausschneiden</button>
+      <button id="edCut" class="red">${pico('cut')} Markiertes herausschneiden</button>
       <button id="edKeep">Nur Markiertes behalten</button>
       <button id="edSplit">An der Linie teilen</button>
     </div>
@@ -2102,7 +2106,7 @@ function renderEditor(){
       <label class="check"><input type="checkbox" id="edFi" ${cl.fadeIn?'checked':''}> Sanft einblenden</label>
       <label class="check"><input type="checkbox" id="edFo" ${cl.fadeOut?'checked':''}> Sanft ausblenden</label>
     </div>
-    ${loopLen(cl.src)?`<div class="edtools looprow"><span class="lpi">🔁 Loop</span>
+    ${loopLen(cl.src)?`<div class="edtools looprow"><span class="lpi">${pico('loop')} Loop</span>
       <button id="lpLess" class="small">− 1 Runde</button><b id="lpInfo"></b><button id="lpMore" class="small">+ 1 Runde</button>
       ${f.tr===2?'<button id="lpFill" class="small purple">↦ Bis zum Ende von Spur 1</button>':''}
       <span class="hint">Tipp: Unter Sprache leiser stellen (etwa 30 %).</span></div>`:''}
@@ -2112,7 +2116,7 @@ function renderEditor(){
       <button id="edTrack" class="small purple">${f.tr===1?'⇩ Auf Spur 2 legen':'⇧ Auf Spur 1 legen'}</button>
       <button id="edDup" class="small">Kopieren</button>
       <button id="edReset" class="small" title="Originale Länge wiederherstellen">Ganze Länge zurückholen</button>
-      <button id="edDel" class="small red">✕ Teil entfernen</button>
+      <button id="edDel" class="small red">${pico('x')} Teil entfernen</button>
     </div>`;
   updUndo();drawEditor();bindEditor(cl);
 }
@@ -2168,7 +2172,7 @@ function bindEditor(cl){
     const t=S.cursor;if(t<.05||t>d()-.05)return;pushUndo();
     const f=F(),L={...cl,id:uid(),end:cl.start+t,fadeOut:false},Rr={...cl,id:uid(),start:cl.start+t,fadeIn:false};
     Rr.at=cl.at+t;
-    f.arr.splice(f.i,1,L,Rr);S.sel=Rr.id;S.cursor=0;afterEdit();toast('Geteilt ✓ – jetzt sind es zwei Teile.');
+    f.arr.splice(f.i,1,L,Rr);S.sel=Rr.id;S.cursor=0;afterEdit();toast('Geteilt – jetzt sind es zwei Teile.');
   };
   const g=$('#edGain');
   g.oninput=()=>{if(S.gainSnap==null)S.gainSnap=snap();cl.gain=+g.value;$('#edGainV').textContent=Math.round(cl.gain*100)+'%';drawEditor();};
@@ -2179,7 +2183,7 @@ function bindEditor(cl){
   $('#edRight').onclick=()=>{pushUndo();cl.at=Math.round((cl.at+.5)*10)/10;afterEdit();};
   $('#edTrack').onclick=()=>{
     const f=F();pushUndo();
-    f.arr.splice(f.i,1);(f.tr===1?T2():P.timeline).push(cl);toast('Auf Spur '+(f.tr===1?2:1)+' gelegt ✓');
+    f.arr.splice(f.i,1);(f.tr===1?T2():P.timeline).push(cl);toast('Auf Spur '+(f.tr===1?2:1)+' gelegt');
     afterEdit();
   };
   $('#edDup').onclick=()=>{const f=F();pushUndo();const n={...cl,id:uid(),at:cl.at+dur(cl)};f.arr.push(n);S.sel=n.id;afterEdit();toast('Kopie eingefügt');};
@@ -2189,9 +2193,9 @@ function bindEditor(cl){
     const setLen=(nd,msg)=>{const f=F();nd=Math.max(.5,nd);pushUndo();const old=dur(cl),oldEnd=cl.at+old;ensureLoop(cl.src,cl.start+nd);cl.end=cl.start+nd;
       if(f.tr===1){const dl=nd-old;for(const c of P.timeline)if(c!==cl&&c.at>=oldEnd-.001)c.at=Math.max(0,c.at+dl);}
       S.a=S.b=null;S.cursor=0;afterEdit();if(msg)toast(msg);};
-    $('#lpMore').onclick=()=>setLen(d()+LL,'Eine Runde länger ✓');
+    $('#lpMore').onclick=()=>setLen(d()+LL,'Eine Runde länger');
     $('#lpLess').onclick=()=>{if(d()>LL+.05)setLen(d()-LL,'Eine Runde kürzer');};
-    const lf=$('#lpFill');if(lf)lf.onclick=()=>{const t=total1()-cl.at;if(t<1)return;cl.fadeOut=true;setLen(t,'Läuft jetzt bis zum Ende von Spur 1 ✓');};
+    const lf=$('#lpFill');if(lf)lf.onclick=()=>{const t=total1()-cl.at;if(t<1)return;cl.fadeOut=true;setLen(t,'Läuft jetzt bis zum Ende von Spur 1');};
   }
   $('#edDel').onclick=()=>removeClip(cl);
 }
@@ -2204,13 +2208,13 @@ function cutSel(cl){
   const parts=[L,Rr].filter(p=>dur(p)>.03);
   f.arr.splice(f.i,1,...parts);
   S.sel=parts.length?parts[0].id:null;S.cursor=parts.length?dur(parts[0]):0;S.a=S.b=null;
-  afterEdit();toast('Herausgeschnitten ✂');
+  afterEdit();toast('Herausgeschnitten');
 }
 function removeClip(cl){const f=findClip(cl.id);if(!f)return;pushUndo();f.arr.splice(f.i,1);S.sel=null;S.a=S.b=null;afterEdit();toast('Teil entfernt. «Rückgängig» holt ihn zurück.');}
 function closeGaps(){
   if(!P.timeline.length)return;pushUndo();let t=0;
   for(const o of layout1()){o.c.at=t;t+=o.d;}
-  afterEdit();toast('Lücken in Spur 1 geschlossen ✓');
+  afterEdit();toast('Lücken in Spur 1 geschlossen');
 }
 function afterEdit(){stopPlay();S.pos=Math.min(S.pos,total());renderCut();dirty();}
 
@@ -2257,9 +2261,9 @@ async function saveBlob(blob,name,perm){
 function fname(ext){return safe(P&&P.name||'Podcast')+'_'+stamp()+'.'+ext;}
 function stamp(){const d=new Date(),z=n=>String(n).padStart(2,'0');return d.getFullYear()+'-'+z(d.getMonth()+1)+'-'+z(d.getDate())+'_'+z(d.getHours())+'-'+z(d.getMinutes());}
 function savedMsg(what,where){
-  if(where==='dir')return what+' gespeichert ✓ im Ordner «'+SAVE.dir.name+'»';
+  if(where==='dir')return what+' gespeichert im Ordner «'+SAVE.dir.name+'»';
   if(SAVE.dir)return what+' gespeichert im Ordner «Downloads» – der eigene Speicherordner war nicht erlaubt.';
-  return what+' gespeichert ✓ (im Ordner «Downloads»)';
+  return what+' gespeichert (im Ordner «Downloads»)';
 }
 $('#exportWav').onclick=async()=>{
   if(!total()){toast('Die Zeitleiste ist noch leer.');return;}
@@ -2307,18 +2311,19 @@ window.addEventListener('beforeunload',e=>{if(P){saveLocal();if(R.recording){e.p
 
 /* =============== Changelog (kurz, für Nutzer) =============== */
 const CHANGELOG=[
+ {v:'0.21',items:[['geaendert','Schlichte, gezeichnete Symbole statt Emojis und Sonderzeichen: z.B. Kopfhörer, Zahnrad, Loops, Dateien, Ordner, Schere und Häkchen. Sie sehen auf allen Geräten gleich aus.']]},
  {v:'0.20',items:[['neu','Eigenes Projekt-Format: Projekte werden als «.alpod»-Datei gespeichert, z.B. «Unser Podcast_2026-11-28_14-30.alpod». Windows zeigt sie nicht mehr als Ordner an, so geht beim Öffnen nichts verloren. Ältere ZIP-Projekte lassen sich weiterhin öffnen.'],['geaendert','Der Knopf heisst jetzt «Projekt speichern».']]},
  {v:'0.19',items:[['geaendert','Auch die fertige Audio-Datei (WAV) heisst jetzt wie das Projekt, mit Datum und Uhrzeit am Schluss – z.B. «Unser Podcast_2026-11-26_14-30.wav». Gilt auch für die Datei im ZIP.']]},
- {v:'0.18',items:[['neu','Loops 🔁: Retro-Melodie, Sanfte Melodie und die Natur-Klänge lassen sich ohne Pause wiederholen – beliebig lang, z.B. bis zum Ende des Gesprächs.'],['neu','Zwei neue Loops zum Drunterlegen: Jazz-Groove und Nachrichten-Hintergrund.'],['neu','Themen-Knopf «🔁 Loops» zeigt alle wiederholbaren Jingles.']]},
+ {v:'0.18',items:[['neu','Loops: Retro-Melodie, Sanfte Melodie und die Natur-Klänge lassen sich ohne Pause wiederholen – beliebig lang, z.B. bis zum Ende des Gesprächs.'],['neu','Zwei neue Loops zum Drunterlegen: Jazz-Groove und Nachrichten-Hintergrund.'],['neu','Themen-Knopf «Loops» zeigt alle wiederholbaren Jingles.']]},
  {v:'0.17',items:[['neu','16 neue Jingles in Themen: Jazz & Melodie, Wissen & News, Natur (Vögel, Bach, Wald, Regen) und Gaming. Beim Schneiden nach Thema auswählbar.'],['neu','Stimmhöhe: Stimme etwas höher oder tiefer machen, ohne das Tempo zu ändern.'],['geaendert','Neue, angenehmere Stimm-Klänge für Podcasts: Studio-Klang, Raumklang, Sanftes Echo, Telefon. Roboter, Unterwasser und andere laute Effekte entfernt.']]},
- {v:'0.16',items:[['neu','Aufnahmen lassen sich beim Schneiden umbenennen: auf den Stift ✎ neben dem Namen klicken.'],['geaendert','«ON AIR» leuchtet während der Aufnahme rot und blinkt – so ist klar, dass gerade aufgenommen wird.'],['geaendert','ZIP-Dateien bekommen beim Speichern Datum und Uhrzeit im Namen, z.B. «Mein Podcast_2026-11-25_14-30.zip». So sieht man, wann zuletzt gespeichert wurde.']]},
+ {v:'0.16',items:[['neu','Aufnahmen lassen sich beim Schneiden umbenennen: auf den Stift neben dem Namen klicken.'],['geaendert','«ON AIR» leuchtet während der Aufnahme rot und blinkt – so ist klar, dass gerade aufgenommen wird.'],['geaendert','ZIP-Dateien bekommen beim Speichern Datum und Uhrzeit im Namen, z.B. «Mein Podcast_2026-11-25_14-30.zip». So sieht man, wann zuletzt gespeichert wurde.']]},
  {v:'0.15',items:[['geaendert','Besser auf Tablets und Laptops mit HD-Auflösung und kleiner: kompaktere Kopfzeile, im Aufnahme-Studio ist der Aufnahme-Knopf ohne Scrollen sichtbar (Stichworte stehen jetzt darunter).'],['behoben','In Safari (iPhone, iPad, Mac) liessen sich Fenster wie die Einstellungen nicht scrollen, «Fertig» war nicht erreichbar. Gilt nur für Safari – auf Laptops und Tablets mit Chrome/Edge bleibt alles wie bisher.']]},
  {v:'0.14',items:[['neu','«Was ist neu?» in den Einstellungen zeigt diese Liste.'],['behoben','Zu hohe Fenster (z.B. Einstellungen) lassen sich auf kleinen Bildschirmen scrollen.']]},
  {v:'0.13',items:[['neu','Eigener Speicherordner für ZIP und WAV wählbar, z.B. OneDrive › Dokumente › Podcasts.'],['neu','Versionsnummer unten auf der Seite und in den Einstellungen.'],['geaendert','Beide Varianten (Schule und Schweiz) verwenden jetzt denselben Programmcode.']]},
  {v:'0.12',items:[['neu','Hilfe-Modus mit dem Knopf «? Hilfe»: Erklärungen beim Darüberfahren. Man kann nichts verändern, aber zwischen den Schritten wechseln.']]},
  {v:'0.11',items:[['neu','Kleiner Hinweis unten auf jeder Seite, wo die App entwickelt wurde.']]},
  {v:'0.10',items:[['neu','Zwei Varianten: für das Schulhaus Altstetterstrasse und für die ganze Schweiz.']]},
- {v:'0.9',items:[['neu','Einstellungen mit Themes: Standard, Altstetten und Hoher Kontrast (für Kinder mit Seheinschränkung).'],['behoben','Das ✓ bei fertigen Abschnitten war in zwei Themes unsichtbar.']]},
+ {v:'0.9',items:[['neu','Einstellungen mit Themes: Standard, Altstetten und Hoher Kontrast (für Kinder mit Seheinschränkung).'],['behoben','Das Häkchen bei fertigen Abschnitten war in zwei Themes unsichtbar.']]},
  {v:'0.8',items:[['geaendert','Schullogo mit Funkwellen am Turm – die Idee eines Kindes.']]},
  {v:'0.7',items:[['neu','Schullogo «Schulhaus im Mikrofon» auf dem Startbildschirm, oben und im Browser-Tab.']]},
  {v:'0.6',items:[['neu','Teile in beiden Spuren frei verschiebbar, sie rasten an Kanten ein. Knopf «Lücken schliessen».'],['neu','Zoom mit −/+, Regler oder Ctrl + Mausrad.'],['behoben','Teile in der oberen Spur sprangen immer an den Anfang.'],['behoben','Die Ansicht verrutschte beim Ziehen, und die rote Linie lag leicht neben den Teilen.']]},
@@ -2349,28 +2354,28 @@ function setTheme(id){
 }
 async function openSettings(){
   const cur=getTheme();
-  const html=`<h2>⚙ Einstellungen</h2><h3 style="margin-top:14px">Aussehen (Theme)</h3>
+  const html=`<h2>${pico('gear')} Einstellungen</h2><h3 style="margin-top:14px">Aussehen (Theme)</h3>
     <div class="themes">${THEMES.map(t=>`<label class="themeopt ${t.id===cur?'on':''}"><input type="radio" name="theme" value="${t.id}" ${t.id===cur?'checked':''}>
       <span class="swatch">${t.sw.map(c=>`<i style="background:${c}"></i>`).join('')}</span>
       <span><b>${t.name}</b><small>${t.desc}</small></span></label>`).join('')}</div>
     <p class="hint" style="margin:0">Die Wahl wird auf diesem Computer gespeichert und gilt für alle Projekte.</p>
     <h3 style="margin-top:20px">Speicherort für Projekt- und WAV-Dateien</h3>
     <div class="savebox"><div class="savewhere" id="saveWhere"></div>
-    ${FS_OK?`<div class="row" style="margin-top:8px"><button id="pickDir" class="blue small">📁 Ordner wählen …</button><button id="resetDir" class="small">Zurück zu «Downloads»</button></div>
+    ${FS_OK?`<div class="row" style="margin-top:8px"><button id="pickDir" class="blue small">${pico('folder')} Ordner wählen …</button><button id="resetDir" class="small">Zurück zu «Downloads»</button></div>
       <p class="hint" style="margin:8px 0 0">Tipp: Wählt einen Ordner in OneDrive, z.B. «Dokumente › Podcasts». Dann wird alles automatisch synchronisiert. Den Ordner «Dokumente» selbst kann man nicht wählen – nehmt einen Unterordner.</p>`
      :`<p class="hint" style="margin:8px 0 0">In diesem Browser kann man keinen eigenen Ordner wählen. Die Dateien landen im Download-Ordner. Mit Edge oder Chrome geht es.</p>`}</div>
-    <details class="changelog"><summary>📋 Was ist neu? (Changelog)</summary><div class="clbox">${changelogHtml()}</div></details>
+    <details class="changelog"><summary>${pico('list')} Was ist neu? (Changelog)</summary><div class="clbox">${changelogHtml()}</div></details>
     <p class="hint" style="margin:10px 0 0;text-align:right">${esc(BRAND.name)} · Version ${APP.stage} ${APP.version}</p>`;
   $('.mbox').classList.add('wide');
   const p=dialog(html,[{label:'Fertig',cls:'blue',value:1}]);
-  const updWhere=()=>{$('#saveWhere').innerHTML=SAVE.dir?`📁 Eigener Ordner: <b>«${esc(SAVE.dir.name)}»</b>`:'⬇ Download-Ordner des Browsers (meist «Downloads»)';if($('#resetDir'))$('#resetDir').disabled=!SAVE.dir;};
+  const updWhere=()=>{$('#saveWhere').innerHTML=SAVE.dir?`${pico('folder')} Eigener Ordner: <b>«${esc(SAVE.dir.name)}»</b>`:pico('download')+' Download-Ordner des Browsers (meist «Downloads»)';if($('#resetDir'))$('#resetDir').disabled=!SAVE.dir;};
   updWhere();
   if($('#pickDir'))$('#pickDir').onclick=async()=>{
     try{
       const h=await window.showDirectoryPicker({id:'podcast-speicher',mode:'readwrite',startIn:'documents'});
       try{if(await h.queryPermission({mode:'readwrite'})!=='granted')await h.requestPermission({mode:'readwrite'});}catch(e){}
       SAVE.dir=h;try{await DB.sput('saveDir',h);}catch(e){console.warn(e);}
-      updWhere();toast('Speicherordner: «'+h.name+'» ✓');
+      updWhere();toast('Speicherordner: «'+h.name+'»');
     }catch(e){if(e&&e.name!=='AbortError'){console.warn(e);toast('Dieser Ordner geht nicht. Wählt einen Unterordner, z.B. «Dokumente › Podcasts».',5000);}}
   };
   if($('#resetDir'))$('#resetDir').onclick=async()=>{SAVE.dir=null;try{await DB.sput('saveDir',null);}catch(e){}updWhere();toast('Dateien werden wieder im Ordner «Downloads» gespeichert.');};
@@ -2429,7 +2434,7 @@ const HELP=[
  // Kopfzeile
  ['#btnHome','Zurück zu den Projekten','Speichert und geht zurück zum Startbildschirm mit allen Projekten.'],
  ['#pTitle','Projektname','Der Name eures Podcasts. Ändern könnt ihr ihn im Schritt 1 · Planen.'],
- ['#saveState','Speicher-Anzeige','Zeigt, ob alles im Browser gespeichert ist. «Gespeichert ✓» heisst: alles in Ordnung.'],
+ ['#saveState','Speicher-Anzeige','Zeigt, ob alles im Browser gespeichert ist. «Im Browser gespeichert» mit Häkchen heisst: alles in Ordnung.'],
  ['#btnZip','Projekt speichern','Speichert das ganze Projekt als eine Projektdatei mit der Endung .alpod (Plan, Dateien, Aufnahmen, fertiger Podcast). Macht das am Ende jeder Lektion!'],
  ['.tabs [data-step=plan]','1 · Planen','Hier plant ihr: Thema, Team, Ablauf, Notizen und Material.'],
  ['.tabs [data-step=rec]','2 · Aufnehmen','Hier prüft ihr das Mikrofon und nehmt die Abschnitte eures Podcasts auf.'],
@@ -2479,7 +2484,7 @@ const HELP=[
  ['[data-fx=echo]','Klang: Sanftes Echo','Ein leises Echo, z.B. für eine besondere Stelle.'],
  ['[data-fx=telefon]','Klang: Telefon','Klingt wie am Telefon – gut für ein gespieltes Telefon-Interview.'],
  ['.pitchbox','Stimmhöhe','Macht die Stimme etwas höher oder tiefer, ohne dass sie schneller oder langsamer wird. Am besten nur wenig verändern.'],
- ['.jcats','Jingle-Themen','Zeigt nur die Jingles zu einem Thema: Allgemein, Jazz & Melodie, Wissen & News, Natur oder Gaming. «🔁 Loops» zeigt alle Jingles, die man beliebig lang wiederholen kann.'],
+ ['.jcats','Jingle-Themen','Zeigt nur die Jingles zu einem Thema: Allgemein, Jazz & Melodie, Wissen & News, Natur oder Gaming. «Loops» zeigt alle Jingles, die man beliebig lang wiederholen kann.'],
  ['.looprow','Loop','Dieser Jingle wiederholt sich ohne Pause. «+ 1 Runde» macht ihn länger, «− 1 Runde» kürzer. «Bis zum Ende von Spur 1» lässt ihn unter dem ganzen Gespräch laufen.'],
  ['label:has(#optNoise)','Rauschen verringern','Filtert leises Rauschen im Hintergrund weg.'],
  ['label:has(#optEcho)','Echo unterdrücken','Verhindert, dass der Raum hallt.'],
@@ -2497,7 +2502,7 @@ const HELP=[
  ['#sbFx','Aktiver Effekt','Dieser Stimm-Effekt ist eingeschaltet. Ändern unter «Einstellungen ändern».'],
  ['#sbMon','Mithören','Zeigt, ob ihr euch im Kopfhörer hört.'],
  ['#cheat .aseg[data-seg="-1"]','Freie Aufnahme','Für eine Aufnahme, die nicht im Ablauf steht.'],
- ['#cheat .aseg','Abschnitt im Ablauf','Klickt auf einen Abschnitt, um ihn als Nächstes aufzunehmen. ✓ heisst: schon aufgenommen.'],
+ ['#cheat .aseg','Abschnitt im Ablauf','Klickt auf einen Abschnitt, um ihn als Nächstes aufzunehmen. Ein Häkchen heisst: schon aufgenommen.'],
  ['#onair','ON AIR','Leuchtet, solange aufgenommen wird.'],
  ['#nowTitle,#nowLbl,#nowWho','Jetzt dran','Dieser Abschnitt wird als Nächstes aufgenommen.'],
  ['#nowNotes','Stichworte','Eure Stichworte aus dem Plan – als Spickzettel beim Sprechen.'],
@@ -2597,7 +2602,7 @@ async function toggleHelp(){
   setHelp(true);
   if(!seen){
     try{localStorage.setItem('aps-help-seen','1');}catch(e){}
-    await dialog(`<div class="bigicon">💡</div><h2>Hilfe-Modus</h2>
+    await dialog(`<div class="bigicon">${pico('bulb','64')}</div><h2>Hilfe-Modus</h2>
       <p><b>Zeige mit der Maus auf etwas</b> – einen Knopf, ein Feld oder einen Bereich. Dann erscheint eine kleine Erklärung, was man dort machen kann.</p>
       <p><b>Du kannst nichts kaputt machen:</b> Im Hilfe-Modus passiert beim Klicken und Tippen nichts.</p>
       <p><b>Herumschauen geht trotzdem:</b> Die Schritte oben (1 · Planen, 2 · Aufnehmen, 3 · Schneiden), A und B beim Aufnehmen, «Zurück zu den Projekten» und die Tutorials funktionieren weiter.</p>

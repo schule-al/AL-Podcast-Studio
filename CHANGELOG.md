@@ -1,6 +1,9 @@
 # Changelog Podcast-Studio
 
-Kurz und für Nutzer: was neu ist, was sich geändert hat, welche bemerkten Fehler behoben wurden. Gilt für beide Varianten (Schulhaus Altstetterstrasse und Schweiz). Dieselbe Liste steht in der App unter ⚙ Einstellungen › «Was ist neu?».
+Kurz und für Nutzer: was neu ist, was sich geändert hat, welche bemerkten Fehler behoben wurden. Gilt für beide Varianten (Schulhaus Altstetterstrasse und Schweiz). Dieselbe Liste steht in der App unter Einstellungen › «Was ist neu?».
+
+## Alpha 0.21
+- Geändert: Schlichte, gezeichnete Symbole statt Emojis und Sonderzeichen: z.B. Kopfhörer, Zahnrad, Loops, Dateien, Ordner, Schere und Häkchen. Sie sehen auf allen Geräten gleich aus.
 
 ## Alpha 0.20
 - Neu: Eigenes Projekt-Format «.alpod», z.B. «Unser Podcast_2026-11-28_14-30.alpod». Innen weiterhin ein ZIP, aber Windows zeigt die Datei nicht mehr als Ordner an. Ältere ZIP-Projekte lassen sich weiterhin öffnen.
@@ -10,9 +13,9 @@ Kurz und für Nutzer: was neu ist, was sich geändert hat, welche bemerkten Fehl
 - Geändert: Alle gespeicherten Dateien heissen wie das Projekt, Datum und Uhrzeit am Schluss: ZIP, fertige WAV-Datei und die WAV im ZIP, z.B. «Unser Podcast_2026-11-26_14-30.wav».
 
 ## Alpha 0.18
-- Neu: Loops 🔁: Retro-Melodie, Sanfte Melodie und die Natur-Klänge wiederholen sich ohne Pause, so lange man will (+ 1 Runde, − 1 Runde, «Bis zum Ende von Spur 1»).
+- Neu: Loops: Retro-Melodie, Sanfte Melodie und die Natur-Klänge wiederholen sich ohne Pause, so lange man will (+ 1 Runde, − 1 Runde, «Bis zum Ende von Spur 1»).
 - Neu: Zwei Loops zum Drunterlegen: Jazz-Groove und Nachrichten-Hintergrund.
-- Neu: Themen-Knopf «🔁 Loops» zeigt alle wiederholbaren Jingles.
+- Neu: Themen-Knopf «Loops» zeigt alle wiederholbaren Jingles.
 
 ## Alpha 0.17
 - Neu: 16 neue Jingles in Themen: Jazz & Melodie, Wissen & News, Natur (Vögel, Bach, Wald, Regen), Gaming. Beim Schneiden nach Thema auswählbar.
@@ -20,7 +23,7 @@ Kurz und für Nutzer: was neu ist, was sich geändert hat, welche bemerkten Fehl
 - Geändert: Angenehmere Stimm-Klänge für Podcasts: Studio-Klang, Raumklang, Sanftes Echo, Telefon. Roboter, Unterwasser und andere laute Effekte entfernt.
 
 ## Alpha 0.16
-- Neu: Aufnahmen beim Schneiden umbenennen: Stift ✎ neben dem Namen.
+- Neu: Aufnahmen beim Schneiden umbenennen: Stift neben dem Namen.
 - Geändert: «ON AIR» leuchtet während der Aufnahme rot und blinkt.
 - Geändert: ZIP-Dateien bekommen Datum und Uhrzeit im Namen, z.B. «Mein Podcast_2026-11-25_14-30.zip».
 
@@ -48,7 +51,7 @@ Kurz und für Nutzer: was neu ist, was sich geändert hat, welche bemerkten Fehl
 
 ## Alpha 0.9
 - Neu: Einstellungen mit Themes: Standard, Altstetten, Hoher Kontrast.
-- Behoben: ✓ bei fertigen Abschnitten war in zwei Themes unsichtbar.
+- Behoben: Häkchen bei fertigen Abschnitten war in zwei Themes unsichtbar.
 
 ## Alpha 0.8
 - Geändert: Schullogo mit Funkwellen am Turm (Idee eines Kindes).

@@ -19,7 +19,7 @@ Mit einem kostenlosen GitHub-Konto funktioniert GitHub Pages nur bei **öffentli
 2. Auf GitHub im Repository: **Settings → General → ganz unten «Danger Zone» → Change visibility → Make public**.
 3. **Settings → Pages**: bei *Source* «Deploy from a branch», Branch `main`, Ordner `/ (root)`, *Save*.
 4. 1–2 Minuten warten, dann https://mrprimeminister6.github.io/AL-Podcast-Studio/ öffnen und testen: Startseite, «App öffnen», Mikrofon-Freigabe, Aufnahme, Projekt speichern.
-5. Optional: Auf der Startseite des Repositorys rechts beim Zahnrad ⚙ (*About*) die Website-Adresse eintragen und «Use your GitHub Pages website» anhaken.
+5. Optional: Auf der Startseite des Repositorys rechts beim Zahnrad (*About*) die Website-Adresse eintragen und «Use your GitHub Pages website» anhaken.
 
 ## Gut zu wissen
 - Sichtbar wird beim Öffentlichmachen **alles** im Repository, auch alte Versionen und die Commit-Absender (GitHub-Name, Apple-Relay-Adresse).

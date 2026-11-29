@@ -1,6 +1,6 @@
 # Podcast-App: Versionen und Entwicklungsstand
 
-Stand: 28.11.2026 · aktuelle Version: **Alpha 0.20**
+Stand: 29.11.2026 · aktuelle Version: **Alpha 0.21**
 
 ## Zwei Varianten – ein Programm
 Es gibt **einen gemeinsamen Programmcode**. Die beiden Varianten unterscheiden sich nur im Marken-Block (Name, Logo, angebotene Themes). Alles andere ist Byte für Byte identisch (wird beim Bauen automatisch geprüft). Details: `docs/code-aufbau.md`.
@@ -34,7 +34,7 @@ Projekte als ZIP lassen sich in beiden Varianten öffnen.
 - Mac und Chromebook: noch nicht getestet (siehe Offene Punkte).
 
 ## Versionen
-Was sich in jeder Version geändert hat, steht kurz im Changelog: `CHANGELOG.md` (dieselbe Liste in der App unter ⚙ Einstellungen › «Was ist neu?»).
+Was sich in jeder Version geändert hat, steht kurz im Changelog: `CHANGELOG.md` (dieselbe Liste in der App unter Einstellungen › «Was ist neu?»).
 
 ## Projektdatei und Dateinamen
 - Projekte werden als **.alpod** gespeichert (ab 0.20, für beide Varianten gleich). Technisch ist das ein ZIP mit eigener Endung: Windows zeigt sie nicht als Ordner, die Kinder können nichts versehentlich auspacken. Umbenennen in .zip öffnet sie bei Bedarf als normales Archiv.
@@ -51,6 +51,7 @@ Die App ist für Podcasts, keine Spass-Show: Stimm-Effekte bleiben dezent und an
 - Jede ausgelieferte Version bekommt die nächste Nummer (Alpha 0.21, 0.22 …) und einen kurzen Changelog-Eintrag (Neu / Geändert / Behoben) – im Projekt, in der App und auf GitHub. Changelog insgesamt höchstens etwa 100 Zeilen.
 - Während der Alpha: nur die AL-Version bauen und mit den automatischen Tests prüfen (Funktionen, Bildschirmgrössen, Safari-Fenster, Jingles/Klang, Loops, Dateinamen). Ab Beta wieder beide Varianten. Die Benutzeroberfläche nur ab und zu von Hand kontrollieren.
 - Im gemeinsamen Code keine Markennamen fest einbauen (das Build-Skript prüft das).
+- Keine Emojis und keine Symbol-Schriftzeichen (✓ ✕ ✎ ⚙ …) in App, Doku und Antworten, ausser Nic erlaubt es ausdrücklich (Entscheid 29.11.2026). Stattdessen gezeichnete Linien-Icons über `pico()`. Regeln für Claude auch in `CLAUDE.md`.
 - Änderungen für einzelne Browser (z.B. Safari) nur gezielt für diesen Browser – nie auf Kosten der Tablets.
 - Ab und zu bei Nic nachfragen: Konnte das Programm schon im Unterricht gebraucht werden? Sind wir bereit für die Beta?
 
