@@ -2,3 +2,6 @@
 tests/*.png
 tests/*.zip
 __pycache__/
+
+# Testdateien aus tests/smoke.py
+tests/*.alpod
