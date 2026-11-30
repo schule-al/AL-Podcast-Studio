@@ -1,6 +1,6 @@
 # Podcast-App: Versionen und Entwicklungsstand
 
-Stand: 29.11.2026 · aktuelle Version: **Alpha 0.21**
+Stand: 30.11.2026 · aktuelle Version: **Alpha 0.22**
 
 ## Zwei Varianten – ein Programm
 Es gibt **einen gemeinsamen Programmcode**. Die beiden Varianten unterscheiden sich nur im Marken-Block (Name, Logo, angebotene Themes). Alles andere ist Byte für Byte identisch (wird beim Bauen automatisch geprüft). Details: `docs/code-aufbau.md`.
@@ -42,14 +42,17 @@ Was sich in jeder Version geändert hat, steht kurz im Changelog: `CHANGELOG.md`
 - Doppelklick-Öffnen geht erst mit der installierbaren Web-App (Datei-Zuordnung über Chrome/Edge) – Thema für die Beta.
 - Alles, was gespeichert wird (Projektdatei, fertige WAV, WAV in der Projektdatei), heisst «Projektname_JJJJ-MM-TT_HH-MM» – Projektname zuerst, Datum und Uhrzeit am Schluss.
 
+## Spuren
+Spur 1 (Sprache) und Spur 2 (Jingles, Musik) sind immer da. **Spur 3 ist freiwillig** (ab 0.22): Knopf «+ Spur 3» unter den Spurnamen, entfernen mit dem x-Symbol (Rückfrage, wenn noch Teile darin liegen; Rückgängig möglich). Wird nur gespeichert, wenn sie existiert (`track3` in projekt.json).
+
 ## Klang-Grundsatz
 Die App ist für Podcasts, keine Spass-Show: Stimm-Effekte bleiben dezent und angenehm (Studio-Klang, Raumklang, Sanftes Echo, Telefon), Stimmhöhe nur leicht (−4 bis +4 Halbtöne). Jingles sind kurze, angenehme Melodien, nach Themen sortiert (Allgemein, Jazz & Melodie, Wissen & News, Natur, Gaming), Lautstärke automatisch angeglichen.
 
 **Loops (ab 0.18):** One-Shots (Intros, Outros, Akzente, alles mit Spannungsbogen) bleiben wie sie sind. Gleichmässige Melodien und Klangteppiche sind nahtlose Loops: Retro-Melodie, Sanfte Melodie, Jazz-Groove, Nachrichten-Hintergrund, Vogelgezwitscher, Bach, Wald, Regen. Beim Schneiden: + 1 Runde / − 1 Runde / «Bis zum Ende von Spur 1», Ausblenden ist standardmässig an.
 
 ## Arbeitsweise
-- Jede ausgelieferte Version bekommt die nächste Nummer (Alpha 0.21, 0.22 …) und einen kurzen Changelog-Eintrag (Neu / Geändert / Behoben) – im Projekt, in der App und auf GitHub. Changelog insgesamt höchstens etwa 100 Zeilen.
-- Während der Alpha: nur die AL-Version bauen und mit den automatischen Tests prüfen (Funktionen, Bildschirmgrössen, Safari-Fenster, Jingles/Klang, Loops, Dateinamen). Ab Beta wieder beide Varianten. Die Benutzeroberfläche nur ab und zu von Hand kontrollieren.
+- Jede ausgelieferte Version bekommt die nächste Nummer (Alpha 0.23, 0.24 …) und einen kurzen Changelog-Eintrag (Neu / Geändert / Behoben) – im Projekt, in der App und auf GitHub. Changelog insgesamt höchstens etwa 100 Zeilen.
+- Während der Alpha: nur die AL-Version bauen und mit den automatischen Tests prüfen (Funktionen, Bildschirmgrössen, Safari-Fenster, Jingles/Klang, Loops, Dateinamen, Spur 3). Ab Beta wieder beide Varianten. Die Benutzeroberfläche nur ab und zu von Hand kontrollieren.
 - Im gemeinsamen Code keine Markennamen fest einbauen (das Build-Skript prüft das).
 - Keine Emojis und keine Symbol-Schriftzeichen (✓ ✕ ✎ ⚙ …) in App, Doku und Antworten, ausser Nic erlaubt es ausdrücklich (Entscheid 29.11.2026). Stattdessen gezeichnete Linien-Icons über `pico()`. Regeln für Claude auch in `CLAUDE.md`.
 - Änderungen für einzelne Browser (z.B. Safari) nur gezielt für diesen Browser – nie auf Kosten der Tablets.

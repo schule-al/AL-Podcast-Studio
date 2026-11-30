@@ -8,7 +8,7 @@
 <script>window.BRAND=null;</script>
 <!-- BRAND:END -->
 <script>
-window.APP={version:"0.21",stage:"Alpha"};
+window.APP={version:"0.22",stage:"Alpha"};
 (function(){var u=navigator.userAgent,ios=/iPad|iPhone|iPod/.test(u)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1),
  saf=/Safari/.test(u)&&!/Chrome|Chromium|CriOS|Edg|FxiOS|OPR|Android/.test(u);if(ios||saf)document.documentElement.classList.add("is-safari");})();
 (function(){var B=window.BRAND;document.title=B.name;
@@ -42,6 +42,7 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
 .red{background:var(--rec)!important;border-color:var(--rec)!important;color:#fff!important}
 .green{background:var(--cut)!important;border-color:var(--cut)!important;color:#fff!important}
 .purple{background:var(--jingle)!important;border-color:var(--jingle)!important;color:#fff!important}
+.teal{background:var(--w-file)!important;border-color:var(--w-file)!important;color:#fff!important}
 .big{font-size:19px;padding:12px 22px;min-height:52px;border-radius:14px}
 .small{min-height:36px;padding:5px 10px;font-size:15px;border-radius:10px}
 input,select,textarea{font:inherit;font-size:16px;color:var(--ink);background:#fff;border:2px solid var(--line);border-radius:12px;padding:9px 12px;width:100%}
@@ -243,7 +244,15 @@ label.ck{cursor:pointer}
 .segnav{margin-top:12px;justify-content:space-between}
 /* ---------- Schneiden: Spuren ---------- */
 .tlwrap{display:grid;grid-template-columns:86px minmax(0,1fr);gap:8px}
-.tllabels{padding-top:26px;display:grid;grid-template-rows:96px 76px;row-gap:8px}
+.tllabels{padding-top:26px;display:grid;grid-template-rows:96px 76px;grid-auto-rows:auto;row-gap:8px;align-content:start}
+.tllabels.has3{grid-template-rows:96px 76px 76px}
+.tlab.t3{background:rgba(27,154,176,.16)}
+.tlab.t3 span{display:flex;align-items:center;justify-content:space-between;gap:4px}
+.tr3del{border:0;background:transparent;font:inherit;font-size:17px;line-height:1;padding:0 4px;cursor:pointer;color:var(--soft);box-shadow:none;min-height:0}
+.tr3del:hover{color:var(--ink)}
+.tr3add{justify-self:start;font-size:13px;padding:4px 10px;min-height:0}
+.tr3add[hidden],#lab3[hidden],#tr3[hidden]{display:none!important}
+#tr3{height:76px;margin-top:8px;background:rgba(27,154,176,.07)}
 .tlab{border-radius:12px;padding:8px 10px;font-weight:600;font-size:15px;line-height:1.2;display:flex;flex-direction:column;justify-content:center}
 .tlab small{font-weight:400;font-size:12px;color:var(--soft)}
 .tlab.t1{background:var(--clip-l)} .tlab.t2{background:var(--jingle-l)}
@@ -296,7 +305,7 @@ label.ck{cursor:pointer}
 :root[data-theme=altstetten] .countdown{background:rgba(31,79,166,.92)}
 :root[data-theme=altstetten] :is(.tlscroll){background:#e9eef6}
 :root[data-theme=altstetten] .track{background:rgba(31,79,166,.06)}
-:root[data-theme=altstetten] #tr2{background:rgba(17,19,24,.05)}
+:root[data-theme=altstetten] #tr2,:root[data-theme=altstetten] #tr3{background:rgba(17,19,24,.05)}
 :root[data-theme=altstetten] .clip .lbl{color:#0f2c66}
 :root[data-theme=altstetten] :is(.nownotes){background:#f6f8fc;border-color:#c9d5ec}
 :root[data-theme=altstetten] .timerbox{background:#eef2f8}
@@ -357,7 +366,7 @@ label.ck{cursor:pointer}
 :root[data-theme=kontrast] .onair.live{background:#a0001b!important;border-color:#000!important}
 :root[data-theme=kontrast] .tlscroll{background:#fff;border:3px solid #000}
 :root[data-theme=kontrast] .track{background:#f2f2f2;outline:2px solid #000}
-:root[data-theme=kontrast] #tr2{background:#f2f2f2}
+:root[data-theme=kontrast] #tr2,:root[data-theme=kontrast] #tr3{background:#f2f2f2}
 :root[data-theme=kontrast] .tlab{border:3px solid #000;color:#000}
 :root[data-theme=kontrast] .tlab small{color:#000}
 :root[data-theme=kontrast] .clip{border:3px solid #000}
@@ -777,7 +786,7 @@ html.is-safari.modal-open,html.is-safari.modal-open body{overflow:hidden}
               <span class="grow"></span>
               <button id="undoBtn" class="small" data-undo>↺ Rückgängig</button>
               <button id="redoBtn" class="small" data-redo>↻ Wiederholen</button>
-              <button id="gapBtn" class="small" title="Alle Teile in Spur 1 lückenlos aneinanderreihen">⇤ Lücken schliessen</button>
+              <button id="gapBtn" class="small" title="Alle Teile in Spur 1 lückenlos aneinanderreihen"><span data-pico="tostart"></span> Lücken schliessen</button>
               <span class="zoombox"><button id="zoomOut" class="small" aria-label="Herauszoomen">−</button>
                 <input type="range" id="zoom" min="0" max="100" step="1" value="40" aria-label="Zoom">
                 <button id="zoomIn" class="small" aria-label="Hineinzoomen">+</button>
@@ -787,18 +796,21 @@ html.is-safari.modal-open,html.is-safari.modal-open body{overflow:hidden}
               <div class="tllabels">
                 <div class="tlab t1">Spur 1<small>Sprache</small></div>
                 <div class="tlab t2">Spur 2<small>Jingles, Musik</small></div>
+                <div class="tlab t3" id="lab3" hidden><span>Spur 3<button class="tr3del" id="tr3Del" title="Spur 3 entfernen" aria-label="Spur 3 entfernen"><span data-pico="x"></span></button></span><small>Geräusche, Musik</small></div>
+                <button class="small tr3add" id="tr3Add" title="Eine dritte Spur hinzufügen">+ Spur 3</button>
               </div>
               <div class="tlscroll" id="tlScroll">
                 <div class="tlinner" id="tlInner">
                   <canvas id="ruler"></canvas>
                   <div class="track" id="tr1" data-tr="1"></div>
                   <div class="track" id="tr2" data-tr="2"></div>
+                  <div class="track" id="tr3" data-tr="3" hidden></div>
                   <div id="dropLine"><span></span></div>
                   <div id="playhead"></div>
                 </div>
               </div>
             </div>
-            <p class="hint" style="margin:10px 0 0">Bausteine und Teile mit der Maus frei an jede Stelle ziehen – sie rasten an den Kanten anderer Teile ein. <b>Spur 1</b> für die Sprache, <b>Spur 2</b> für Jingles und Musik, die darüber laufen. Zoomen: <b>−/+</b>, Regler oder <b>Ctrl + Mausrad</b>. Leertaste = Abspielen/Stopp.</p>
+            <p class="hint" style="margin:10px 0 0">Bausteine und Teile mit der Maus frei an jede Stelle ziehen – sie rasten an den Kanten anderer Teile ein. <b>Spur 1</b> für die Sprache, <b>Spur 2</b> für Jingles und Musik, die darüber laufen. Braucht ihr mehr Platz, fügt mit <b>+ Spur 3</b> eine dritte Spur hinzu. Zoomen: <b>−/+</b>, Regler oder <b>Ctrl + Mausrad</b>. Leertaste = Abspielen/Stopp.</p>
           </div>
           <div class="card" id="editor"></div>
           <div class="jump" style="margin-bottom:18px"><button class="big" data-go="plan">← Plan anschauen oder ändern</button><button class="big red" data-go="rec">● Noch etwas aufnehmen</button></div>
@@ -858,8 +870,9 @@ const fmtSize=b=>b<1024?b+' B':b<1048576?Math.round(b/1024)+' KB':(b/1048576).to
 const safe=n=>(String(n||'').replace(/[\\/:*?"<>|\u0000-\u001f]+/g,'_').trim().slice(0,70))||'datei';
 const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
 let toastT;
-const PIC={"gear": "<circle cx=\"12\" cy=\"12\" r=\"3\"/><path d=\"M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z\"/>", "headphones": "<path d=\"M3 18v-6a9 9 0 0 1 18 0v6\"/><path d=\"M21 19a2 2 0 0 1-2 2h-1v-6h3zM3 19a2 2 0 0 0 2 2h1v-6H3z\"/>", "headoff": "<path d=\"M3 18v-6a9 9 0 0 1 15.4-6.4M21 12v6\"/><path d=\"M21 19a2 2 0 0 1-2 2h-1v-6h3zM3 19a2 2 0 0 0 2 2h1v-6H3z\"/><path d=\"M2 2l20 20\"/>", "mic": "<rect x=\"9\" y=\"3\" width=\"6\" height=\"11\" rx=\"3\"/><path d=\"M5 11a7 7 0 0 0 14 0M12 18v3M8 21h8\"/>", "pencil": "<path d=\"M4 20l1-5L16 4l4 4L9 19z\"/><path d=\"M13.5 6.5l4 4\"/>", "skipback": "<path d=\"M6 5v14\"/><path d=\"M19 5L9 12l10 7z\"/>", "bulb": "<path d=\"M9 18h6M10 21h4\"/><path d=\"M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0 0 12 3z\"/>", "x": "<path d=\"M6 6l12 12M18 6L6 18\"/>", "check": "<path d=\"M5 12l5 5 9-10\"/>", "loop": "<path d=\"M17 2l4 4-4 4\"/><path d=\"M3 11v-1a4 4 0 0 1 4-4h14\"/><path d=\"M7 22l-4-4 4-4\"/><path d=\"M21 13v1a4 4 0 0 1-4 4H3\"/>", "cut": "<circle cx=\"6\" cy=\"7\" r=\"3\"/><circle cx=\"6\" cy=\"17\" r=\"3\"/><path d=\"M8.5 8.5L20 19M8.5 15.5L20 5\"/>", "folder": "<path d=\"M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z\"/>", "download": "<path d=\"M12 4v11M7 10l5 5 5-5M5 20h14\"/>", "list": "<path d=\"M9 6h12M9 12h12M9 18h12M4 6h.01M4 12h.01M4 18h.01\"/>", "warn": "<path d=\"M12 3l10 18H2z\"/><path d=\"M12 10v5M12 18h.01\"/>", "file": "<path d=\"M14 3H6v18h12V7z\"/><path d=\"M14 3v4h4\"/>", "filetext": "<path d=\"M14 3H6v18h12V7z\"/><path d=\"M14 3v4h4M9 12h6M9 16h6\"/>", "music": "<path d=\"M9 18V5l11-2v13\"/><circle cx=\"6\" cy=\"18\" r=\"3\"/><circle cx=\"17\" cy=\"16\" r=\"3\"/>", "book": "<path d=\"M12 6c-2-1.5-5-2-8-1.5V19c3-.5 6 0 8 1.5 2-1.5 5-2 8-1.5V4.5c-3-.5-6 0-8 1.5zM12 6v14.5\"/>"};
+const PIC={"gear": "<circle cx=\"12\" cy=\"12\" r=\"3\"/><path d=\"M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z\"/>", "headphones": "<path d=\"M3 18v-6a9 9 0 0 1 18 0v6\"/><path d=\"M21 19a2 2 0 0 1-2 2h-1v-6h3zM3 19a2 2 0 0 0 2 2h1v-6H3z\"/>", "headoff": "<path d=\"M3 18v-6a9 9 0 0 1 15.4-6.4M21 12v6\"/><path d=\"M21 19a2 2 0 0 1-2 2h-1v-6h3zM3 19a2 2 0 0 0 2 2h1v-6H3z\"/><path d=\"M2 2l20 20\"/>", "mic": "<rect x=\"9\" y=\"3\" width=\"6\" height=\"11\" rx=\"3\"/><path d=\"M5 11a7 7 0 0 0 14 0M12 18v3M8 21h8\"/>", "pencil": "<path d=\"M4 20l1-5L16 4l4 4L9 19z\"/><path d=\"M13.5 6.5l4 4\"/>", "skipback": "<path d=\"M6 5v14\"/><path d=\"M19 5L9 12l10 7z\"/>", "bulb": "<path d=\"M9 18h6M10 21h4\"/><path d=\"M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0 0 12 3z\"/>", "x": "<path d=\"M6 6l12 12M18 6L6 18\"/>", "check": "<path d=\"M5 12l5 5 9-10\"/>", "loop": "<path d=\"M17 2l4 4-4 4\"/><path d=\"M3 11v-1a4 4 0 0 1 4-4h14\"/><path d=\"M7 22l-4-4 4-4\"/><path d=\"M21 13v1a4 4 0 0 1-4 4H3\"/>", "cut": "<circle cx=\"6\" cy=\"7\" r=\"3\"/><circle cx=\"6\" cy=\"17\" r=\"3\"/><path d=\"M8.5 8.5L20 19M8.5 15.5L20 5\"/>", "folder": "<path d=\"M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z\"/>", "download": "<path d=\"M12 4v11M7 10l5 5 5-5M5 20h14\"/>", "list": "<path d=\"M9 6h12M9 12h12M9 18h12M4 6h.01M4 12h.01M4 18h.01\"/>", "warn": "<path d=\"M12 3l10 18H2z\"/><path d=\"M12 10v5M12 18h.01\"/>", "file": "<path d=\"M14 3H6v18h12V7z\"/><path d=\"M14 3v4h4\"/>", "filetext": "<path d=\"M14 3H6v18h12V7z\"/><path d=\"M14 3v4h4M9 12h6M9 16h6\"/>", "music": "<path d=\"M9 18V5l11-2v13\"/><circle cx=\"6\" cy=\"18\" r=\"3\"/><circle cx=\"17\" cy=\"16\" r=\"3\"/>", "book": "<path d=\"M12 6c-2-1.5-5-2-8-1.5V19c3-.5 6 0 8 1.5 2-1.5 5-2 8-1.5V4.5c-3-.5-6 0-8 1.5zM12 6v14.5\"/>", "arrowdown": "<path d=\"M12 5v14M6 13l6 6 6-6\"/>", "arrowup": "<path d=\"M12 19V5M6 11l6-6 6 6\"/>", "toend": "<path d=\"M4 12h13M13 7l5 5-5 5M20 5v14\"/>", "tostart": "<path d=\"M20 12H7M11 7l-5 5 5 5M4 5v14\"/>"};
 const pico=(n,s='1.15em')=>`<svg class="pico" viewBox="0 0 24 24" width="${s}" height="${s}" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${PIC[n]||''}</svg>`;
+document.querySelectorAll('[data-pico]').forEach(e=>{e.outerHTML=pico(e.dataset.pico);});
 function toast(msg,ms=2600){const t=$('#toast');t.textContent=msg;t.classList.add('show');clearTimeout(toastT);toastT=setTimeout(()=>t.classList.remove('show'),ms);}
 function download(blob,name){const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),8000);}
 
@@ -1266,7 +1279,7 @@ const LOOPB={};
 function tileLoop(base,n){const L=base.length,o=new AudioBuffer({length:L*n,numberOfChannels:1,sampleRate:base.sampleRate}),d=o.getChannelData(0),s=base.getChannelData(0);for(let k=0;k<n;k++)d.set(s,k*L);return o;}
 function loopLen(src){const b=LOOPB[src];return b?b.duration:0;}
 function ensureLoop(src,sec){const b=LOOPB[src];if(!b||!audio[src]||audio[src].duration>=sec-1e-6)return;audio[src]=tileLoop(b,Math.min(Math.ceil(sec/b.duration)+2,Math.ceil(1200/b.duration)));}
-function ensureLoops(){if(!P)return;for(const cl of [...(P.timeline||[]),...T2()])ensureLoop(cl.src,cl.end);}
+function ensureLoops(){if(!P)return;for(const cl of [...(P.timeline||[]),...T2(),...T3()])ensureLoop(cl.src,cl.end);}
 const jinglesReady=(async()=>{for(const j of JINGLES){try{const b=await renderJingle(j),k='j:'+j.id;if(j.loop){LOOPB[k]=b;audio[k]=tileLoop(b,3);}else audio[k]=b;}catch(e){console.warn('Jingle',j.id,e);}}})();
 
 /* =============== Projekt =============== */
@@ -1278,7 +1291,7 @@ function blankProject(name){
 }
 function setSave(t,warn,ok){const e=$('#saveState');e.innerHTML=esc(t)+(ok?' '+pico('check'):'');e.classList.toggle('warn',!!warn);}
 function updCounts(){if(!P)return;
-  const a=P.plan.abschnitte.length,r=P.recordings.length,t=P.timeline.length+(P.track2||[]).length;
+  const a=P.plan.abschnitte.length,r=P.recordings.length,t=P.timeline.length+(P.track2||[]).length+(P.track3||[]).length;
   $('#cntPlan').textContent=a?a+' Abschnitte':'';$('#cntRec').textContent=r?r+(r===1?' Aufnahme':' Aufnahmen'):'';$('#cntCut').textContent=t?fmtS(total())+' Min.':'';}
 function dirty(){if(!P)return;updCounts();P.updated=Date.now();setSave('Speichert …');clearTimeout(saveTimer);saveTimer=setTimeout(saveLocal,700);}
 function wavFor(id){if(!wavCache[id]&&audio[id])wavCache[id]=encodeWav(audio[id]);return wavCache[id];}
@@ -1292,7 +1305,7 @@ async function saveLocal(){
 function clearAudio(){for(const k of Object.keys(audio))if(!k.startsWith('j:'))delete audio[k];for(const k of Object.keys(wavCache))delete wavCache[k];}
 async function loadProject(obj){
   clearAudio();
-  const p={...obj,plan:{thema:'',publikum:'',team:[],abschnitte:[],notizen:'',...(obj.plan||{})},files:obj.files||[],recordings:[],timeline:obj.timeline||[],track2:obj.track2||[]};
+  const p={...obj,plan:{thema:'',publikum:'',team:[],abschnitte:[],notizen:'',...(obj.plan||{})},files:obj.files||[],recordings:[],timeline:obj.timeline||[],track2:obj.track2||[],...(Array.isArray(obj.track3)?{track3:obj.track3}:{})};
   for(const r of obj.recordings||[]){
     const {wav,...meta}=r;
     if(wav){try{audio[r.id]=await decodeAudio(new Uint8Array(await wav.arrayBuffer()));wavCache[r.id]=wav;}catch(e){console.warn('Aufnahme defekt',e);}}
@@ -1300,7 +1313,7 @@ async function loadProject(obj){
   }
   for(const f of p.files){if(isAudio(f)){try{audio['f:'+f.id]=await decodeAudio(new Uint8Array(await f.blob.arrayBuffer()));}catch(e){}}}
   await jinglesReady;
-  p.timeline=p.timeline.filter(c=>audio[c.src]);p.track2=p.track2.filter(c=>audio[c.src]);ensureAt(p.timeline);
+  p.timeline=p.timeline.filter(c=>audio[c.src]);p.track2=p.track2.filter(c=>audio[c.src]);if(p.track3)p.track3=p.track3.filter(c=>audio[c.src]);ensureAt(p.timeline);
   P=p;S.undo=[];S.redo=[];R.seg=null;R.setupDone=false;S.sel=null;S.pos=0;S.zoomAuto=true;
   showApp();
 }
@@ -1347,6 +1360,7 @@ $('#zipIn').onchange=async e=>{
     const obj={id:j.id||uid(),name:j.name||'Podcast',created:j.created||Date.now(),updated:j.updated||Date.now(),plan:j.plan,timeline:j.timeline||[],
       files:(j.files||[]).filter(x=>map[pre+x.path]).map(x=>({id:x.id,name:x.name,type:x.type,size:x.size,blob:new Blob([map[pre+x.path]],{type:x.type||''})})),
       track2:j.track2||[],
+      ...(Array.isArray(j.track3)?{track3:j.track3}:{}),
       recordings:(j.recordings||[]).filter(x=>map[pre+x.path]).map(x=>({id:x.id,name:x.name,created:x.created,dur:x.dur,seg:x.seg??null,wav:new Blob([map[pre+x.path]],{type:'audio/wav'})}))};
     let local=null;try{local=await DB.get(obj.id);}catch(_){}
     if(local&&local.updated>obj.updated){
@@ -1470,7 +1484,7 @@ $('#fileList').onclick=async e=>{
   if(d){const x=P.files.find(f=>f.id===d.dataset.del);if(!x)return;
     if(!await ask(`Datei «${x.name}» entfernen?`,'Entfernen'))return;
     P.files=P.files.filter(f=>f!==x);
-    if(P.timeline.some(c=>c.src==='f:'+x.id)||T2().some(c=>c.src==='f:'+x.id)){pushUndo();removeSrc('f:'+x.id);}
+    if(P.timeline.some(c=>c.src==='f:'+x.id)||T2().some(c=>c.src==='f:'+x.id)||T3().some(c=>c.src==='f:'+x.id)){pushUndo();removeSrc('f:'+x.id);}
     delete audio['f:'+x.id];renderFiles();dirty();}
 };
 
@@ -1809,7 +1823,7 @@ $('#recList').onclick=async e=>{
   if(tc){addClip(tc.dataset.tocut,1);toast('In Spur 1 eingefügt');}
   if(dl){
     const r=P.recordings.find(x=>x.id===dl.dataset.del);if(!r)return;
-    const used=P.timeline.some(c=>c.src===r.id)||T2().some(c=>c.src===r.id);
+    const used=P.timeline.some(c=>c.src===r.id)||T2().some(c=>c.src===r.id)||T3().some(c=>c.src===r.id);
     if(!await ask(`Aufnahme «${r.name}» löschen?`+(used?' Sie wird auch aus dem Schnitt entfernt.':''),'Löschen'))return;
     stopPlay();
     if(used){pushUndo();removeSrc(r.id);}
@@ -1852,25 +1866,31 @@ function playBuf(buf,off,dur,gain,onstop){
 const S={jcat:'alle',sel:null,a:null,b:null,cursor:0,pos:0,zoom:40,zoomAuto:true,undo:[],redo:[],edPos:null,gainSnap:null,drag:null};
 const dur=c=>c.end-c.start;
 const T2=()=>(P.track2||(P.track2=[]));
+/* Spur 3 ist freiwillig: P.track3 ist nur ein Array, wenn die Kinder sie hinzugefügt haben */
+const has3=()=>!!P&&Array.isArray(P.track3);
+const T3=()=>has3()?P.track3:[];
+const TRK=n=>n===1?P.timeline:n===2?T2():T3();
+const nTracks=()=>has3()?3:2;
 function layout1(){return P.timeline.slice().sort((a,b)=>a.at-b.at).map(c=>({c,s:c.at,d:dur(c)}));}
 const total1=()=>Math.max(0,...P.timeline.map(c=>c.at+dur(c)));
 function ensureAt(list){let t=0;for(const c of list){if(typeof c.at!=='number'||isNaN(c.at))c.at=t;t=c.at+dur(c);}}
-const total=()=>Math.max(total1(),...T2().map(c=>c.at+dur(c)),0);
+const total=()=>Math.max(total1(),...T2().map(c=>c.at+dur(c)),...T3().map(c=>c.at+dur(c)),0);
 function findClip(id){
   let i=P.timeline.findIndex(c=>c.id===id);if(i>=0)return{cl:P.timeline[i],arr:P.timeline,i,tr:1};
   i=T2().findIndex(c=>c.id===id);if(i>=0)return{cl:T2()[i],arr:T2(),i,tr:2};
+  i=T3().findIndex(c=>c.id===id);if(i>=0)return{cl:T3()[i],arr:T3(),i,tr:3};
   return null;
 }
 function clipStart(f){return f.cl.at;}
-function removeSrc(src){P.timeline=P.timeline.filter(c=>c.src!==src);P.track2=T2().filter(c=>c.src!==src);}
+function removeSrc(src){P.timeline=P.timeline.filter(c=>c.src!==src);P.track2=T2().filter(c=>c.src!==src);if(has3())P.track3=P.track3.filter(c=>c.src!==src);}
 function srcInfo(src){
   if(src.startsWith('j:')){const j=JINGLES.find(x=>'j:'+x.id===src);return{name:j?j.name:'Jingle',kind:'jingle',color:cssv('--w-jin'),light:cssv('--w-jin-l')};}
   if(src.startsWith('f:')){const f=P.files.find(x=>'f:'+x.id===src);return{name:f?f.name:'Ton',kind:'file',color:cssv('--w-file'),light:cssv('--w-file-l')};}
   const r=P.recordings.find(x=>x.id===src);return{name:r?r.name:'Aufnahme',kind:'rec',color:cssv('--w-rec'),light:cssv('--w-rec-l')};
 }
 // Rückgängig / Wiederholen
-const snap=()=>JSON.stringify({a:P.timeline,b:T2()});
-function restore(s){const o=JSON.parse(s);P.timeline=o.a;P.track2=o.b;}
+const snap=()=>JSON.stringify({a:P.timeline,b:T2(),c:has3()?P.track3:null});
+function restore(s){const o=JSON.parse(s);P.timeline=o.a;P.track2=o.b;if(Array.isArray(o.c))P.track3=o.c;else delete P.track3;}
 function pushUndo(){S.undo.push(snap());if(S.undo.length>100)S.undo.shift();S.redo=[];updUndo();}
 function updUndo(){
   document.querySelectorAll('[data-undo]').forEach(b=>b.disabled=!S.undo.length);
@@ -1887,7 +1907,7 @@ function newClip(src){const b=audio[src];if(!b)return null;const L=loopLen(src);
 function addClip(src,tr=1,at){
   const cl=newClip(src);if(!cl)return;
   pushUndo();
-  if(tr===2){cl.at=Math.max(0,at??S.pos);T2().push(cl);}
+  if(tr===2||tr===3&&has3()){cl.at=Math.max(0,at??S.pos);TRK(tr).push(cl);}
   else{const f=findClip(S.sel);cl.at=f&&f.tr===1?f.cl.at+dur(f.cl):total1();P.timeline.push(cl);}
   S.sel=cl.id;S.a=S.b=null;S.cursor=0;
   if(step==='cut')renderCut();
@@ -1899,10 +1919,10 @@ function renderCut(){
 }
 function renderSources(){
   const f=findClip(S.sel);
-  $('#insHint').innerHTML=`Bausteine in eine Spur <b>ziehen</b> – oder klicken:<br><b>+1</b> = Spur 1, ${f&&f.tr===1?'nach «'+esc(srcInfo(f.cl.src).name)+'»':'ans Ende'}<br><b>+2</b> = Spur 2, bei der roten Linie (${fmt(S.pos)})`;
+  $('#insHint').innerHTML=`Bausteine in eine Spur <b>ziehen</b> – oder klicken:<br><b>+1</b> = Spur 1, ${f&&f.tr===1?'nach «'+esc(srcInfo(f.cl.src).name)+'»':'ans Ende'}<br><b>+2</b> = Spur 2${has3()?', <b>+3</b> = Spur 3':''}, bei der roten Linie (${fmt(S.pos)})`;
   const row=(src,name,sub,color,ren,loop)=>`<div class="src" draggable="true" data-src="${esc(src)}"><button class="small" data-pre="${esc(src)}" aria-label="Probehören">▶</button>
     <div class="nm"><span class="dot" style="display:inline-block;background:${color};margin-right:6px"></span><span class="nmt">${esc(name)}</span>${ren?`<button class="renbtn" data-ren="${esc(src)}" title="Umbenennen" aria-label="Aufnahme umbenennen">${pico('pencil')}</button>`:''}<small>${loop?pico('loop','1em')+' ':''}${esc(sub)}</small></div>
-    <div class="adds"><button class="green addb" data-add="${esc(src)}" data-tr="1" title="In Spur 1 einfügen">+1</button><button class="purple addb" data-add="${esc(src)}" data-tr="2" title="In Spur 2 bei der roten Linie einfügen">+2</button></div></div>`;
+    <div class="adds"><button class="green addb" data-add="${esc(src)}" data-tr="1" title="In Spur 1 einfügen">+1</button><button class="purple addb" data-add="${esc(src)}" data-tr="2" title="In Spur 2 bei der roten Linie einfügen">+2</button>${has3()?`<button class="teal addb" data-add="${esc(src)}" data-tr="3" title="In Spur 3 bei der roten Linie einfügen">+3</button>`:''}</div></div>`;
   $('#srcRec').innerHTML=P.recordings.length?P.recordings.filter(r=>audio[r.id]).map(r=>row(r.id,r.name,fmt(r.dur),'var(--w-rec)',true)).join(''):'<p class="hint">Noch keine Aufnahmen – geht zu Schritt 2.</p>';
   $('#jCats').innerHTML=JCATS.map(([id,n])=>`<button class="jcat ${S.jcat===id?'on':''}" data-jcat="${id}">${id==='loop'?pico('loop')+' ':''}${n}</button>`).join('');
   $('#srcJingle').innerHTML=JINGLES.filter(j=>audio['j:'+j.id]&&(S.jcat==='alle'||(S.jcat==='loop'?j.loop:j.cat===S.jcat))).map(j=>row('j:'+j.id,j.name,j.loop?'Loop · '+j.hint:j.hint+' · '+j.dur.toFixed(1)+' s','var(--w-jin)',false,j.loop)).join('');
@@ -1974,6 +1994,8 @@ function renderTimeline(){
   const ch=(c,s,tr)=>{const i=srcInfo(c.src);return `<div class="clip k-${i.kind} ${c.id===S.sel?'sel':''}" draggable="true" data-id="${esc(c.id)}" data-tr="${tr}" style="left:${10+s*z}px;width:${Math.max(3,dur(c)*z)}px;background:${i.light}" title="${esc(i.name)} (${fmt(dur(c))})"><canvas></canvas><div class="lbl">${loopLen(c.src)?pico('loop','1em')+' ':''}${esc(i.name)}</div></div>`;};
   $('#tr1').innerHTML=P.timeline.length?layout1().map(o=>ch(o.c,o.s,1)).join(''):'<div class="thint">Spur 1: Zieht eine Aufnahme hierher – an jede beliebige Stelle.</div>';
   $('#tr2').innerHTML=T2().length?T2().map(c=>ch(c,c.at,2)).join(''):'<div class="thint">Spur 2: Hierher einen Jingle ziehen. Er darf über die Sprache laufen.</div>';
+  const h3=has3();$('#tr3').hidden=!h3;$('#lab3').hidden=!h3;$('#tr3Add').hidden=h3;$('.tllabels').classList.toggle('has3',h3);
+  $('#tr3').innerHTML=h3?(T3().length?T3().map(c=>ch(c,c.at,3)).join(''):'<div class="thint">Spur 3: z.B. Geräusche oder Musik, die zusätzlich laufen sollen.</div>'):'';
   inner.querySelectorAll('.clip').forEach(el=>{
     const f=findClip(el.dataset.id);if(!f)return;const i=srcInfo(f.cl.src),b=audio[f.cl.src];
     if(b)drawWave(el.querySelector('canvas'),b,f.cl.start,f.cl.end,i.color,i.light,f.cl.gain);
@@ -2027,8 +2049,8 @@ tlInner.ondragstart=e=>{
 };
 function dropCalc(e){
   const z=S.zoom,x=(e.clientX-tlInner.getBoundingClientRect().left-10)/z;
-  const r2=$('#tr2').getBoundingClientRect();
-  const tr=e.clientY>=r2.top-4?2:1;
+  const r2=$('#tr2').getBoundingClientRect(),r3=$('#tr3').getBoundingClientRect();
+  const tr=has3()&&e.clientY>=r3.top-4?3:e.clientY>=r2.top-4?2:1;
   let at=Math.max(0,x-(S.drag?.off||0)),snapped=false;
   const dl=S.drag?.type==='move'?(findClip(S.drag.id)?dur(findClip(S.drag.id).cl):0):(audio[S.drag?.src]?.duration||0);
   const edges=[0,S.pos];for(const {cl,s} of allPlaced()){if(cl.id===S.drag?.id)continue;edges.push(s,s+dur(cl));}
@@ -2052,7 +2074,7 @@ tlInner.ondrop=e=>{
   let cl;
   if(dr.type==='new'){cl=newClip(dr.src);if(!cl)return;pushUndo();}
   else{const f=findClip(dr.id);if(!f)return;pushUndo();cl=f.cl;f.arr.splice(f.i,1);}
-  cl.at=d.at;(d.tr===1?P.timeline:T2()).push(cl);
+  cl.at=d.at;TRK(d.tr).push(cl);
   S.sel=cl.id;S.a=S.b=null;S.cursor=0;
   afterEdit();toast('In Spur '+d.tr+' bei '+fmt(d.at));
 };
@@ -2070,7 +2092,11 @@ function schedule(c,dest,buf,cl,when,skip){
   s.start(when,cl.start+skip,rem);
   return s;
 }
-function allPlaced(){return[...layout1().map(o=>({cl:o.c,s:o.s})),...T2().map(c=>({cl:c,s:c.at}))];}
+$('#tr3Add').onclick=()=>{if(!P||has3())return;pushUndo();P.track3=[];renderCut();dirty();toast('Spur 3 ist da. Zieht Geräusche oder Musik hinein.');};
+$('#tr3Del').onclick=async()=>{if(!P||!has3())return;
+  if(P.track3.length){const ok=await dialog(`<h2>Spur 3 entfernen?</h2><p>In Spur 3 liegen noch ${P.track3.length} Teil${P.track3.length>1?'e':''}. Sie werden mit der Spur entfernt (mit «Rückgängig» holt ihr sie zurück).</p>`,[{label:'Abbrechen',value:false},{label:'Entfernen',cls:'red',value:true}]);if(!ok)return;}
+  pushUndo();const f=findClip(S.sel);if(f&&f.tr===3)S.sel=null;delete P.track3;renderCut();dirty();toast('Spur 3 entfernt');};
+function allPlaced(){return[...layout1().map(o=>({cl:o.c,s:o.s})),...T2().map(c=>({cl:c,s:c.at})),...T3().map(c=>({cl:c,s:c.at}))];}
 function setPlayBtn(on){const b=$('#tlPlay');if(b)b.textContent=on?'■ Stopp':'▶ Abspielen';}
 function playTimeline(from){
   stopPlay();ensureLoops();
@@ -2108,12 +2134,12 @@ function renderEditor(){
     </div>
     ${loopLen(cl.src)?`<div class="edtools looprow"><span class="lpi">${pico('loop')} Loop</span>
       <button id="lpLess" class="small">− 1 Runde</button><b id="lpInfo"></b><button id="lpMore" class="small">+ 1 Runde</button>
-      ${f.tr===2?'<button id="lpFill" class="small purple">↦ Bis zum Ende von Spur 1</button>':''}
+      ${f.tr>=2?'<button id="lpFill" class="small purple">'+pico('toend')+' Bis zum Ende von Spur 1</button>':''}
       <span class="hint">Tipp: Unter Sprache leiser stellen (etwa 30 %).</span></div>`:''}
     <div class="edtools">
       <button id="edLeft" class="small" ${cl.at>0?'':'disabled'}>◀ 0,5 s früher</button>
       <button id="edRight" class="small">0,5 s später ▶</button>
-      <button id="edTrack" class="small purple">${f.tr===1?'⇩ Auf Spur 2 legen':'⇧ Auf Spur 1 legen'}</button>
+      ${[1,2,3].filter(n=>n!==f.tr&&n<=nTracks()).map(n=>`<button class="small purple" data-totr="${n}">${pico(n>f.tr?'arrowdown':'arrowup')} Auf Spur ${n} legen</button>`).join('')}
       <button id="edDup" class="small">Kopieren</button>
       <button id="edReset" class="small" title="Originale Länge wiederherstellen">Ganze Länge zurückholen</button>
       <button id="edDel" class="small red">${pico('x')} Teil entfernen</button>
@@ -2181,11 +2207,11 @@ function bindEditor(cl){
   $('#edFo').onchange=e=>{pushUndo();cl.fadeOut=e.target.checked;dirty();};
   $('#edLeft').onclick=()=>{pushUndo();cl.at=Math.max(0,Math.round((cl.at-.5)*10)/10);afterEdit();};
   $('#edRight').onclick=()=>{pushUndo();cl.at=Math.round((cl.at+.5)*10)/10;afterEdit();};
-  $('#edTrack').onclick=()=>{
-    const f=F();pushUndo();
-    f.arr.splice(f.i,1);(f.tr===1?T2():P.timeline).push(cl);toast('Auf Spur '+(f.tr===1?2:1)+' gelegt');
+  document.querySelectorAll('[data-totr]').forEach(b=>b.onclick=()=>{
+    const f=F(),n=+b.dataset.totr;pushUndo();
+    f.arr.splice(f.i,1);TRK(n).push(cl);toast('Auf Spur '+n+' gelegt');
     afterEdit();
-  };
+  });
   $('#edDup').onclick=()=>{const f=F();pushUndo();const n={...cl,id:uid(),at:cl.at+dur(cl)};f.arr.push(n);S.sel=n.id;afterEdit();toast('Kopie eingefügt');};
   $('#edReset').onclick=()=>{pushUndo();cl.at=Math.max(0,cl.at-cl.start);if(!loopLen(cl.src))cl.end=audio[cl.src].duration;cl.start=0;S.a=S.b=null;afterEdit();};
   const LL=loopLen(cl.src);
@@ -2293,7 +2319,7 @@ async function saveZip(){
   toast('Projektdatei wird erstellt …',6000);
   try{
     const used=new Set(),uniq=path=>{let p=path,i=2;while(used.has(p.toLowerCase())){p=path.replace(/(\.[^./]*)?$/,m=>' ('+i+')'+m);i++;}used.add(p.toLowerCase());return p;};
-    const entries=[],meta={app:BRAND.name,appVersion:APP.version,version:1,id:P.id,name:P.name,created:P.created,updated:P.updated,plan:P.plan,timeline:P.timeline,track2:T2(),files:[],recordings:[]};
+    const entries=[],meta={app:BRAND.name,appVersion:APP.version,version:1,id:P.id,name:P.name,created:P.created,updated:P.updated,plan:P.plan,timeline:P.timeline,track2:T2(),...(has3()?{track3:P.track3}:{}),files:[],recordings:[]};
     for(const f of P.files){const path=uniq('dateien/'+safe(f.name));entries.push({name:path,data:f.blob});meta.files.push({id:f.id,name:f.name,type:f.type,size:f.size,path});}
     P.recordings.forEach((r,i)=>{const w=wavFor(r.id);if(!w)return;const path=uniq('aufnahmen/'+String(i+1).padStart(2,'0')+' '+safe(r.name)+'.wav');entries.push({name:path,data:w});meta.recordings.push({id:r.id,name:r.name,created:r.created,dur:r.dur,seg:r.seg??null,path});});
     if(total()){const b=await renderMix();entries.push({name:fname('wav'),data:encodeWav(b)});}
@@ -2311,6 +2337,7 @@ window.addEventListener('beforeunload',e=>{if(P){saveLocal();if(R.recording){e.p
 
 /* =============== Changelog (kurz, für Nutzer) =============== */
 const CHANGELOG=[
+ {v:'0.22',items:[['neu','Dritte Spur: Beim Schneiden mit «+ Spur 3» eine zusätzliche Spur einfügen, z.B. für Geräusche unter Musik und Sprache. Mit × wieder entfernen.']]},
  {v:'0.21',items:[['geaendert','Schlichte, gezeichnete Symbole statt Emojis und Sonderzeichen: z.B. Kopfhörer, Zahnrad, Loops, Dateien, Ordner, Schere und Häkchen. Sie sehen auf allen Geräten gleich aus.']]},
  {v:'0.20',items:[['neu','Eigenes Projekt-Format: Projekte werden als «.alpod»-Datei gespeichert, z.B. «Unser Podcast_2026-11-28_14-30.alpod». Windows zeigt sie nicht mehr als Ordner an, so geht beim Öffnen nichts verloren. Ältere ZIP-Projekte lassen sich weiterhin öffnen.'],['geaendert','Der Knopf heisst jetzt «Projekt speichern».']]},
  {v:'0.19',items:[['geaendert','Auch die fertige Audio-Datei (WAV) heisst jetzt wie das Projekt, mit Datum und Uhrzeit am Schluss – z.B. «Unser Podcast_2026-11-26_14-30.wav». Gilt auch für die Datei im ZIP.']]},
@@ -2521,6 +2548,7 @@ const HELP=[
  ['.renbtn','Umbenennen','Gibt der Aufnahme einen neuen Namen. Klicken, Namen eintippen, mit Enter bestätigen.'],
  ['.src [data-pre]','Probehören','Spielt den Baustein ab, damit ihr hört, wie er klingt.'],
  ['.src [data-tr="1"]','+1: In Spur 1','Legt den Baustein in Spur 1 (Sprache), hinter den ausgewählten Teil oder ans Ende.'],
+ ['.src [data-tr="3"]','+3: In Spur 3','Legt den Baustein in Spur 3 bei der roten Linie.'],
  ['.src [data-tr="2"]','+2: In Spur 2','Legt den Baustein in Spur 2 bei der roten Linie. Spur 2 darf über die Sprache laufen, z.B. Musik.'],
  ['.src','Baustein','Ein Baustein für euren Podcast. Mit der Maus in die Zeitleiste ziehen oder mit +1/+2 einfügen.'],
  ['#insHint','So kommen Bausteine in die Zeitleiste','Ziehen oder mit +1 und +2 klicken.'],
@@ -2536,8 +2564,11 @@ const HELP=[
  ['#fitBtn','Alles zeigen','Passt die ganze Zeitleiste ins Fenster.'],
  ['#ruler','Zeitskala','Minuten und Sekunden. Klickt hier, um die rote Linie zu setzen.'],
  ['.tlab.t1','Spur 1 · Sprache','Hier kommen eure Aufnahmen hin.'],
+ ['#tr3Add','Spur 3 hinzufügen','Fügt eine dritte Spur hinzu, z.B. für Geräusche oder eine zweite Musik. Sie läuft gleichzeitig mit Spur 1 und 2.'],
+ ['.tr3del','Spur 3 entfernen','Entfernt die dritte Spur wieder. Liegt noch etwas darin, fragt die App zuerst nach.'],
+ ['.tlab.t3','Spur 3 · Geräusche, Musik','Was hier liegt, läuft gleichzeitig mit Spur 1 und 2 – z.B. Vogelgezwitscher unter Musik und Sprache.'],
  ['.tlab.t2','Spur 2 · Jingles, Musik','Was hier liegt, läuft gleichzeitig mit Spur 1 – z.B. eine Fanfare unter der Begrüssung.'],
- ['#tr1 .clip,#tr2 .clip','Teil in der Zeitleiste','Anklicken zum Bearbeiten. Mit der Maus ziehen zum Verschieben – auch in die andere Spur.'],
+ ['#tr1 .clip,#tr2 .clip,#tr3 .clip','Teil in der Zeitleiste','Anklicken zum Bearbeiten. Mit der Maus ziehen zum Verschieben – auch in die andere Spur.'],
  ['#tr1','Spur 1','Spur für die Sprache. Teile hierher ziehen.'],
  ['#tr2','Spur 2','Spur für Jingles und Musik, die über die Sprache laufen dürfen.'],
  ['#edWave','Welle des ausgewählten Teils','Mit der Maus darüberziehen = ein Stück markieren. Einmal klicken = Linie setzen (zum Teilen).'],

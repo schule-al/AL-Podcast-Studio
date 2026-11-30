@@ -2,6 +2,9 @@
 
 Kurz und für Nutzer: was neu ist, was sich geändert hat, welche bemerkten Fehler behoben wurden. Gilt für beide Varianten (Schulhaus Altstetterstrasse und Schweiz). Dieselbe Liste steht in der App unter Einstellungen › «Was ist neu?».
 
+## Alpha 0.22
+- Neu: Dritte Spur: Beim Schneiden mit «+ Spur 3» eine zusätzliche Spur einfügen, z.B. für Geräusche unter Musik und Sprache. Wird mit dem Projekt gespeichert und lässt sich wieder entfernen.
+
 ## Alpha 0.21
 - Geändert: Schlichte, gezeichnete Symbole statt Emojis und Sonderzeichen: z.B. Kopfhörer, Zahnrad, Loops, Dateien, Ordner, Schere und Häkchen. Sie sehen auf allen Geräten gleich aus.
 

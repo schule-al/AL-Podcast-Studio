@@ -1,7 +1,7 @@
 # AL-Podcast-Studio
 
 Eine einfache Podcast-App für Schulkinder – entwickelt mit Claude am Schulhaus Altstetterstrasse, Zürich.
-Aktuelle Version: **Alpha 0.21** (Änderungen: [CHANGELOG.md](CHANGELOG.md))
+Aktuelle Version: **Alpha 0.22** (Änderungen: [CHANGELOG.md](CHANGELOG.md))
 
 ## Benutzen
 1. [`dist/AL-Podcast-Studio.html`](dist/AL-Podcast-Studio.html) herunterladen.
@@ -30,7 +30,7 @@ Die Startseite (`index.html`) liest die Versionsnummer selbst aus `CHANGELOG.md`
 ## Was die App kann
 - **Planen:** Notizen, Ablauf, eigene Dateien
 - **Aufnehmen:** Einstellungen prüfen, Aufnahme-Studio mit Ablauf und Timer, dezente Stimm-Klänge, Stimmhöhe
-- **Schneiden:** zwei Spuren, Zoom, Rückgängig, Jingles nach Themen, Loops
+- **Schneiden:** zwei Spuren (bei Bedarf eine dritte), Zoom, Rückgängig, Jingles nach Themen, Loops
 - Hilfe-Modus, Tutorials, Themes (Standard, Altstetten, Hoher Kontrast)
 
 ## Zwei Varianten, ein Programm
@@ -47,6 +47,7 @@ python3 tests/smoke.py    # Funktionstest (headless Chrome, Playwright)
 python3 tests/screens.py  # Bildschirmgrössen
 python3 tests/audio.py    # Jingles und Stimmhöhe
 python3 tests/loops.py    # Loops
+python3 tests/tracks.py   # freiwillige Spur 3
 python3 tests/mobile.py   # Safari/iPhone-Fenster
 ```
 
