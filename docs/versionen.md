@@ -42,6 +42,23 @@ Was sich in jeder Version geändert hat, steht kurz im Changelog: `CHANGELOG.md`
 - Doppelklick-Öffnen geht erst mit der installierbaren Web-App (Datei-Zuordnung über Chrome/Edge) – Thema für die Beta.
 - Alles, was gespeichert wird (Projektdatei, fertige WAV, WAV in der Projektdatei), heisst «Projektname_JJJJ-MM-TT_HH-MM» – Projektname zuerst, Datum und Uhrzeit am Schluss.
 
+## Speicherformat und Safe Manager
+Ziel: Kein Kind verliert Arbeit, wenn eine neue Version kommt. Bei jeder Änderung an der Speicherfunktion wird Nic vorher informiert (Regel in `CLAUDE.md`).
+
+| Seit | Was | Alte Stände |
+|---|---|---|
+| 0.1 | Projektdatei als ZIP mit `projekt.json` (Plan, Spuren, Aufnahmen als WAV); Projekte zusätzlich im Browser-Speicher (IndexedDB «kinder-podcast-studio») | – |
+| 0.13 | Browser-Speicher Version 2: zusätzlich Einstellungen (Speicherordner) | automatisch übernommen |
+| 0.19 | Dateinamen mit Projektname und Datum | betrifft nur Dateinamen |
+| 0.20 | Endung `.alpod` (innen weiterhin ZIP) | .zip öffnet weiterhin |
+| 0.22 | Freiwillige Spur 3 (`track3` in projekt.json, nur wenn vorhanden) | ältere Stände ohne Spur 3 öffnen normal |
+
+Bisher waren alle Änderungen **rückwärtskompatibel**: Neue Felder sind freiwillig, fehlende werden beim Öffnen ergänzt. Ein eigener Umwandler war darum noch nicht nötig.
+
+**Automatischer Test (`tests/altstaende.py`):** Öffnet echte Speicherstände aus 0.13, 0.19, 0.20 und 0.22 (Ordner `tests/altstaende/`) in der aktuellen Version – einmal als Projektdatei und einmal aus dem Browser-Speicher – und vergleicht Name, Plan, Aufnahmen samt Länge, alle Spuren mit Positionen und den WAV-Export.
+
+**Wenn eine Änderung nicht rückwärtskompatibel ist:** Umwandler (Safe Manager) direkt in der App einbauen: `projekt.json` bekommt eine Formatnummer, beim Öffnen wird ein alter Stand Schritt für Schritt auf die neueste Form gebracht (aus Projektdatei und Browser-Speicher gleich). Das Original bleibt unverändert, bis neu gespeichert wird. Dazu neuen Teststand anlegen und den Test erweitern.
+
 ## Spuren
 Spur 1 (Sprache) und Spur 2 (Jingles, Musik) sind immer da. **Spur 3 ist freiwillig** (ab 0.22): Knopf «+ Spur 3» unter den Spurnamen, entfernen mit dem x-Symbol (Rückfrage, wenn noch Teile darin liegen; Rückgängig möglich). Wird nur gespeichert, wenn sie existiert (`track3` in projekt.json).
 
@@ -52,7 +69,7 @@ Die App ist für Podcasts, keine Spass-Show: Stimm-Effekte bleiben dezent und an
 
 ## Arbeitsweise
 - Jede ausgelieferte Version bekommt die nächste Nummer (Alpha 0.23, 0.24 …) und einen kurzen Changelog-Eintrag (Neu / Geändert / Behoben) – im Projekt, in der App und auf GitHub. Changelog insgesamt höchstens etwa 100 Zeilen.
-- Während der Alpha: nur die AL-Version bauen und mit den automatischen Tests prüfen (Funktionen, Bildschirmgrössen, Safari-Fenster, Jingles/Klang, Loops, Dateinamen, Spur 3). Ab Beta wieder beide Varianten. Die Benutzeroberfläche nur ab und zu von Hand kontrollieren.
+- Während der Alpha: nur die AL-Version bauen und mit den automatischen Tests prüfen (Funktionen, Bildschirmgrössen, Safari-Fenster, Jingles/Klang, Loops, Dateinamen, Spur 3, alte Speicherstände). Ab Beta wieder beide Varianten. Die Benutzeroberfläche nur ab und zu von Hand kontrollieren.
 - Im gemeinsamen Code keine Markennamen fest einbauen (das Build-Skript prüft das).
 - Keine Emojis und keine Symbol-Schriftzeichen (✓ ✕ ✎ ⚙ …) in App, Doku und Antworten, ausser Nic erlaubt es ausdrücklich (Entscheid 29.11.2026). Stattdessen gezeichnete Linien-Icons über `pico()`. Regeln für Claude auch in `CLAUDE.md`.
 - Änderungen für einzelne Browser (z.B. Safari) nur gezielt für diesen Browser – nie auf Kosten der Tablets.

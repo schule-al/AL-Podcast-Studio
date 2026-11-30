@@ -1,0 +1,143 @@
+{
+ "0.13": {
+  "datei": "0.13.zip",
+  "browser": "0.13_browser.json",
+  "erwartet": {
+   "name": "Altstand 0.13",
+   "abschnitte": 5,
+   "thema": "",
+   "recordings": [
+    {
+     "name": "Begrüssung",
+     "dur": 1.58
+    }
+   ],
+   "timeline": [
+    {
+     "src": "rec",
+     "at": 0,
+     "len": 1.58
+    },
+    {
+     "src": "j:intro",
+     "at": 1.5789569160997732,
+     "len": 3.2
+    }
+   ],
+   "track2": [
+    {
+     "src": "j:intro",
+     "at": 0
+    }
+   ],
+   "track3": null
+  }
+ },
+ "0.19": {
+  "datei": "0.19.zip",
+  "browser": "0.19_browser.json",
+  "erwartet": {
+   "name": "Altstand 0.19",
+   "abschnitte": 5,
+   "thema": "",
+   "recordings": [
+    {
+     "name": "Begrüssung",
+     "dur": 1.49
+    }
+   ],
+   "timeline": [
+    {
+     "src": "rec",
+     "at": 0,
+     "len": 1.49
+    },
+    {
+     "src": "j:intro",
+     "at": 1.486077097505669,
+     "len": 3.2
+    }
+   ],
+   "track2": [
+    {
+     "src": "j:intro",
+     "at": 0
+    }
+   ],
+   "track3": null
+  }
+ },
+ "0.20": {
+  "datei": "0.20.alpod",
+  "browser": "0.20_browser.json",
+  "erwartet": {
+   "name": "Altstand 0.20",
+   "abschnitte": 5,
+   "thema": "",
+   "recordings": [
+    {
+     "name": "Begrüssung",
+     "dur": 1.58
+    }
+   ],
+   "timeline": [
+    {
+     "src": "rec",
+     "at": 0,
+     "len": 1.58
+    },
+    {
+     "src": "j:intro",
+     "at": 1.5789569160997732,
+     "len": 3.2
+    }
+   ],
+   "track2": [
+    {
+     "src": "j:intro",
+     "at": 0
+    }
+   ],
+   "track3": null
+  }
+ },
+ "0.22": {
+  "datei": "0.22.alpod",
+  "browser": "0.22_browser.json",
+  "erwartet": {
+   "name": "Altstand 0.22",
+   "abschnitte": 5,
+   "thema": "",
+   "recordings": [
+    {
+     "name": "Begrüssung",
+     "dur": 1.58
+    }
+   ],
+   "timeline": [
+    {
+     "src": "rec",
+     "at": 0,
+     "len": 1.58
+    },
+    {
+     "src": "j:intro",
+     "at": 1.5789569160997732,
+     "len": 3.2
+    }
+   ],
+   "track2": [
+    {
+     "src": "j:intro",
+     "at": 0
+    }
+   ],
+   "track3": [
+    {
+     "src": "j:intro",
+     "at": 0
+    }
+   ]
+  }
+ }
+}

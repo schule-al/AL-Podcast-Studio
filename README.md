@@ -48,6 +48,7 @@ python3 tests/screens.py  # Bildschirmgrössen
 python3 tests/audio.py    # Jingles und Stimmhöhe
 python3 tests/loops.py    # Loops
 python3 tests/tracks.py   # freiwillige Spur 3
+python3 tests/altstaende.py  # alte Speicherstände (0.13 bis heute) öffnen noch richtig
 python3 tests/mobile.py   # Safari/iPhone-Fenster
 ```
 
