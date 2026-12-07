@@ -2,6 +2,9 @@
 
 Kurz und für Nutzer: was neu ist, was sich geändert hat, welche bemerkten Fehler behoben wurden. Gilt für beide Varianten (Schulhaus Altstetterstrasse und Schweiz). Dieselbe Liste steht in der App unter Einstellungen › «Was ist neu?».
 
+## Alpha 0.23
+- Geändert: Auch Pfeile, Abspielen, Stopp, Aufnahme-Punkt, Rückgängig und Wiederholen sind jetzt gezeichnete Symbole statt Sonderzeichen.
+
 ## Alpha 0.22
 - Neu: Dritte Spur: Beim Schneiden mit «+ Spur 3» eine zusätzliche Spur einfügen, z.B. für Geräusche unter Musik und Sprache. Wird mit dem Projekt gespeichert und lässt sich wieder entfernen.
 

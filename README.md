@@ -6,7 +6,7 @@ Aktuelle Version: **Alpha 0.22** (Änderungen: [CHANGELOG.md](CHANGELOG.md))
 ## Benutzen
 1. [`dist/AL-Podcast-Studio.html`](dist/AL-Podcast-Studio.html) herunterladen.
 2. Per Doppelklick in **Chrome oder Edge** öffnen. Es braucht kein Internet und keine Installation.
-3. Projekt anlegen und die drei Schritte durchgehen: **Planen → Aufnehmen → Schneiden**.
+3. Projekt anlegen und die drei Schritte durchgehen: **Planen, Aufnehmen, Schneiden**.
 
 Gespeichert wird als Projektdatei «Projektname_JJJJ-MM-TT_HH-MM.alpod» (innen ein ZIP; ältere .zip-Projekte gehen auch), auf Wunsch direkt in einen gewählten Ordner (z.B. OneDrive). Fürs Mithören beim Aufnehmen braucht es ein Headset.
 

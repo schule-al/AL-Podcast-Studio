@@ -8,7 +8,7 @@
 <script>window.BRAND=null;</script>
 <!-- BRAND:END -->
 <script>
-window.APP={version:"0.22",stage:"Alpha"};
+window.APP={version:"0.23",stage:"Alpha"};
 (function(){var u=navigator.userAgent,ios=/iPad|iPhone|iPod/.test(u)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1),
  saf=/Safari/.test(u)&&!/Chrome|Chromium|CriOS|Edg|FxiOS|OPR|Android/.test(u);if(ios||saf)document.documentElement.classList.add("is-safari");})();
 (function(){var B=window.BRAND;document.title=B.name;
@@ -129,7 +129,7 @@ main{max-width:1320px;margin:0 auto;padding:22px max(2vw,12px) 60px}
 .studio{position:relative}
 .onair{position:absolute;top:18px;right:18px;font-weight:700;letter-spacing:.08em;padding:6px 14px;border-radius:10px;background:#eee;color:#aaa;border:2px solid #ddd}
 .onair.live{background:#e2373f!important;color:#fff!important;border-color:#fff!important;font-size:18px;padding:8px 16px;animation:onairGlow 1.4s ease-in-out infinite}
-.onair.live::before{content:"●";margin-right:7px;animation:onairBlink 1s steps(2,start) infinite}
+.onair.live::before{content:"";display:inline-block;width:.6em;height:.6em;border-radius:50%;background:currentColor;vertical-align:.05em;margin-right:7px;animation:onairBlink 1s steps(2,start) infinite}
 @keyframes onairGlow{0%,100%{box-shadow:0 0 0 3px #e2373f,0 0 16px 4px rgba(226,55,63,.55)}50%{box-shadow:0 0 0 6px rgba(226,55,63,.35),0 0 34px 14px rgba(226,55,63,.8)}}
 @keyframes onairBlink{to{visibility:hidden}}
 .recpanel:has(.onair.live){border-color:#e2373f!important;box-shadow:0 0 0 3px rgba(226,55,63,.25),0 0 28px rgba(226,55,63,.25)}
@@ -522,7 +522,7 @@ html.is-safari.modal-open,html.is-safari.modal-open body{overflow:hidden}
     <div>
       <h1 data-brand-name>Podcast-Studio</h1>
       <p>Plant, nehmt auf und schneidet euren eigenen Podcast.</p>
-      <button class="tutbtn big" data-tut="0" style="margin-top:14px">▶ Tutorials anschauen</button>
+      <button class="tutbtn big" data-tut="0" style="margin-top:14px"><i class="ic" data-i="play"></i> Tutorials anschauen</button>
       <button class="big" data-settings style="margin-top:14px;margin-left:6px"><svg class="pico" viewBox="0 0 24 24" width="1.15em" height="1.15em" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg> Einstellungen</button>
     </div>
   </div>
@@ -563,12 +563,12 @@ html.is-safari.modal-open,html.is-safari.modal-open body{overflow:hidden}
 <div id="app" class="hidden">
   <div class="apphead">
   <header class="topbar">
-    <button id="btnHome" title="Zurück zur Projektauswahl">← Projekte</button>
+    <button id="btnHome" title="Zurück zur Projektauswahl"><i class="ic" data-i="arrowleft"></i> Projekte</button>
     <span class="toplogo" data-brand-logo aria-hidden="true"></span>
     <div class="ptitle" id="pTitle"></div>
     <span id="saveState"></span>
     <button data-settings title="Einstellungen" aria-label="Einstellungen"><svg class="pico" viewBox="0 0 24 24" width="1.15em" height="1.15em" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg><span class="tl"> Einstellungen</span></button>
-    <button class="tutbtn" data-tut="" title="Tutorials" aria-label="Tutorials">▶<span class="tl"> Tutorials</span></button>
+    <button class="tutbtn" data-tut="" title="Tutorials" aria-label="Tutorials"><i class="ic" data-i="play"></i><span class="tl"> Tutorials</span></button>
     <button id="btnZip">Projekt speichern</button>
   </header>
   <nav class="tabs" aria-label="Arbeitsschritte">
@@ -636,7 +636,7 @@ html.is-safari.modal-open,html.is-safari.modal-open body{overflow:hidden}
           </div>
         </div>
       </div>
-      <div class="next"><button class="big red" data-go="rec">Weiter zu 2 · Aufnehmen →</button></div>
+      <div class="next"><button class="big red" data-go="rec">Weiter zu 2 · Aufnehmen <i class="ic" data-i="arrowright"></i></button></div>
     </section>
 
     <!-- ---------- 2 AUFNEHMEN ---------- -->
@@ -647,7 +647,7 @@ html.is-safari.modal-open,html.is-safari.modal-open body{overflow:hidden}
       </div>
       <div class="subtabs">
         <button data-rp="setup"><span class="snum">A</span><span><b>Einstellungen prüfen</b><small>Mikrofon, Headset, Effekt</small></span></button>
-        <span class="sarrow" aria-hidden="true">→</span>
+        <span class="sarrow" aria-hidden="true"><i class="ic" data-i="arrowright"></i></span>
         <button data-rp="studio"><span class="snum">B</span><span><b>Aufnahme-Studio</b><small>Ablauf, Timer, Aufnehmen</small></span></button>
       </div>
 
@@ -706,7 +706,7 @@ html.is-safari.modal-open,html.is-safari.modal-open body{overflow:hidden}
               <div class="ck" id="ckLvl"><span class="ckb"></span>Beim Sprechen wird der Balken grün</div>
               <label class="ck" id="ckHsL"><input type="checkbox" id="ckHs">Wir tragen ein Headset</label>
               <label class="ck" id="ckQuietL"><input type="checkbox" id="ckQuiet">Der Raum ist ruhig</label>
-              <button id="toStudio" class="big red" style="width:100%;justify-content:center;margin-top:12px">Alles bereit → Zum Aufnahme-Studio</button>
+              <button id="toStudio" class="big red" style="width:100%;justify-content:center;margin-top:12px">Alles bereit: Zum Aufnahme-Studio <i class="ic" data-i="arrowright"></i></button>
             </div>
           </div>
         </div>
@@ -741,10 +741,10 @@ html.is-safari.modal-open,html.is-safari.modal-open body{overflow:hidden}
               <div class="recrow2">
                 <input id="recName" placeholder="Name der Aufnahme" aria-label="Name der Aufnahme" maxlength="60">
                 <button id="pauseBtn" class="hidden">Pause</button>
-                <button id="recBtn" class="recbtn">● Aufnahme starten</button>
+                <button id="recBtn" class="recbtn"><i class="ic" data-i="rec"></i> Aufnahme starten</button>
               </div>
               <pre class="nownotes" id="nowNotes"></pre>
-              <div class="row segnav"><button id="segPrev" class="small">◀ Vorheriger Abschnitt</button><button id="segNext" class="small">Nächster Abschnitt ▶</button></div>
+              <div class="row segnav"><button id="segPrev" class="small"><i class="ic" data-i="chevleft"></i> Vorheriger Abschnitt</button><button id="segNext" class="small">Nächster Abschnitt <i class="ic" data-i="chevright"></i></button></div>
             </div>
             <div class="card">
               <h2>Unsere Aufnahmen</h2>
@@ -753,7 +753,7 @@ html.is-safari.modal-open,html.is-safari.modal-open body{overflow:hidden}
           </div>
         </div>
       </div>
-      <div class="jump"><button class="big" data-go="plan">← Zurück zu 1 · Planen</button><button class="big green" data-go="cut">Weiter zu 3 · Schneiden →</button></div>
+      <div class="jump"><button class="big" data-go="plan"><i class="ic" data-i="arrowleft"></i> Zurück zu 1 · Planen</button><button class="big green" data-go="cut">Weiter zu 3 · Schneiden <i class="ic" data-i="arrowright"></i></button></div>
     </section>
 
     <!-- ---------- 3 SCHNEIDEN ---------- -->
@@ -768,7 +768,7 @@ html.is-safari.modal-open,html.is-safari.modal-open body{overflow:hidden}
           <p class="hint" id="insHint"></p>
           <h3>Unsere Aufnahmen</h3>
           <div id="srcRec"></div>
-          <button class="small red" data-go="rec" style="margin-top:6px">● Noch etwas aufnehmen</button>
+          <button class="small red" data-go="rec" style="margin-top:6px"><i class="ic" data-i="rec"></i> Noch etwas aufnehmen</button>
           <h3 style="margin-top:14px">Jingles</h3>
           <div class="jcats" id="jCats"></div>
           <div id="srcJingle"></div>
@@ -780,12 +780,12 @@ html.is-safari.modal-open,html.is-safari.modal-open body{overflow:hidden}
         <div>
           <div class="card">
             <div class="tlbar">
-              <button id="tlPlay" class="green">▶ Abspielen</button>
+              <button id="tlPlay" class="green"><i class="ic" data-i="play"></i> Abspielen</button>
               <button id="tlStart" title="Zum Anfang"><svg class="pico" viewBox="0 0 24 24" width="1.15em" height="1.15em" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 5v14"/><path d="M19 5L9 12l10 7z"/></svg> Anfang</button>
               <span class="tltime" id="tlTime">0:00.0 / 0:00.0</span>
               <span class="grow"></span>
-              <button id="undoBtn" class="small" data-undo>↺ Rückgängig</button>
-              <button id="redoBtn" class="small" data-redo>↻ Wiederholen</button>
+              <button id="undoBtn" class="small" data-undo><i class="ic" data-i="undo"></i> Rückgängig</button>
+              <button id="redoBtn" class="small" data-redo><i class="ic" data-i="redo"></i> Wiederholen</button>
               <button id="gapBtn" class="small" title="Alle Teile in Spur 1 lückenlos aneinanderreihen"><span data-pico="tostart"></span> Lücken schliessen</button>
               <span class="zoombox"><button id="zoomOut" class="small" aria-label="Herauszoomen">−</button>
                 <input type="range" id="zoom" min="0" max="100" step="1" value="40" aria-label="Zoom">
@@ -813,7 +813,7 @@ html.is-safari.modal-open,html.is-safari.modal-open body{overflow:hidden}
             <p class="hint" style="margin:10px 0 0">Bausteine und Teile mit der Maus frei an jede Stelle ziehen – sie rasten an den Kanten anderer Teile ein. <b>Spur 1</b> für die Sprache, <b>Spur 2</b> für Jingles und Musik, die darüber laufen. Braucht ihr mehr Platz, fügt mit <b>+ Spur 3</b> eine dritte Spur hinzu. Zoomen: <b>−/+</b>, Regler oder <b>Ctrl + Mausrad</b>. Leertaste = Abspielen/Stopp.</p>
           </div>
           <div class="card" id="editor"></div>
-          <div class="jump" style="margin-bottom:18px"><button class="big" data-go="plan">← Plan anschauen oder ändern</button><button class="big red" data-go="rec">● Noch etwas aufnehmen</button></div>
+          <div class="jump" style="margin-bottom:18px"><button class="big" data-go="plan"><i class="ic" data-i="arrowleft"></i> Plan anschauen oder ändern</button><button class="big red" data-go="rec"><i class="ic" data-i="rec"></i> Noch etwas aufnehmen</button></div>
           <div class="card">
             <h2>Fertig?</h2>
             <p>Hört euch den ganzen Podcast nochmals an. Dann könnt ihr ihn als Audio-Datei speichern.</p>
@@ -870,8 +870,9 @@ const fmtSize=b=>b<1024?b+' B':b<1048576?Math.round(b/1024)+' KB':(b/1048576).to
 const safe=n=>(String(n||'').replace(/[\\/:*?"<>|\u0000-\u001f]+/g,'_').trim().slice(0,70))||'datei';
 const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
 let toastT;
-const PIC={"gear": "<circle cx=\"12\" cy=\"12\" r=\"3\"/><path d=\"M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z\"/>", "headphones": "<path d=\"M3 18v-6a9 9 0 0 1 18 0v6\"/><path d=\"M21 19a2 2 0 0 1-2 2h-1v-6h3zM3 19a2 2 0 0 0 2 2h1v-6H3z\"/>", "headoff": "<path d=\"M3 18v-6a9 9 0 0 1 15.4-6.4M21 12v6\"/><path d=\"M21 19a2 2 0 0 1-2 2h-1v-6h3zM3 19a2 2 0 0 0 2 2h1v-6H3z\"/><path d=\"M2 2l20 20\"/>", "mic": "<rect x=\"9\" y=\"3\" width=\"6\" height=\"11\" rx=\"3\"/><path d=\"M5 11a7 7 0 0 0 14 0M12 18v3M8 21h8\"/>", "pencil": "<path d=\"M4 20l1-5L16 4l4 4L9 19z\"/><path d=\"M13.5 6.5l4 4\"/>", "skipback": "<path d=\"M6 5v14\"/><path d=\"M19 5L9 12l10 7z\"/>", "bulb": "<path d=\"M9 18h6M10 21h4\"/><path d=\"M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0 0 12 3z\"/>", "x": "<path d=\"M6 6l12 12M18 6L6 18\"/>", "check": "<path d=\"M5 12l5 5 9-10\"/>", "loop": "<path d=\"M17 2l4 4-4 4\"/><path d=\"M3 11v-1a4 4 0 0 1 4-4h14\"/><path d=\"M7 22l-4-4 4-4\"/><path d=\"M21 13v1a4 4 0 0 1-4 4H3\"/>", "cut": "<circle cx=\"6\" cy=\"7\" r=\"3\"/><circle cx=\"6\" cy=\"17\" r=\"3\"/><path d=\"M8.5 8.5L20 19M8.5 15.5L20 5\"/>", "folder": "<path d=\"M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z\"/>", "download": "<path d=\"M12 4v11M7 10l5 5 5-5M5 20h14\"/>", "list": "<path d=\"M9 6h12M9 12h12M9 18h12M4 6h.01M4 12h.01M4 18h.01\"/>", "warn": "<path d=\"M12 3l10 18H2z\"/><path d=\"M12 10v5M12 18h.01\"/>", "file": "<path d=\"M14 3H6v18h12V7z\"/><path d=\"M14 3v4h4\"/>", "filetext": "<path d=\"M14 3H6v18h12V7z\"/><path d=\"M14 3v4h4M9 12h6M9 16h6\"/>", "music": "<path d=\"M9 18V5l11-2v13\"/><circle cx=\"6\" cy=\"18\" r=\"3\"/><circle cx=\"17\" cy=\"16\" r=\"3\"/>", "book": "<path d=\"M12 6c-2-1.5-5-2-8-1.5V19c3-.5 6 0 8 1.5 2-1.5 5-2 8-1.5V4.5c-3-.5-6 0-8 1.5zM12 6v14.5\"/>", "arrowdown": "<path d=\"M12 5v14M6 13l6 6 6-6\"/>", "arrowup": "<path d=\"M12 19V5M6 11l6-6 6 6\"/>", "toend": "<path d=\"M4 12h13M13 7l5 5-5 5M20 5v14\"/>", "tostart": "<path d=\"M20 12H7M11 7l-5 5 5 5M4 5v14\"/>"};
+const PIC={"gear": "<circle cx=\"12\" cy=\"12\" r=\"3\"/><path d=\"M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z\"/>", "headphones": "<path d=\"M3 18v-6a9 9 0 0 1 18 0v6\"/><path d=\"M21 19a2 2 0 0 1-2 2h-1v-6h3zM3 19a2 2 0 0 0 2 2h1v-6H3z\"/>", "headoff": "<path d=\"M3 18v-6a9 9 0 0 1 15.4-6.4M21 12v6\"/><path d=\"M21 19a2 2 0 0 1-2 2h-1v-6h3zM3 19a2 2 0 0 0 2 2h1v-6H3z\"/><path d=\"M2 2l20 20\"/>", "mic": "<rect x=\"9\" y=\"3\" width=\"6\" height=\"11\" rx=\"3\"/><path d=\"M5 11a7 7 0 0 0 14 0M12 18v3M8 21h8\"/>", "pencil": "<path d=\"M4 20l1-5L16 4l4 4L9 19z\"/><path d=\"M13.5 6.5l4 4\"/>", "skipback": "<path d=\"M6 5v14\"/><path d=\"M19 5L9 12l10 7z\"/>", "bulb": "<path d=\"M9 18h6M10 21h4\"/><path d=\"M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0 0 12 3z\"/>", "x": "<path d=\"M6 6l12 12M18 6L6 18\"/>", "check": "<path d=\"M5 12l5 5 9-10\"/>", "loop": "<path d=\"M17 2l4 4-4 4\"/><path d=\"M3 11v-1a4 4 0 0 1 4-4h14\"/><path d=\"M7 22l-4-4 4-4\"/><path d=\"M21 13v1a4 4 0 0 1-4 4H3\"/>", "cut": "<circle cx=\"6\" cy=\"7\" r=\"3\"/><circle cx=\"6\" cy=\"17\" r=\"3\"/><path d=\"M8.5 8.5L20 19M8.5 15.5L20 5\"/>", "folder": "<path d=\"M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z\"/>", "download": "<path d=\"M12 4v11M7 10l5 5 5-5M5 20h14\"/>", "list": "<path d=\"M9 6h12M9 12h12M9 18h12M4 6h.01M4 12h.01M4 18h.01\"/>", "warn": "<path d=\"M12 3l10 18H2z\"/><path d=\"M12 10v5M12 18h.01\"/>", "file": "<path d=\"M14 3H6v18h12V7z\"/><path d=\"M14 3v4h4\"/>", "filetext": "<path d=\"M14 3H6v18h12V7z\"/><path d=\"M14 3v4h4M9 12h6M9 16h6\"/>", "music": "<path d=\"M9 18V5l11-2v13\"/><circle cx=\"6\" cy=\"18\" r=\"3\"/><circle cx=\"17\" cy=\"16\" r=\"3\"/>", "book": "<path d=\"M12 6c-2-1.5-5-2-8-1.5V19c3-.5 6 0 8 1.5 2-1.5 5-2 8-1.5V4.5c-3-.5-6 0-8 1.5zM12 6v14.5\"/>", "arrowdown": "<path d=\"M12 5v14M6 13l6 6 6-6\"/>", "arrowup": "<path d=\"M12 19V5M6 11l6-6 6 6\"/>", "toend": "<path d=\"M4 12h13M13 7l5 5-5 5M20 5v14\"/>", "tostart": "<path d=\"M20 12H7M11 7l-5 5 5 5M4 5v14\"/>", "play": "<path d=\"M7 5l12 7-12 7z\"/>", "stop": "<rect x=\"6\" y=\"6\" width=\"12\" height=\"12\" rx=\"1.5\"/>", "rec": "<circle cx=\"12\" cy=\"12\" r=\"6\" fill=\"currentColor\"/>", "arrowleft": "<path d=\"M19 12H5M11 6l-6 6 6 6\"/>", "arrowright": "<path d=\"M5 12h14M13 6l6 6-6 6\"/>", "undo": "<path d=\"M9 14L4 9l5-5\"/><path d=\"M4 9h10a6 6 0 0 1 0 12h-3\"/>", "redo": "<path d=\"M15 14l5-5-5-5\"/><path d=\"M20 9H10a6 6 0 0 0 0 12h3\"/>", "chevleft": "<path d=\"M15 6l-6 6 6 6\"/>", "chevright": "<path d=\"M9 6l6 6-6 6\"/>"};
 const pico=(n,s='1.15em')=>`<svg class="pico" viewBox="0 0 24 24" width="${s}" height="${s}" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${PIC[n]||''}</svg>`;
+document.querySelectorAll('i.ic[data-i]').forEach(e=>{e.outerHTML=pico(e.dataset.i);});
 document.querySelectorAll('[data-pico]').forEach(e=>{e.outerHTML=pico(e.dataset.pico);});
 function toast(msg,ms=2600){const t=$('#toast');t.textContent=msg;t.classList.add('show');clearTimeout(toastT);toastT=setTimeout(()=>t.classList.remove('show'),ms);}
 function download(blob,name){const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),8000);}
@@ -1429,7 +1430,7 @@ function renderSegs(){
   $('#segList').innerHTML=a.length?a.map((s,i)=>`<div class="seg">
     <div class="seghead"><div class="segnum">${i+1}</div>
       <input data-i="${i}" data-k="titel" value="${esc(s.titel)}" placeholder="Titel, z.B. Begrüssung" aria-label="Titel">
-      <div class="segbtns"><button class="small" data-mv="${i}" data-d="-1" ${i?'':'disabled'} aria-label="nach oben">↑</button><button class="small" data-mv="${i}" data-d="1" ${i<a.length-1?'':'disabled'} aria-label="nach unten">↓</button><button class="small" data-del="${i}" aria-label="Abschnitt entfernen">${pico('x')}</button></div></div>
+      <div class="segbtns"><button class="small" data-mv="${i}" data-d="-1" ${i?'':'disabled'} aria-label="nach oben">${pico('arrowup')}</button><button class="small" data-mv="${i}" data-d="1" ${i<a.length-1?'':'disabled'} aria-label="nach unten">${pico('arrowdown')}</button><button class="small" data-del="${i}" aria-label="Abschnitt entfernen">${pico('x')}</button></div></div>
     <div class="segbody">
       <input data-i="${i}" data-k="wer" value="${esc(s.wer)}" placeholder="Wer spricht?" list="names" aria-label="Wer spricht">
       <input data-i="${i}" data-k="dauer" type="number" min="0" step="0.5" value="${esc(s.dauer)}" placeholder="Min." aria-label="Dauer in Minuten">
@@ -1763,7 +1764,7 @@ $('#recBtn').onclick=async()=>{
     if(!R.stream)return;
   }
   R.chunks=[];R.recording=true;R.paused=false;R.recAcc=0;R.recStart=performance.now();
-  $('#recBtn').textContent='■ Stopp';$('#recBtn').classList.add('stop');
+  $('#recBtn').innerHTML=pico('stop')+' Stopp';$('#recBtn').classList.add('stop');
   $('#pauseBtn').classList.remove('hidden');$('#pauseBtn').textContent='Pause';
   $('#onair').classList.add('live');renderNow();renderCheat();
   R.timer=setInterval(updTime,200);updTime();
@@ -1785,7 +1786,7 @@ $('#pauseBtn').onclick=()=>{
 function finishRec(){
   const seg=R.seg;
   R.recording=false;clearInterval(R.timer);
-  $('#recBtn').textContent='● Aufnahme starten';$('#recBtn').classList.remove('stop');
+  $('#recBtn').innerHTML=pico('rec')+' Aufnahme starten';$('#recBtn').classList.remove('stop');
   $('#pauseBtn').classList.add('hidden');$('#onair').classList.remove('live');
   const len=R.chunks.reduce((s,c)=>s+c.length,0);
   if(len<R.sr*.3){R.chunks=[];renderNow();toast('Die Aufnahme war zu kurz.');return;}
@@ -1806,7 +1807,7 @@ function renderRecList(flash){
   const box=$('#recList');
   if(!P.recordings.length){box.innerHTML='<div class="empty">Noch keine Aufnahmen.</div>';return;}
   box.innerHTML=P.recordings.map(r=>`<div class="rrow" ${r.id===flash?'style="background:var(--cut-l);border-radius:10px"':''}>
-    <button class="small" data-play="${esc(r.id)}" aria-label="Anhören">▶</button>
+    <button class="small" data-play="${esc(r.id)}" aria-label="Anhören">${pico('play')}</button>
     <input data-ren="${esc(r.id)}" value="${esc(r.name)}" aria-label="Name der Aufnahme">
     <span class="dur">${fmt(r.dur)}</span>
     <button class="small green" data-tocut="${esc(r.id)}">+ In den Schnitt</button>
@@ -1818,7 +1819,7 @@ $('#recList').onclick=async e=>{
   if(pl){
     if(PL.btn===pl){stopPlay();return;}
     const b=audio[pl.dataset.play];if(!b)return;
-    playBuf(b,0,b.duration,1,()=>{pl.textContent='▶';});PL.btn=pl;pl.textContent='■';
+    playBuf(b,0,b.duration,1,()=>{pl.innerHTML=pico('play');});PL.btn=pl;pl.innerHTML=pico('stop');
   }
   if(tc){addClip(tc.dataset.tocut,1);toast('In Spur 1 eingefügt');}
   if(dl){
@@ -1839,7 +1840,7 @@ function renderCheat(){
     return `<div class="aseg ${cur?'cur':''} ${done?'done':''}" data-seg="${i}" tabindex="0" role="button">
       <span class="anum">${done&&!cur?pico('check'):i+1}</span>
       <div><b>${esc(segTitle(i))}</b><small>${[s.wer,s.dauer?'ca. '+esc(s.dauer)+' Min.':''].filter(Boolean).map(esc).join(' · ')||'&nbsp;'}</small></div>
-      ${cur?`<span class="nowtag">${R.recording?'● läuft':'Jetzt'}</span>`:done?'<span class="donetag">'+pico('check')+' fertig</span>':''}</div>`;
+      ${cur?`<span class="nowtag">${R.recording?pico('rec')+' läuft':'Jetzt'}</span>`:done?'<span class="donetag">'+pico('check')+' fertig</span>':''}</div>`;
   }).join('')+`<div class="aseg ${R.seg===-1?'cur':''}" data-seg="-1" tabindex="0" role="button"><span class="anum">+</span><div><b>Freie Aufnahme</b><small>nicht im Ablauf</small></div>${R.seg===-1?'<span class="nowtag">Jetzt</span>':''}</div>`;
 }
 $('#cheat').onclick=e=>{const c=e.target.closest('[data-seg]');if(!c)return;if(R.recording){toast('Während der Aufnahme bleibt der Abschnitt gleich.');return;}setSeg(+c.dataset.seg);};
@@ -1897,8 +1898,8 @@ function updUndo(){
   document.querySelectorAll('[data-redo]').forEach(b=>b.disabled=!S.redo.length);
 }
 function afterRestore(){if(!findClip(S.sel))S.sel=null;S.a=S.b=null;S.pos=Math.min(S.pos,total());renderCut();dirty();}
-function undo(){if(!S.undo.length)return;stopPlay();S.redo.push(snap());restore(S.undo.pop());afterRestore();toast('Rückgängig gemacht ↺');}
-function redo(){if(!S.redo.length)return;stopPlay();S.undo.push(snap());restore(S.redo.pop());afterRestore();toast('Wiederhergestellt ↻');}
+function undo(){if(!S.undo.length)return;stopPlay();S.redo.push(snap());restore(S.undo.pop());afterRestore();toast('Rückgängig gemacht');}
+function redo(){if(!S.redo.length)return;stopPlay();S.undo.push(snap());restore(S.redo.pop());afterRestore();toast('Wiederhergestellt');}
 document.addEventListener('click',e=>{if(e.target.closest('[data-undo]'))undo();else if(e.target.closest('[data-redo]'))redo();});
 
 function newClip(src){const b=audio[src];if(!b)return null;const L=loopLen(src);
@@ -1920,7 +1921,7 @@ function renderCut(){
 function renderSources(){
   const f=findClip(S.sel);
   $('#insHint').innerHTML=`Bausteine in eine Spur <b>ziehen</b> – oder klicken:<br><b>+1</b> = Spur 1, ${f&&f.tr===1?'nach «'+esc(srcInfo(f.cl.src).name)+'»':'ans Ende'}<br><b>+2</b> = Spur 2${has3()?', <b>+3</b> = Spur 3':''}, bei der roten Linie (${fmt(S.pos)})`;
-  const row=(src,name,sub,color,ren,loop)=>`<div class="src" draggable="true" data-src="${esc(src)}"><button class="small" data-pre="${esc(src)}" aria-label="Probehören">▶</button>
+  const row=(src,name,sub,color,ren,loop)=>`<div class="src" draggable="true" data-src="${esc(src)}"><button class="small" data-pre="${esc(src)}" aria-label="Probehören">${pico('play')}</button>
     <div class="nm"><span class="dot" style="display:inline-block;background:${color};margin-right:6px"></span><span class="nmt">${esc(name)}</span>${ren?`<button class="renbtn" data-ren="${esc(src)}" title="Umbenennen" aria-label="Aufnahme umbenennen">${pico('pencil')}</button>`:''}<small>${loop?pico('loop','1em')+' ':''}${esc(sub)}</small></div>
     <div class="adds"><button class="green addb" data-add="${esc(src)}" data-tr="1" title="In Spur 1 einfügen">+1</button><button class="purple addb" data-add="${esc(src)}" data-tr="2" title="In Spur 2 bei der roten Linie einfügen">+2</button>${has3()?`<button class="teal addb" data-add="${esc(src)}" data-tr="3" title="In Spur 3 bei der roten Linie einfügen">+3</button>`:''}</div></div>`;
   $('#srcRec').innerHTML=P.recordings.length?P.recordings.filter(r=>audio[r.id]).map(r=>row(r.id,r.name,fmt(r.dur),'var(--w-rec)',true)).join(''):'<p class="hint">Noch keine Aufnahmen – geht zu Schritt 2.</p>';
@@ -1950,7 +1951,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-ren]');if(
 aside.onclick=e=>{
   const jc=e.target.closest('[data-jcat]');if(jc){S.jcat=jc.dataset.jcat;renderSources();return;}
   const pre=e.target.closest('[data-pre]'),add=e.target.closest('[data-add]');
-  if(pre){if(PL.btn===pre){stopPlay();return;}const b=audio[pre.dataset.pre];if(!b)return;const lp=loopLen(pre.dataset.pre);playBuf(b,0,lp?Math.min(b.duration,2*lp):b.duration,1,()=>{pre.textContent='▶';setPlayBtn(false);});PL.btn=pre;pre.textContent='■';}
+  if(pre){if(PL.btn===pre){stopPlay();return;}const b=audio[pre.dataset.pre];if(!b)return;const lp=loopLen(pre.dataset.pre);playBuf(b,0,lp?Math.min(b.duration,2*lp):b.duration,1,()=>{pre.innerHTML=pico('play');setPlayBtn(false);});PL.btn=pre;pre.innerHTML=pico('stop');}
   if(add){stopPlay();addClip(add.dataset.add,+add.dataset.tr);toast(add.dataset.tr==='2'?'In Spur 2 eingefügt':'In Spur 1 eingefügt');}
 };
 aside.ondragstart=e=>{const r=e.target.closest('.src[data-src]');if(!r)return;stopPlay();
@@ -2097,7 +2098,7 @@ $('#tr3Del').onclick=async()=>{if(!P||!has3())return;
   if(P.track3.length){const ok=await dialog(`<h2>Spur 3 entfernen?</h2><p>In Spur 3 liegen noch ${P.track3.length} Teil${P.track3.length>1?'e':''}. Sie werden mit der Spur entfernt (mit «Rückgängig» holt ihr sie zurück).</p>`,[{label:'Abbrechen',value:false},{label:'Entfernen',cls:'red',value:true}]);if(!ok)return;}
   pushUndo();const f=findClip(S.sel);if(f&&f.tr===3)S.sel=null;delete P.track3;renderCut();dirty();toast('Spur 3 entfernt');};
 function allPlaced(){return[...layout1().map(o=>({cl:o.c,s:o.s})),...T2().map(c=>({cl:c,s:c.at})),...T3().map(c=>({cl:c,s:c.at}))];}
-function setPlayBtn(on){const b=$('#tlPlay');if(b)b.textContent=on?'■ Stopp':'▶ Abspielen';}
+function setPlayBtn(on){const b=$('#tlPlay');if(b)b.innerHTML=on?pico('stop')+' Stopp':pico('play')+' Abspielen';}
 function playTimeline(from){
   stopPlay();ensureLoops();
   const T=total();if(!T){toast('Die Zeitleiste ist noch leer.');return;}
@@ -2114,15 +2115,15 @@ $('#tlStart').onclick=()=>{const p=!!PL.list;S.pos=0;$('#tlScroll').scrollLeft=0
 // Editor für den ausgewählten Teil
 function renderEditor(){
   const ed=$('#editor'),f=findClip(S.sel);
-  if(!f){ed.innerHTML='<div class="edhead"><h2>Teil bearbeiten</h2><span class="grow"></span><button class="small" data-undo>↺ Rückgängig</button><button class="small" data-redo>↻ Wiederholen</button></div><div class="empty">Klickt oben in der Zeitleiste auf einen Teil, um ihn zu kürzen, zu teilen oder leiser zu machen.</div>';updUndo();return;}
+  if(!f){ed.innerHTML='<div class="edhead"><h2>Teil bearbeiten</h2><span class="grow"></span><button class="small" data-undo>'+pico('undo')+' Rückgängig</button><button class="small" data-redo>'+pico('redo')+' Wiederholen</button></div><div class="empty">Klickt oben in der Zeitleiste auf einen Teil, um ihn zu kürzen, zu teilen oder leiser zu machen.</div>';updUndo();return;}
   const cl=f.cl,i=srcInfo(cl.src);
   const where=`Spur ${f.tr} · beginnt bei ${fmt(cl.at)}`;
   ed.innerHTML=`<div class="edhead"><span class="badge" style="background:${i.color}">${i.kind==='rec'?'Aufnahme':i.kind==='jingle'?'Jingle':'Eigener Ton'}</span><h2>${esc(i.name)}</h2>${i.kind==='rec'?`<button class="renbtn" data-ren="${esc(cl.src)}" title="Umbenennen" aria-label="Aufnahme umbenennen">${pico('pencil')}</button>`:''}<span class="hint">${where} · ${fmt(dur(cl))}</span><span class="grow"></span>
-      <button class="small" data-undo>↺ Rückgängig</button><button class="small" data-redo>↻ Wiederholen</button></div>
+      <button class="small" data-undo>${pico('undo')} Rückgängig</button><button class="small" data-redo>${pico('redo')} Wiederholen</button></div>
     <div class="edwave" id="edWave"><canvas id="edCv"></canvas></div>
     <div class="selinfo" id="selInfo"></div>
     <div class="edtools">
-      <button id="edPlay" class="green">▶ Anhören</button>
+      <button id="edPlay" class="green">${pico('play')} Anhören</button>
       <button id="edCut" class="red">${pico('cut')} Markiertes herausschneiden</button>
       <button id="edKeep">Nur Markiertes behalten</button>
       <button id="edSplit">An der Linie teilen</button>
@@ -2137,8 +2138,8 @@ function renderEditor(){
       ${f.tr>=2?'<button id="lpFill" class="small purple">'+pico('toend')+' Bis zum Ende von Spur 1</button>':''}
       <span class="hint">Tipp: Unter Sprache leiser stellen (etwa 30 %).</span></div>`:''}
     <div class="edtools">
-      <button id="edLeft" class="small" ${cl.at>0?'':'disabled'}>◀ 0,5 s früher</button>
-      <button id="edRight" class="small">0,5 s später ▶</button>
+      <button id="edLeft" class="small" ${cl.at>0?'':'disabled'}>${pico('chevleft')} 0,5 s früher</button>
+      <button id="edRight" class="small">0,5 s später ${pico('chevright')}</button>
       ${[1,2,3].filter(n=>n!==f.tr&&n<=nTracks()).map(n=>`<button class="small purple" data-totr="${n}">${pico(n>f.tr?'arrowdown':'arrowup')} Auf Spur ${n} legen</button>`).join('')}
       <button id="edDup" class="small">Kopieren</button>
       <button id="edReset" class="small" title="Originale Länge wiederherstellen">Ganze Länge zurückholen</button>
@@ -2170,7 +2171,7 @@ function drawEditor(){
     $('#edReset').disabled=lpL?!(cl.start>0.001):!(cl.start>0.001||cl.end<b.duration-0.001);
     if(lpL&&$('#lpInfo')){const r=Math.round(d/lpL*10)/10;$('#lpInfo').textContent=fmt(d)+' · '+String(r).replace('.',',')+(r===1?' Runde':' Runden');
       $('#lpLess').disabled=d<=lpL+.05;const lf=$('#lpFill');if(lf)lf.disabled=total1()-cl.at<1;}
-    $('#edPlay').textContent=PL.ed?'■ Stopp':(has?'▶ Markiertes anhören':'▶ Ab der Linie anhören');}
+    $('#edPlay').innerHTML=PL.ed?pico('stop')+' Stopp':pico('play')+(has?' Markiertes anhören':' Ab der Linie anhören');}
 }
 function bindEditor(cl){
   const wave=$('#edWave'),d=()=>dur(cl),F=()=>findClip(cl.id);
@@ -2337,6 +2338,7 @@ window.addEventListener('beforeunload',e=>{if(P){saveLocal();if(R.recording){e.p
 
 /* =============== Changelog (kurz, für Nutzer) =============== */
 const CHANGELOG=[
+ {v:'0.23',items:[['geaendert','Auch Pfeile, Abspielen, Stopp, Aufnahme-Punkt, Rückgängig und Wiederholen sind jetzt gezeichnete Symbole statt Sonderzeichen.']]},
  {v:'0.22',items:[['neu','Dritte Spur: Beim Schneiden mit «+ Spur 3» eine zusätzliche Spur einfügen, z.B. für Geräusche unter Musik und Sprache. Mit × wieder entfernen.']]},
  {v:'0.21',items:[['geaendert','Schlichte, gezeichnete Symbole statt Emojis und Sonderzeichen: z.B. Kopfhörer, Zahnrad, Loops, Dateien, Ordner, Schere und Häkchen. Sie sehen auf allen Geräten gleich aus.']]},
  {v:'0.20',items:[['neu','Eigenes Projekt-Format: Projekte werden als «.alpod»-Datei gespeichert, z.B. «Unser Podcast_2026-11-28_14-30.alpod». Windows zeigt sie nicht mehr als Ordner an, so geht beim Öffnen nichts verloren. Ältere ZIP-Projekte lassen sich weiterhin öffnen.'],['geaendert','Der Knopf heisst jetzt «Projekt speichern».']]},
