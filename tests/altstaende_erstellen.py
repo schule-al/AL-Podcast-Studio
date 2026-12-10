@@ -53,6 +53,10 @@ async def main(src, ver):
         name = 'Altstand ' + ver
         await pg.fill('#newName', name); await pg.click('#btnNew'); await pg.wait_for_timeout(300)
         await pg.click('#exampleSeg'); await pg.wait_for_timeout(200)
+        if await pg.locator('.tplbtn').count(): await pg.click('.tplbtn[data-tpl=podcast]'); await pg.wait_for_timeout(200)
+        if await pg.locator('#coverCv').count():   # ab 0.24: Cover zeichnen
+            await pg.locator('#coverCv').scroll_into_view_if_needed(); bx = await pg.locator('#coverCv').bounding_box()
+            await pg.mouse.move(bx['x']+30, bx['y']+30); await pg.mouse.down(); await pg.mouse.move(bx['x']+150, bx['y']+120, steps=6); await pg.mouse.up(); await pg.wait_for_timeout(800)
         await pg.click('.tabs [data-step=rec]'); await pg.wait_for_timeout(300)
         await pg.click('#micOn'); await pg.wait_for_timeout(1200)
         for ck in ('#ckHs','#ckQuiet'):
@@ -72,7 +76,7 @@ async def main(src, ver):
         st = await ev("""(()=>{const P=__podcast.P;return{name:P.name,abschnitte:P.plan.abschnitte.length,thema:P.plan.thema||'',
           recordings:P.recordings.map(r=>({name:r.name,dur:+(__podcast.audio[r.id]?.duration||0).toFixed(2)})),
           timeline:P.timeline.map(c=>({src:c.src.startsWith('j:')?c.src:'rec',at:c.at,len:+(c.end-c.start).toFixed(2)})),
-          track2:(P.track2||[]).map(c=>({src:c.src,at:c.at})),track3:Array.isArray(P.track3)?P.track3.map(c=>({src:c.src,at:c.at})):null}})()""")
+          track2:(P.track2||[]).map(c=>({src:c.src,at:c.at})),track3:Array.isArray(P.track3)?P.track3.map(c=>({src:c.src,at:c.at})):null,cover:!!P.cover,vorlage:P.plan.vorlage||null}})()""")
         async with pg.expect_download() as d: await pg.click('#btnZip')
         dl = await d.value; ext = pathlib.Path(dl.suggested_filename).suffix
         fn = f'{ver}{ext}'; await dl.save_as(OUT/fn)

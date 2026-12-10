@@ -2,6 +2,16 @@
 
 Kurz und für Nutzer: was neu ist, was sich geändert hat, welche bemerkten Fehler behoben wurden. Gilt für beide Varianten (Schulhaus Altstetterstrasse und Schweiz). Dieselbe Liste steht in der App unter Einstellungen › «Was ist neu?».
 
+## Alpha 0.24
+- Neu: Geräusche-Kiste: Klopfen, Tür, Türklingel, Telefon, Schritte, Applaus, Uhr, Schulglocke, Wassertropfen, Wind.
+- Neu: Musik in Spur 2 und 3 wird automatisch leiser, wenn jemand spricht (abschaltbar).
+- Neu: Lautstärke wird beim Speichern automatisch angeglichen, nichts übersteuert.
+- Neu: «Lange Pausen kürzen» beim bearbeiteten Teil.
+- Neu: Vorlagen beim Planen: Klassischer Podcast, Interview, Nachrichten, Buchtipp, Hörspiel, «Ich in einer Minute».
+- Neu: Planung per E-Mail an die Lehrperson schicken (Adresse in den Einstellungen).
+- Neu: Fertig-Check vor dem Speichern (Intro, Outro, Lautstärke, Pausen, Länge).
+- Neu: Cover zeichnen, mit Stift oder Maus; wird im Projekt gespeichert und lässt sich als Bild speichern.
+
 ## Alpha 0.23
 - Geändert: Auch Pfeile, Abspielen, Stopp, Aufnahme-Punkt, Rückgängig und Wiederholen sind jetzt gezeichnete Symbole statt Sonderzeichen.
 

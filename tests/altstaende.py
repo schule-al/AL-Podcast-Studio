@@ -35,12 +35,12 @@ RESTORE = r"""async(dump)=>{
 STATE = """(()=>{const P=__podcast.P;return{name:P.name,abschnitte:P.plan.abschnitte.length,thema:P.plan.thema||'',
   recordings:P.recordings.map(r=>({name:r.name,dur:+(__podcast.audio[r.id]?.duration||0).toFixed(2)})),
   timeline:P.timeline.map(c=>({src:c.src.startsWith('j:')?c.src:'rec',at:c.at,len:+(c.end-c.start).toFixed(2)})),
-  track2:(P.track2||[]).map(c=>({src:c.src,at:c.at})),track3:Array.isArray(P.track3)?P.track3.map(c=>({src:c.src,at:c.at})):null}})()"""
+  track2:(P.track2||[]).map(c=>({src:c.src,at:c.at})),track3:Array.isArray(P.track3)?P.track3.map(c=>({src:c.src,at:c.at})):null,cover:!!P.cover,vorlage:P.plan.vorlage||null}})()"""
 
 def compare(exp, got):
     probs = []
-    for k in ('name','abschnitte','thema'):
-        if exp[k] != got[k]: probs.append(f'{k}: {exp[k]!r} != {got[k]!r}')
+    for k in ('name','abschnitte','thema','cover','vorlage'):
+        if k in exp and exp[k] != got[k]: probs.append(f'{k}: {exp[k]!r} != {got[k]!r}')
     if len(exp['recordings']) != len(got['recordings']): probs.append('Anzahl Aufnahmen')
     for e,g in zip(exp['recordings'], got['recordings']):
         if e['name']!=g['name'] or abs(e['dur']-g['dur'])>0.05: probs.append(f'Aufnahme {e} != {g}')

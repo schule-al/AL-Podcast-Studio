@@ -8,7 +8,7 @@
 <script>window.BRAND=null;</script>
 <!-- BRAND:END -->
 <script>
-window.APP={version:"0.23",stage:"Alpha"};
+window.APP={version:"0.24",stage:"Alpha"};
 (function(){var u=navigator.userAgent,ios=/iPad|iPhone|iPod/.test(u)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1),
  saf=/Safari/.test(u)&&!/Chrome|Chromium|CriOS|Edg|FxiOS|OPR|Android/.test(u);if(ios||saf)document.documentElement.classList.add("is-safari");})();
 (function(){var B=window.BRAND;document.title=B.name;
@@ -511,6 +511,28 @@ html.is-safari.modal-open,html.is-safari.modal-open body{overflow:hidden}
   .steps3{grid-template-columns:minmax(0,1fr)}
   .hero{grid-template-columns:minmax(0,1fr)}
 }
+
+/* Vorlagen, Fertig-Check, Cover (0.24) */
+.tpllist{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:10px;margin-top:12px}
+.tplbtn{display:flex;flex-direction:column;align-items:flex-start;text-align:left;gap:4px;padding:12px 14px;min-height:72px}
+.tplbtn small{font-weight:400;color:var(--soft);font-size:13px}
+.tplbtn,.tplbtn small{white-space:normal;overflow:visible}
+.fincheck{list-style:none;padding:0;margin:6px 0 12px;display:grid;gap:6px}
+.fincheck li{display:flex;align-items:flex-start;gap:8px;padding:6px 10px;border-radius:10px;background:var(--bg2,rgba(0,0,0,.04))}
+.fincheck li .pico{flex:none;margin-top:2px}
+.fincheck li.ok .pico{color:#2ea44f}
+.fincheck li.warn{background:rgba(243,156,18,.14)}
+.fincheck li.warn .pico{color:#c77700}
+:root[data-theme=kontrast] .fincheck li.warn{background:#fff3cd;outline:2px solid #000}
+.duckopt{margin-top:10px}
+.coverwrap{display:flex;gap:14px;align-items:flex-start;flex-wrap:wrap}
+#coverCv{width:100%;max-width:260px;aspect-ratio:1;border:2px solid var(--line,#ccc);border-radius:12px;background:#fff;cursor:crosshair;touch-action:none}
+.covertools{display:flex;flex-direction:column;gap:8px;flex:1;min-width:150px}
+.covertools .cols{display:grid;grid-template-columns:repeat(5,30px);gap:6px}
+.ccol{width:30px;height:30px;min-height:0;padding:0;border-radius:50%;border:2px solid rgba(0,0,0,.25);box-shadow:none}
+.ccol.on{outline:3px solid var(--ink,#111);outline-offset:2px}
+[data-cw].on,#coverErase.on{background:var(--ink,#222)!important;color:#fff!important}
+.proj .pcover{width:64px;height:64px;border-radius:10px;object-fit:cover;float:right;margin:0 0 6px 8px;border:1px solid rgba(0,0,0,.12)}
 </style>
 </head>
 <body>
@@ -602,6 +624,19 @@ html.is-safari.modal-open,html.is-safari.modal-open body{overflow:hidden}
             <datalist id="roles"><option>Moderation</option><option>Interview</option><option>Reporter/in</option><option>Gast</option><option>Technik</option><option>Schnitt</option><option>Sprecher/in</option></datalist>
             <datalist id="names"></datalist>
           </div>
+          <div class="card" id="coverCard">
+            <h2>Cover</h2>
+            <p class="hint">Zeichnet ein Bild für euren Podcast – mit dem Stift oder der Maus.</p>
+            <div class="coverwrap">
+              <canvas id="coverCv" width="600" height="600" aria-label="Zeichenfläche für das Cover"></canvas>
+              <div class="covertools">
+                <div class="cols" id="coverCols"></div>
+                <div class="row"><button class="small" data-cw="5">dünn</button><button class="small on" data-cw="12">mittel</button><button class="small" data-cw="28">dick</button></div>
+                <div class="row"><button class="small" id="coverErase">Radierer</button><button class="small" id="coverUndo">Rückgängig</button></div>
+                <div class="row"><button class="small" id="coverClear">Alles löschen</button></div>
+              </div>
+            </div>
+          </div>
           <div class="card">
             <h2>Dateien und Material</h2>
             <p class="hint">PDF, Bilder, Texte, Geräusche … alles, was ihr braucht. Audio-Dateien (z.B. MP3) könnt ihr später im Schnitt einfügen.</p>
@@ -616,7 +651,7 @@ html.is-safari.modal-open,html.is-safari.modal-open body{overflow:hidden}
             <div id="segList"></div>
             <div class="row">
               <button id="addSeg" class="small blue">+ Abschnitt</button>
-              <button id="exampleSeg" class="small">Beispiel-Ablauf einfügen</button>
+              <button id="exampleSeg" class="small">Vorlage wählen …</button>
             </div>
             <div class="sum" id="segSum"></div>
           </div>
@@ -624,9 +659,14 @@ html.is-safari.modal-open,html.is-safari.modal-open body{overflow:hidden}
             <h2>Notizen</h2>
             <textarea id="plNotes" rows="7" placeholder="Ideen, Fragen fürs Interview, Witze, wichtige Wörter …"></textarea>
           </div>
+          <div class="card" id="mailCard">
+            <h2>Rückmeldung holen</h2>
+            <p class="hint">Schickt eure Planung an eure Lehrperson. Es öffnet sich eine E-Mail, die ihr nur noch abschicken müsst.</p>
+            <button id="mailPlan" class="blue">Planung an Lehrperson schicken</button>
+          </div>
           <div class="card tips">
-            <h2>Tipps für einen guten Podcast</h2>
-            <ul>
+            <h2 id="tipsHead">Tipps für einen guten Podcast</h2>
+            <ul id="tipsList">
               <li>Am Anfang sagen, wer ihr seid und worum es geht.</li>
               <li>Stichworte statt ganze Sätze aufschreiben – dann klingt es natürlicher.</li>
               <li>Langsam und deutlich sprechen. Lächeln hört man!</li>
@@ -810,6 +850,7 @@ html.is-safari.modal-open,html.is-safari.modal-open body{overflow:hidden}
                 </div>
               </div>
             </div>
+            <label class="check duckopt"><input type="checkbox" id="optDuck" checked> Musik automatisch leiser, wenn jemand spricht</label>
             <p class="hint" style="margin:10px 0 0">Bausteine und Teile mit der Maus frei an jede Stelle ziehen – sie rasten an den Kanten anderer Teile ein. <b>Spur 1</b> für die Sprache, <b>Spur 2</b> für Jingles und Musik, die darüber laufen. Braucht ihr mehr Platz, fügt mit <b>+ Spur 3</b> eine dritte Spur hinzu. Zoomen: <b>−/+</b>, Regler oder <b>Ctrl + Mausrad</b>. Leertaste = Abspielen/Stopp.</p>
           </div>
           <div class="card" id="editor"></div>
@@ -817,9 +858,13 @@ html.is-safari.modal-open,html.is-safari.modal-open body{overflow:hidden}
           <div class="card">
             <h2>Fertig?</h2>
             <p>Hört euch den ganzen Podcast nochmals an. Dann könnt ihr ihn als Audio-Datei speichern.</p>
-            <div class="row">
+            <h3>Fertig-Check</h3>
+            <ul class="fincheck" id="finCheck"></ul>
+            <label class="check"><input type="checkbox" id="optLoud" checked> Lautstärke beim Speichern automatisch angleichen</label>
+            <div class="row" style="margin-top:10px">
               <button id="exportWav" class="green big">Podcast als WAV-Datei speichern</button>
               <button id="zip2" class="big">Ganzes Projekt speichern (.alpod)</button>
+              <button id="exportCover" class="big" hidden>Cover als Bild speichern</button>
             </div>
           </div>
         </div>
@@ -1094,7 +1139,7 @@ const JINGLES=[
 ];
 /* ---- Weitere Jingles: Jazz & Melodie, Wissen & News, Natur, Gaming ---- */
 JINGLES.forEach(j=>{if(!j.cat)j.cat='allgemein';});
-const JCATS=[['alle','Alle'],['loop','Loops'],['allgemein','Allgemein'],['jazz','Jazz & Melodie'],['wissen','Wissen & News'],['natur','Natur'],['gaming','Gaming']];
+const JCATS=[['alle','Alle'],['loop','Loops'],['allgemein','Allgemein'],['geraeusche','Geräusche'],['jazz','Jazz & Melodie'],['wissen','Wissen & News'],['natur','Natur'],['gaming','Gaming']];
 function nm(s){const m=/^([A-G])(#|b)?(-?\d)$/.exec(s);const b={C:0,D:2,E:4,F:5,G:7,A:9,B:11}[m[1]]+(m[2]==='#'?1:m[2]==='b'?-1:0);return 440*Math.pow(2,(12*(+m[3]+1)+b-69)/12);}
 const mulberry=a=>()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296;};
 function env(g,t,a,peak,d,end=.0008){g.gain.setValueAtTime(0.0001,t);g.gain.linearRampToValueAtTime(peak,t+a);g.gain.exponentialRampToValueAtTime(end,t+d);}
@@ -1255,6 +1300,22 @@ JINGLES.push(
    for(let i=0;i<32;i++)chipDrum(c,o,i*e,i%4===2);
  }}
 );
+/* ---- Geräusche-Kiste (für Hörspiele und Reportagen) ---- */
+function sKnock(c,o,t,vol=.5){const s=c.createOscillator(),g=c.createGain();s.frequency.setValueAtTime(190,t);s.frequency.exponentialRampToValueAtTime(110,t+.06);env(g,t,.002,vol,.12);s.connect(g);g.connect(o);s.start(t);s.stop(t+.15);nz(c,o,t,.06,{type:'lowpass',f:1200,vol:vol*.5,a:.002});}
+function sStep(c,o,t,vol=.35){nz(c,o,t,.09,{type:'lowpass',f:500,vol,a:.004});nz(c,o,t+.03,.07,{type:'bandpass',f:2200,q:1,vol:vol*.25,a:.003});}
+JINGLES.push(
+ {id:'klopfen',cat:'geraeusche',name:'An die Tür klopfen',hint:'dreimal klopfen',dur:1.2,fn:(c,o)=>{[.1,.36,.62].forEach((t,i)=>sKnock(c,o,t,i===2?.6:.5));}},
+ {id:'tuerzu',cat:'geraeusche',name:'Tür fällt zu',hint:'dumpfer Knall',dur:1.4,fn:(c,o)=>{const s=c.createOscillator(),g=c.createGain();s.frequency.setValueAtTime(95,.05);s.frequency.exponentialRampToValueAtTime(45,.45);env(g,.05,.003,.8,.6);s.connect(g);g.connect(o);s.start(.05);s.stop(.7);nz(c,o,.05,.4,{type:'lowpass',f:500,vol:.45,a:.002});nz(c,o,.12,.25,{type:'bandpass',f:1800,q:3,vol:.05,a:.01});}},
+ {id:'quietschen',cat:'geraeusche',name:'Tür quietscht',hint:'alte Tür geht auf',dur:1.8,fn:(c,o)=>{const s=c.createOscillator(),bp=c.createBiquadFilter(),g=c.createGain(),lfo=c.createOscillator(),lg=c.createGain();s.type='sawtooth';s.frequency.setValueAtTime(320,.05);s.frequency.linearRampToValueAtTime(520,.8);s.frequency.linearRampToValueAtTime(380,1.5);lfo.frequency.value=23;lg.gain.value=25;lfo.connect(lg);lg.connect(s.frequency);bp.type='bandpass';bp.frequency.value=1400;bp.Q.value=4;g.gain.setValueAtTime(0,.05);g.gain.linearRampToValueAtTime(.12,.25);g.gain.setValueAtTime(.12,1.3);g.gain.linearRampToValueAtTime(0,1.6);s.connect(bp);bp.connect(g);g.connect(o);s.start(.05);lfo.start(.05);s.stop(1.7);lfo.stop(1.7);}},
+ {id:'tuerklingel',cat:'geraeusche',name:'Türklingel',hint:'ding-dong',dur:2.8,fn:(c,o)=>{bell(c,o,nm('E5'),.05,1.6,.3);bell(c,o,nm('C5'),.6,2.1,.3);}},
+ {id:'telefon',cat:'geraeusche',name:'Telefon klingelt',hint:'zweimal klingeln',dur:3.4,fn:(c,o)=>{for(const t0 of [.05,1.85])for(let i=0;i<24;i++){const t=t0+i*.04;[1350,1720].forEach(f=>{const s=c.createOscillator(),g=c.createGain();s.frequency.value=f;env(g,t,.002,.05,.035);s.connect(g);g.connect(o);s.start(t);s.stop(t+.05);});}}},
+ {id:'schritte',cat:'geraeusche',name:'Schritte',hint:'jemand geht vorbei',dur:3.2,fn:(c,o)=>{for(let i=0;i<6;i++)sStep(c,o,.1+i*.48,i%2?.3:.38);}},
+ {id:'applaus',cat:'geraeusche',name:'Applaus',hint:'das Publikum klatscht',dur:3.6,fn:(c,o)=>{const r=mulberry(9);for(let i=0;i<320;i++){const t=r()*3.2,e=Math.min(1,t/.5,(3.3-t)/1.2);if(e<=0)continue;nz(c,o,t,.035,{type:'bandpass',f:1000+r()*1800,q:1.4,vol:.03+.05*e*r(),a:.001});}}},
+ {id:'uhr',cat:'geraeusche',name:'Uhr tickt',hint:'tick-tack',dur:2,loop:2,fn:(c,o)=>{[[0,4200],[1,2600]].forEach(([t,f])=>{nz(c,o,t+.02,.025,{type:'bandpass',f,q:3,vol:.25,a:.001});pluck(c,o,f*.5,t+.02,.03,.03,'sine');});}},
+ {id:'schulglocke',cat:'geraeusche',name:'Schulglocke',hint:'die Pause beginnt',dur:3.4,fn:(c,o)=>{for(let i=0;i<52;i++){const t=.05+i*.05;bell(c,o,nm('A5'),t,.35,.05*Math.max(.1,Math.min(1,(2.8-t)/.4)));}}},
+ {id:'tropfen',cat:'geraeusche',name:'Wassertropfen',hint:'tropf … tropf',dur:3,loop:3,fn:(c,o)=>{[.2,.9,1.45,2.3].forEach((t,i)=>chirp(c,o,t,500+i*60,1500+i*120,.09,.18));}},
+ {id:'wind',cat:'geraeusche',name:'Wind',hint:'stürmisch draussen',dur:6,loop:6,xf:1,fn:(c,o)=>{windBed(c,o,0,7.1,.16,mulberry(4));}}
+);
 async function renderJingle(j){
   const sr=44100,L=j.loop||0,tail=L?(j.xf||1.5):0,len=Math.ceil(sr*(L?L+tail:j.dur));
   const c=new OfflineAudioContext(1,len,sr);
@@ -1331,7 +1392,7 @@ async function renderStart(){
   box.innerHTML='<div class="projgrid">'+list.map(p=>{
     const d=new Date(p.updated);
     const dur=(p.recordings||[]).reduce((s,r)=>s+(r.dur||0),0);
-    return `<div class="proj"><b>${esc(p.name)}</b>
+    return `<div class="proj">${p.cover?`<img class="pcover" alt="" src="${URL.createObjectURL(p.cover)}">`:''}<b>${esc(p.name)}</b>
       <span class="meta">Zuletzt geändert: ${d.toLocaleDateString('de-CH')} ${d.toLocaleTimeString('de-CH',{hour:'2-digit',minute:'2-digit'})}</span>
       <span class="meta">${(p.recordings||[]).length} Aufnahmen · ${fmtS(dur)} Min. · ${(p.files||[]).length} Dateien</span>
       <div class="row" style="margin-top:auto"><button class="blue small" data-open="${esc(p.id)}">Öffnen</button><button class="small" data-del="${esc(p.id)}">Löschen</button></div></div>`;
@@ -1362,6 +1423,8 @@ $('#zipIn').onchange=async e=>{
       files:(j.files||[]).filter(x=>map[pre+x.path]).map(x=>({id:x.id,name:x.name,type:x.type,size:x.size,blob:new Blob([map[pre+x.path]],{type:x.type||''})})),
       track2:j.track2||[],
       ...(Array.isArray(j.track3)?{track3:j.track3}:{}),
+      ...(j.duck===false?{duck:false}:{}),
+      ...(j.cover&&map[pre+j.cover]?{cover:new Blob([map[pre+j.cover]],{type:'image/png'})}:{}),
       recordings:(j.recordings||[]).filter(x=>map[pre+x.path]).map(x=>({id:x.id,name:x.name,created:x.created,dur:x.dur,seg:x.seg??null,wav:new Blob([map[pre+x.path]],{type:'audio/wav'})}))};
     let local=null;try{local=await DB.get(obj.id);}catch(_){}
     if(local&&local.updated>obj.updated){
@@ -1405,7 +1468,7 @@ $('#zip2').onclick=()=>saveZip();
 /* =============== 1 PLANEN =============== */
 function renderPlan(){
   $('#plName').value=P.name;$('#plThema').value=P.plan.thema;$('#plPublikum').value=P.plan.publikum;$('#plNotes').value=P.plan.notizen;
-  renderTeam();renderSegs();renderFiles();
+  renderTeam();renderSegs();renderFiles();renderTips();renderCover();
 }
 $('#plName').oninput=e=>{P.name=e.target.value;$('#pTitle').textContent=P.name||'…';dirty();};
 $('#plThema').oninput=e=>{P.plan.thema=e.target.value;dirty();};
@@ -1435,7 +1498,7 @@ function renderSegs(){
       <input data-i="${i}" data-k="wer" value="${esc(s.wer)}" placeholder="Wer spricht?" list="names" aria-label="Wer spricht">
       <input data-i="${i}" data-k="dauer" type="number" min="0" step="0.5" value="${esc(s.dauer)}" placeholder="Min." aria-label="Dauer in Minuten">
       <textarea data-i="${i}" data-k="stichworte" rows="3" placeholder="Stichworte: Was wollen wir sagen?" aria-label="Stichworte">${esc(s.stichworte)}</textarea>
-    </div></div>`).join(''):'<div class="empty">Noch kein Ablauf. Fügt einen Abschnitt hinzu oder nehmt das Beispiel.</div>';
+    </div></div>`).join(''):'<div class="empty">Noch kein Ablauf. Fügt einen Abschnitt hinzu oder wählt eine Vorlage.</div>';
   segSum();
 }
 function segSum(){const m=P.plan.abschnitte.reduce((s,x)=>s+(parseFloat(x.dauer)||0),0);$('#segSum').textContent=m?`Geplante Länge: etwa ${m.toLocaleString('de-CH')} Minuten`:'';}
@@ -1446,15 +1509,87 @@ $('#segList').onclick=e=>{
   if(del){a.splice(+del.dataset.del,1);renderSegs();dirty();}
 };
 $('#addSeg').onclick=()=>{P.plan.abschnitte.push({titel:'',wer:'',dauer:'',stichworte:''});renderSegs();dirty();const t=$('#segList').querySelectorAll('input[data-k=titel]');t[t.length-1].focus();};
-$('#exampleSeg').onclick=()=>{
-  P.plan.abschnitte.push(
-    {titel:'Begrüssung',wer:'',dauer:'1',stichworte:'Hallo und herzlich willkommen bei …\nWer sind wir?\nWorum geht es heute?'},
-    {titel:'Thema vorstellen',wer:'',dauer:'2',stichworte:'Was wissen wir schon?\nWarum ist das spannend?'},
-    {titel:'Interview',wer:'',dauer:'4',stichworte:'Frage 1: …\nFrage 2: …\nFrage 3: …'},
-    {titel:'Quiz',wer:'',dauer:'2',stichworte:'Quizfrage mit drei Antworten\nAuflösung'},
-    {titel:'Verabschiedung',wer:'',dauer:'1',stichworte:'Zusammenfassung in einem Satz\nDanke fürs Zuhören! Tschüss!'});
-  renderSegs();dirty();
+/* ---- Vorlagen für den Ablauf ---- */
+const VORLAGEN=[
+ {id:'podcast',name:'Klassischer Podcast',desc:'Begrüssung, Thema, Interview, Quiz, Verabschiedung',segs:[
+   ['Begrüssung','1','Hallo und herzlich willkommen bei …\nWer sind wir?\nWorum geht es heute?'],['Thema vorstellen','2','Was wissen wir schon?\nWarum ist das spannend?'],
+   ['Interview','4','Frage 1: …\nFrage 2: …\nFrage 3: …'],['Quiz','2','Quizfrage mit drei Antworten\nAuflösung'],['Verabschiedung','1','Zusammenfassung in einem Satz\nDanke fürs Zuhören! Tschüss!']]},
+ {id:'interview',name:'Interview',desc:'Ihr befragt eine Person',segs:[
+   ['Begrüssung','0.5','Hallo und willkommen!\nHeute sprechen wir mit …'],['Gast vorstellen','1','Wer ist unser Gast?\nWarum haben wir sie/ihn eingeladen?'],
+   ['Fragen','4','Frage 1: Wie …?\nFrage 2: Warum …?\nFrage 3: Was war …?'],['Nachfragen','1','Was wollen wir genauer wissen?'],['Dank und Verabschiedung','0.5','Danke, dass du da warst!\nTschüss!']],
+  tips:['Stellt offene Fragen mit Wie, Warum, Was – dann gibt es spannende Antworten.','Hört gut zu und fragt nach, wenn etwas spannend ist.','Fragt euren Gast vorher, ob ihr die Aufnahme verwenden dürft.','Sitzt nahe beim Mikrofon, auch der Gast.']},
+ {id:'nachrichten',name:'Nachrichten',desc:'Meldungen wie in einer Nachrichtensendung',segs:[
+   ['Begrüssung','0.5','Guten Tag und willkommen zu den Nachrichten von …'],['Meldung 1','1','Was ist passiert?\nWer? Wann? Wo?'],['Meldung 2','1','Was ist passiert?\nWer? Wann? Wo?'],
+   ['Meldung 3','1','Was ist passiert?\nWer? Wann? Wo?'],['Wetter oder Schulhaus-News','0.5','Wie wird das Wetter?\nWas ist im Schulhaus los?'],['Verabschiedung','0.5','Das waren die Nachrichten. Bis zum nächsten Mal!']],
+  tips:['Beantwortet die W-Fragen: Wer? Was? Wann? Wo? Wie? Warum?','Das Wichtigste kommt zuerst.','Kurze Sätze sprechen – ruhig und deutlich.','Ein Nachrichten-Jingle am Anfang und Ende passt gut.']},
+ {id:'buchtipp',name:'Buchtipp',desc:'Ihr stellt ein Buch vor',segs:[
+   ['Begrüssung','0.5','Hallo! Heute stellen wir euch ein Buch vor.'],['Das Buch','0.5','Titel, Autorin oder Autor\nFür welches Alter?'],['Worum geht es?','1.5','Hauptfiguren\nWas passiert? (Das Ende nicht verraten!)'],
+   ['Lieblingsstelle','1','Eine kurze Stelle vorlesen'],['Unsere Meinung','1','Was hat uns gefallen?\nFür wen ist das Buch?'],['Verabschiedung','0.5','Viel Spass beim Lesen! Tschüss!']],
+  tips:['Verratet das Ende nicht – macht neugierig!','Lest die Lieblingsstelle vorher ein paar Mal laut.','Sagt, für wen das Buch passt.']},
+ {id:'hoerspiel',name:'Hörspiel',desc:'Eine Geschichte mit Rollen und Geräuschen',segs:[
+   ['Einleitung','0.5','Die Erzählerin oder der Erzähler sagt, wo wir sind.'],['Szene 1','1.5','Ort und Figuren\nWelche Geräusche hört man?'],['Szene 2: Das Problem','1.5','Was geht schief?'],
+   ['Szene 3: Die Lösung','1.5','Wie wird das Problem gelöst?'],['Schluss','0.5','Wie endet die Geschichte?']],
+  tips:['Verteilt die Rollen: Wer spricht welche Figur?','Geräusche machen die Geschichte lebendig – schaut in die Geräusche-Kiste beim Schneiden.','Mit der Stimmhöhe beim Aufnehmen könnt ihr Stimmen leicht verändern.','Sprecht mit Gefühl: fröhlich, ängstlich, aufgeregt …']},
+ {id:'minute',name:'Ich in einer Minute',desc:'Ein kurzes Porträt über dich',segs:[
+   ['Hallo, ich bin …','0.25','Name und Alter'],['Drei Dinge über mich','0.25','1. …\n2. …\n3. …'],['Das mache ich gern','0.25','Hobby, Lieblingsessen, Lieblingsort …'],['Zum Schluss','0.25','Ein Wunsch oder ein lustiger Satz']],
+  tips:['Eine Minute ist kurz – übt vorher mit der Stoppuhr.','Lächeln hört man!','Ein kurzer Jingle am Anfang macht es zum richtigen Podcast.']}
+];
+const TIPS_STD=['Am Anfang sagen, wer ihr seid und worum es geht.','Stichworte statt ganze Sätze aufschreiben – dann klingt es natürlicher.','Langsam und deutlich sprechen. Lächeln hört man!','Lieber mehrere kurze Aufnahmen als eine lange.','Ein ruhiger Raum ist wichtiger als ein teures Mikrofon.'];
+/* ---- Cover zeichnen (Stift, Maus oder Finger) ---- */
+const COVER={col:'#111318',w:12,erase:false,undo:[],drawing:null};
+const COVER_COLS=['#111318','#ffffff','#e2373f','#f39c12','#ffd23f','#2ea44f','#1b9ab0','#1f4fa6','#7b4fd6','#8b5a2b'];
+$('#coverCols').innerHTML=COVER_COLS.map(c=>`<button class="ccol${c==='#111318'?' on':''}" data-col="${c}" style="background:${c}" aria-label="Farbe ${c}"></button>`).join('');
+const cvx=()=>$('#coverCv').getContext('2d');
+function coverBlank(){const x=cvx();x.globalCompositeOperation='source-over';x.fillStyle='#ffffff';x.fillRect(0,0,600,600);}
+async function renderCover(){
+  if(!P)return;coverBlank();COVER.undo=[];
+  if(P.cover){try{const im=await createImageBitmap(P.cover);cvx().drawImage(im,0,0,600,600);}catch(e){console.warn(e);}}
+}
+function coverSave(){const cv=$('#coverCv');cv.toBlob(b=>{if(!P||!b)return;P.cover=b;dirty();},'image/png');}
+function coverPush(){const u=COVER.undo;u.push(cvx().getImageData(0,0,600,600));if(u.length>15)u.shift();}
+(()=>{
+  const cv=$('#coverCv'),pos=e=>{const r=cv.getBoundingClientRect();return[(e.clientX-r.left)*600/r.width,(e.clientY-r.top)*600/r.height];};
+  cv.addEventListener('pointerdown',e=>{if(!P||document.body.classList.contains('helpmode'))return;e.preventDefault();cv.setPointerCapture(e.pointerId);coverPush();
+    const [x,y]=pos(e);COVER.drawing={x,y};const c=cvx();c.fillStyle=COVER.erase?'#ffffff':COVER.col;c.beginPath();c.arc(x,y,COVER.w*(e.pressure>0&&e.pointerType==='pen'?.4+e.pressure:1)/2,0,7);c.fill();});
+  cv.addEventListener('pointermove',e=>{const d=COVER.drawing;if(!d)return;const [x,y]=pos(e),c=cvx();
+    c.strokeStyle=COVER.erase?'#ffffff':COVER.col;c.lineCap='round';c.lineJoin='round';c.lineWidth=COVER.w*(e.pressure>0&&e.pointerType==='pen'?.4+e.pressure:1)*(COVER.erase?2:1);
+    c.beginPath();c.moveTo(d.x,d.y);c.lineTo(x,y);c.stroke();COVER.drawing={x,y};});
+  const end=()=>{if(!COVER.drawing)return;COVER.drawing=null;coverSave();};
+  cv.addEventListener('pointerup',end);cv.addEventListener('pointercancel',end);
+  cv.style.touchAction='none';
+})();
+$('#coverCols').onclick=e=>{const b=e.target.closest('[data-col]');if(!b)return;COVER.col=b.dataset.col;COVER.erase=false;$('#coverErase').classList.remove('on');document.querySelectorAll('.ccol').forEach(x=>x.classList.toggle('on',x===b));};
+document.querySelectorAll('[data-cw]').forEach(b=>b.onclick=()=>{COVER.w=+b.dataset.cw;document.querySelectorAll('[data-cw]').forEach(x=>x.classList.toggle('on',x===b));});
+$('#coverErase').onclick=()=>{COVER.erase=!COVER.erase;$('#coverErase').classList.toggle('on',COVER.erase);};
+$('#coverUndo').onclick=()=>{const im=COVER.undo.pop();if(!im)return;cvx().putImageData(im,0,0);coverSave();};
+$('#coverClear').onclick=async()=>{if(!P||!(await ask('Das ganze Cover löschen?','Löschen')))return;coverPush();coverBlank();delete P.cover;dirty();};
+function renderTips(){const v=VORLAGEN.find(x=>x.id===P.plan.vorlage&&x.tips);$('#tipsHead').textContent=v?'Tipps für «'+v.name+'»':'Tipps für einen guten Podcast';$('#tipsList').innerHTML=(v?v.tips:TIPS_STD).map(t=>'<li>'+esc(t)+'</li>').join('');}
+$('#exampleSeg').onclick=async()=>{
+  TPL_PICK.v=null;await dialog(`<h2>Vorlage wählen</h2><p class="hint">Die Vorlage füllt euren Ablauf mit passenden Abschnitten. Danach könnt ihr alles anpassen.</p>
+    <div class="tpllist">${VORLAGEN.map(v=>`<button class="tplbtn" data-tpl="${v.id}"><b>${esc(v.name)}</b><small>${esc(v.desc)}</small></button>`).join('')}</div>`,[{label:'Abbrechen',value:null}]);
+  const v=TPL_PICK.v;TPL_PICK.v=null;if(v)applyTpl(v);
 };
+const TPL_PICK={v:null};
+document.addEventListener('click',e=>{const b=e.target.closest('.tplbtn');if(!b)return;TPL_PICK.v=VORLAGEN.find(x=>x.id===b.dataset.tpl);$('#mBtns button').click();});
+async function applyTpl(v){
+  if(!v||!P)return;let mode='add';
+  if(P.plan.abschnitte.length){mode=await dialog(`<h2>Vorlage «${esc(v.name)}»</h2><p>Ihr habt schon einen Ablauf. Was soll passieren?</p>`,[{label:'Abbrechen',value:null},{label:'Unten anhängen',value:'add'},{label:'Ablauf ersetzen',cls:'blue',value:'replace'}]);if(!mode)return;}
+  if(mode==='replace')P.plan.abschnitte=[];
+  P.plan.abschnitte.push(...v.segs.map(([titel,dauer,stichworte])=>({titel,wer:'',dauer,stichworte})));
+  P.plan.vorlage=v.id;renderSegs();renderTips();dirty();toast('Vorlage «'+v.name+'» eingefügt');
+}
+// Planung per E-Mail an die Lehrperson (öffnet das Mailprogramm, nichts wird hochgeladen)
+$('#mailPlan').onclick=async()=>{
+  if(!P)return;let to='';try{to=(await DB.sget('teacherMail'))||'';}catch(e){}
+  const body=planText().replace(/\r?\n/g,'\r\n'),subj='Podcast-Planung: '+(P.name||'');
+  let copied=false;try{await navigator.clipboard.writeText(body);copied=true;}catch(e){}
+  const enc=encodeURIComponent,base='mailto:'+to.split(/[;,\s]+/).filter(Boolean).map(a=>enc(a).replace('%40','@')).join(',')+'?subject='+enc(subj)+'&body=';
+  let url=base+enc(body);
+  if(url.length>1900)url=base+enc(copied?'Unsere Planung ist zu lang für die E-Mail-Vorschau.\r\nSie ist schon kopiert: Hier klicken und Ctrl+V drücken.\r\n\r\n':'')+enc(body.slice(0,1200)+'\r\n…');
+  if(window.__testMail)window.__testMail(url);else location.href=url;
+  toast(to?'E-Mail an '+to+' wird geöffnet …':'E-Mail wird geöffnet – tragt die Adresse eurer Lehrperson ein.',5000);
+};
+
 
 function renderFiles(){
   const f=P.files;
@@ -1916,7 +2051,28 @@ function addClip(src,tr=1,at){
 }
 function renderCut(){
   if(!P)return;
-  renderSources();renderTimeline();renderEditor();updUndo();
+  renderSources();renderTimeline();renderEditor();updUndo();renderFinCheck();
+  $('#optDuck').checked=duckOn();$('#exportCover').hidden=!P.cover;
+}
+$('#optDuck').onchange=e=>{if(!P)return;P.duck=e.target.checked;dirty();const was=!!PL.list;if(was)playTimeline(S.pos);renderEditor();
+  toast(e.target.checked?'Musik in Spur 2 und 3 wird leiser, wenn jemand spricht.':'Musik bleibt immer gleich laut.');};
+// Fertig-Check: kurze Liste vor dem Speichern
+function renderFinCheck(){
+  const box=$('#finCheck');if(!box)return;const T=total(),L=[];
+  if(!T){box.innerHTML='<li class="info">'+pico('list')+' Die Zeitleiste ist noch leer.</li>';return;}
+  const all=allPlaced(),mus=all.filter(o=>!isRec(o.cl));
+  const intro=mus.some(o=>o.s<1),outro=mus.some(o=>o.s+dur(o.cl)>T-1.5);
+  L.push(intro?['ok','Intro am Anfang']:['warn','Noch kein Intro – legt einen Jingle an den Anfang.']);
+  L.push(outro?['ok','Outro am Schluss']:['warn','Noch kein Outro – legt einen Jingle ans Ende.']);
+  const recs=all.filter(o=>isRec(o.cl));
+  const quiet=recs.filter(o=>clipLevel(o.cl)<.03).map(o=>srcInfo(o.cl.src).name);
+  if(quiet.length)L.push(['warn','Sehr leise: «'+[...new Set(quiet)].join('», «')+'». '+(optLoud()?'Wird beim Speichern lauter gemacht, besser ist aber näher ans Mikrofon.':'Lautstärke erhöhen.')]);
+  else if(recs.length)L.push(['ok','Aufnahmen sind laut genug']);
+  const np=recs.reduce((q,o)=>q+longPauses(o.cl,2).length,0);
+  L.push(np?['warn',np+(np>1?' lange Pausen':' lange Pause')+' – Teil anklicken und «Lange Pausen kürzen»']:['ok','Keine langen Pausen']);
+  const plan=P.plan.abschnitte.reduce((q,x)=>q+(parseFloat(x.dauer)||0),0);
+  L.push(['info','Länge: '+fmtS(T)+' Min.'+(plan?' (geplant etwa '+plan.toLocaleString('de-CH')+' Min.)':'')]);
+  box.innerHTML=L.map(([k,t])=>`<li class="${k}">${pico(k==='ok'?'check':k==='warn'?'warn':'list')} ${esc(t)}</li>`).join('');
 }
 function renderSources(){
   const f=findClip(S.sel);
@@ -2097,14 +2253,14 @@ $('#tr3Add').onclick=()=>{if(!P||has3())return;pushUndo();P.track3=[];renderCut(
 $('#tr3Del').onclick=async()=>{if(!P||!has3())return;
   if(P.track3.length){const ok=await dialog(`<h2>Spur 3 entfernen?</h2><p>In Spur 3 liegen noch ${P.track3.length} Teil${P.track3.length>1?'e':''}. Sie werden mit der Spur entfernt (mit «Rückgängig» holt ihr sie zurück).</p>`,[{label:'Abbrechen',value:false},{label:'Entfernen',cls:'red',value:true}]);if(!ok)return;}
   pushUndo();const f=findClip(S.sel);if(f&&f.tr===3)S.sel=null;delete P.track3;renderCut();dirty();toast('Spur 3 entfernt');};
-function allPlaced(){return[...layout1().map(o=>({cl:o.c,s:o.s})),...T2().map(c=>({cl:c,s:c.at})),...T3().map(c=>({cl:c,s:c.at}))];}
+function allPlaced(){return[...layout1().map(o=>({cl:o.c,s:o.s,tr:1})),...T2().map(c=>({cl:c,s:c.at,tr:2})),...T3().map(c=>({cl:c,s:c.at,tr:3}))];}
 function setPlayBtn(on){const b=$('#tlPlay');if(b)b.innerHTML=on?pico('stop')+' Stopp':pico('play')+' Abspielen';}
 function playTimeline(from){
   stopPlay();ensureLoops();
   const T=total();if(!T){toast('Die Zeitleiste ist noch leer.');return;}
   if(from>=T-.05)from=0;
-  const c=ac(),t0=c.currentTime+.06,list=[];
-  for(const {cl,s} of allPlaced()){const d=dur(cl),b=audio[cl.src];if(b&&s+d>from)list.push(schedule(c,c.destination,b,cl,t0+Math.max(0,s-from),Math.max(0,from-s)));}
+  const c=ac(),t0=c.currentTime+.06,list=[],mb=musicBus(c,c.destination,t0,from,T);
+  for(const {cl,s,tr} of allPlaced()){const d=dur(cl),b=audio[cl.src];if(b&&s+d>from)list.push(schedule(c,ducked(cl,tr)?mb:c.destination,b,cl,t0+Math.max(0,s-from),Math.max(0,from-s)));}
   PL.list=list;PL.onstop=()=>setPlayBtn(false);setPlayBtn(true);
   const tick=()=>{const p=from+(c.currentTime-t0);S.pos=clamp(p,from,T);movePlayhead(true);if(p>=T){stopPlay();return;}PL.raf=requestAnimationFrame(tick);};
   PL.raf=requestAnimationFrame(tick);
@@ -2127,6 +2283,7 @@ function renderEditor(){
       <button id="edCut" class="red">${pico('cut')} Markiertes herausschneiden</button>
       <button id="edKeep">Nur Markiertes behalten</button>
       <button id="edSplit">An der Linie teilen</button>
+      ${i.kind==='rec'?'<button id="edPause">'+pico('cut')+' Lange Pausen kürzen</button>':''}
     </div>
     <div class="edtools">
       <label>Lautstärke <input type="range" id="edGain" min="0" max="2" step="0.05" value="${cl.gain}"> <span id="edGainV">${Math.round(cl.gain*100)}%</span></label>
@@ -2136,7 +2293,7 @@ function renderEditor(){
     ${loopLen(cl.src)?`<div class="edtools looprow"><span class="lpi">${pico('loop')} Loop</span>
       <button id="lpLess" class="small">− 1 Runde</button><b id="lpInfo"></b><button id="lpMore" class="small">+ 1 Runde</button>
       ${f.tr>=2?'<button id="lpFill" class="small purple">'+pico('toend')+' Bis zum Ende von Spur 1</button>':''}
-      <span class="hint">Tipp: Unter Sprache leiser stellen (etwa 30 %).</span></div>`:''}
+      <span class="hint">${duckOn()&&f.tr>1?'Wird automatisch leiser, wenn jemand spricht.':'Tipp: Unter Sprache leiser stellen (etwa 30 %).'}</span></div>`:''}
     <div class="edtools">
       <button id="edLeft" class="small" ${cl.at>0?'':'disabled'}>${pico('chevleft')} 0,5 s früher</button>
       <button id="edRight" class="small">0,5 s später ${pico('chevright')}</button>
@@ -2195,6 +2352,24 @@ function bindEditor(cl){
   };
   $('#edCut').onclick=()=>cutSel(cl);
   $('#edKeep').onclick=()=>{if(S.a==null)return;pushUndo();const a=S.a,b=S.b;if(cl.at!=null)cl.at+=a;cl.end=cl.start+b;cl.start+=a;S.a=S.b=null;S.cursor=0;afterEdit();toast('Nur das Markierte bleibt.');};
+  if($('#edPause'))$('#edPause').onclick=async()=>{
+    const ps=longPauses(cl),i=srcInfo(cl.src);
+    if(!ps.length){toast('Keine langen Pausen gefunden (länger als 1,5 Sekunden).');return;}
+    const sum=ps.reduce((q,[a,z])=>q+(z-a),0),n1=s=>s.toLocaleString('de-CH',{maximumFractionDigits:1});
+    const ok=await dialog(`<h2>Lange Pausen kürzen?</h2><p>In «${esc(i.name)}» gibt es <b>${ps.length} lange Pause${ps.length>1?'n':''}</b>, zusammen ${n1(sum)} Sekunden.</p><p>Sie werden auf eine kurze Atempause gekürzt. Mit «Rückgängig» holt ihr alles zurück.</p>`,
+      [{label:'Abbrechen',value:false},{label:'Kürzen',cls:'blue',value:true}]);
+    if(!ok)return;
+    const f=F();pushUndo();
+    const cuts=ps.map(([a,z,k])=>k==='anfang'?[a,z-.3]:k==='ende'?[a+.3,z]:[a+.25,z-.25]).filter(([a,z])=>z-a>.05);
+    const pieces=[];let pos=0;
+    for(const [a,z] of cuts){if(a-pos>.02)pieces.push([pos,a]);pos=z;}
+    if(dur(cl)-pos>.02)pieces.push([pos,dur(cl)]);
+    const oldEnd=cl.at+dur(cl);let at=cl.at;
+    const neu=pieces.map(([a,z],k)=>{const c={...cl,id:k?uid():cl.id,start:cl.start+a,end:cl.start+z,at,fadeIn:k===0&&cl.fadeIn,fadeOut:k===pieces.length-1&&cl.fadeOut};at+=z-a;return c;});
+    f.arr.splice(f.i,1,...neu);
+    if(f.tr===1){const dl=oldEnd-at;for(const c of P.timeline)if(!neu.includes(c)&&c.at>=oldEnd-.001)c.at=Math.max(0,c.at-dl);}
+    S.sel=neu[0].id;S.a=S.b=null;S.cursor=0;afterEdit();toast(ps.length+(ps.length>1?' Pausen':' Pause')+' gekürzt');
+  };
   $('#edSplit').onclick=()=>{
     const t=S.cursor;if(t<.05||t>d()-.05)return;pushUndo();
     const f=F(),L={...cl,id:uid(),end:cl.start+t,fadeOut:false},Rr={...cl,id:uid(),start:cl.start+t,fadeIn:false};
@@ -2257,17 +2432,69 @@ document.addEventListener('keydown',e=>{
   else if(e.key==='Delete'||e.key==='Backspace'){const f=findClip(S.sel);if(!f)return;e.preventDefault();if(S.a!=null)cutSel(f.cl);else removeClip(f.cl);}
 });
 
+/* =============== Klang-Analyse: Sprache, Pausen, Lautstärke =============== */
+const ANA=new WeakMap();
+function rmsFrames(buf){let a=ANA.get(buf);if(a)return a;const d=buf.getChannelData(0),n=Math.round(buf.sampleRate*.05),m=Math.floor(d.length/n),r=new Float32Array(m);
+  for(let i=0;i<m;i++){let q=0;for(let j=i*n,e=j+n;j<e;j++)q+=d[j]*d[j];r[i]=Math.sqrt(q/n);}a={r,hop:.05};ANA.set(buf,a);return a;}
+// Bereiche mit Sprache im Ausschnitt [start,end) eines Tons, Zeiten ab start
+function speechRegions(buf,start,end,mergeGap=.3){
+  const {r,hop}=rmsFrames(buf),i0=Math.max(0,Math.floor(start/hop)),i1=Math.min(r.length,Math.ceil(end/hop));
+  let mx=0;for(let i=i0;i<i1;i++)if(r[i]>mx)mx=r[i];
+  const th=Math.max(.006,mx*.12),out=[];let cur=null;
+  for(let i=i0;i<i1;i++)if(r[i]>th){const t=i*hop-start;if(cur&&t-cur[1]<=mergeGap)cur[1]=t+hop;else{cur=[t,t+hop];out.push(cur);}}
+  return out.map(([a,b])=>[Math.max(0,a),Math.min(end-start,b)]);
+}
+// lange Pausen in einem Teil: [von,bis,art] mit art 'anfang' | 'mitte' | 'ende'
+function longPauses(cl,minLen=1.5){
+  const b=audio[cl.src];if(!b)return[];const d=dur(cl),sp=speechRegions(b,cl.start,cl.end);if(!sp.length)return[];
+  const out=[];if(sp[0][0]>=minLen)out.push([0,sp[0][0],'anfang']);
+  for(let i=1;i<sp.length;i++){const a=sp[i-1][1],z=sp[i][0];if(z-a>=minLen)out.push([a,z,'mitte']);}
+  const e=sp[sp.length-1][1];if(d-e>=minLen)out.push([e,d,'ende']);return out;
+}
+function clipLevel(cl){const b=audio[cl.src];if(!b)return 0;const {r,hop}=rmsFrames(b);let mx=0;for(let i=Math.floor(cl.start/hop),e=Math.min(r.length,Math.ceil(cl.end/hop));i<e;i++)if(r[i]>mx)mx=r[i];return mx*(cl.gain??1);}
+const isRec=cl=>srcInfo(cl.src).kind==='rec';
+// Musik weicht Sprache: Musik in Spur 2 und 3 wird leiser, solange jemand spricht
+const DUCK=.3,DUCK_HZ=40;
+const duckOn=()=>!!P&&P.duck!==false;
+function speechTimeline(){
+  const iv=[];for(const {cl,s} of allPlaced()){if(!isRec(cl))continue;const b=audio[cl.src];if(!b)continue;for(const [a,z] of speechRegions(b,cl.start,cl.end,.8))iv.push([s+a,s+z]);}
+  iv.sort((x,y)=>x[0]-y[0]);const m=[];for(const v of iv){const l=m[m.length-1];if(l&&v[0]-l[1]<1.2)l[1]=Math.max(l[1],v[1]);else m.push([...v]);}return m;
+}
+function duckCurve(from,T){
+  const iv=speechTimeline(),n=Math.max(2,Math.ceil((T-from)*DUCK_HZ)+1),cv=new Float32Array(n),dn=1-Math.exp(-1/(DUCK_HZ*.08)),up=1-Math.exp(-1/(DUCK_HZ*.45));
+  let k=0,v=null;
+  for(let i=0;i<n;i++){const x=from+i/DUCK_HZ;while(k<iv.length&&iv[k][1]+.35<x)k++;const tg=k<iv.length&&x>=iv[k][0]-.2?DUCK:1;
+    v=v===null?tg:v+(tg-v)*(tg<v?dn:up);cv[i]=v;}
+  return cv;
+}
+function musicBus(c,dest,t0,from,T){const g=c.createGain();g.connect(dest);if(duckOn()&&T>from+.05){const cv=duckCurve(from,T);g.gain.setValueCurveAtTime(cv,t0,(cv.length-1)/DUCK_HZ);}return g;}
+const ducked=(cl,tr)=>tr>1&&!isRec(cl);
+// Lautstärke angleichen (beim Speichern): gleichmässig laut, Spitzen begrenzt auf -1 dB
+function loudnessFix(buf,target=-19){
+  const d=buf.getChannelData(0),sr=buf.sampleRate,n=Math.round(sr*.4),h=Math.round(sr*.1),bl=[];
+  for(let i=0;i+n<=d.length;i+=h){let q=0;for(let j=i;j<i+n;j++)q+=d[j]*d[j];bl.push(q/n);}
+  const a=bl.filter(x=>x>1e-7);if(!a.length)return 0;
+  const m1=a.reduce((x,y)=>x+y,0)/a.length,rel=a.filter(x=>x>m1*.1),ms=rel.reduce((x,y)=>x+y,0)/rel.length;
+  const gdb=Math.max(-12,Math.min(18,target-10*Math.log10(ms))),k=Math.pow(10,gdb/20),ceil=.89;
+  const N=d.length,g=new Float32Array(N),la=Math.max(1,Math.round(sr*.005)),relc=1-Math.exp(-1/(sr*.12));
+  for(let i=0;i<N;i++){const v=Math.abs(d[i])*k;g[i]=v>ceil?ceil/v:1;}
+  for(let i=N-2;i>=0;i--){const x=g[i+1]+1/la;if(x<g[i])g[i]=x;}
+  let cur=1;for(let i=0;i<N;i++){cur=Math.min(g[i],cur+(1-cur)*relc);let v=d[i]*k*cur;if(v>ceil)v=ceil;else if(v<-ceil)v=-ceil;d[i]=v;}
+  return gdb;
+}
 /* =============== Export =============== */
-async function renderMix(){
+async function renderMix(loud){
   ensureLoops();
   const T=total();if(!T)return null;
-  const sr=44100,c=new OfflineAudioContext(1,Math.ceil(T*sr)+1,sr);
-  for(const {cl,s} of allPlaced()){const b=audio[cl.src];if(b)schedule(c,c.destination,b,cl,s,0);}
+  const sr=44100,c=new OfflineAudioContext(1,Math.ceil(T*sr)+1,sr),mb=musicBus(c,c.destination,0,0,T);
+  for(const {cl,s,tr} of allPlaced()){const b=audio[cl.src];if(b)schedule(c,ducked(cl,tr)?mb:c.destination,b,cl,s,0);}
   const out=await c.startRendering();
-  const d=out.getChannelData(0);let pk=0;for(let i=0;i<d.length;i++){const v=Math.abs(d[i]);if(v>pk)pk=v;}
-  if(pk>.99){const k=.98/pk;for(let i=0;i<d.length;i++)d[i]*=k;}
+  if(loud??optLoud())loudnessFix(out);
+  else{const d=out.getChannelData(0);let pk=0;for(let i=0;i<d.length;i++){const v=Math.abs(d[i]);if(v>pk)pk=v;}
+    if(pk>.99){const k=.98/pk;for(let i=0;i<d.length;i++)d[i]*=k;}}
   return out;
 }
+const optLoud=()=>{const e=$('#optLoud');return!e||e.checked;};
 /* ---- Speicherort: eigener Ordner (z.B. OneDrive) oder Download ---- */
 const FS_OK=typeof window.showDirectoryPicker==='function';
 const SAVE={dir:null};
@@ -2300,6 +2527,7 @@ $('#exportWav').onclick=async()=>{
   const where=await saveBlob(encodeWav(b),fname('wav'),perm);
   toast(savedMsg('Podcast',where),4500);
 };
+$('#exportCover').onclick=async()=>{if(!P||!P.cover)return;const perm=await ensurePerm();const where=await saveBlob(P.cover,fname('png'),perm);toast(savedMsg('Cover',where),4500);};
 function planText(){
   const p=P.plan,L=[];
   L.push('PODCAST: '+P.name,'='.repeat(40),'');
@@ -2320,10 +2548,11 @@ async function saveZip(){
   toast('Projektdatei wird erstellt …',6000);
   try{
     const used=new Set(),uniq=path=>{let p=path,i=2;while(used.has(p.toLowerCase())){p=path.replace(/(\.[^./]*)?$/,m=>' ('+i+')'+m);i++;}used.add(p.toLowerCase());return p;};
-    const entries=[],meta={app:BRAND.name,appVersion:APP.version,version:1,id:P.id,name:P.name,created:P.created,updated:P.updated,plan:P.plan,timeline:P.timeline,track2:T2(),...(has3()?{track3:P.track3}:{}),files:[],recordings:[]};
+    const entries=[],meta={app:BRAND.name,appVersion:APP.version,version:1,id:P.id,name:P.name,created:P.created,updated:P.updated,plan:P.plan,timeline:P.timeline,track2:T2(),...(P.duck===false?{duck:false}:{}),...(has3()?{track3:P.track3}:{}),files:[],recordings:[]};
     for(const f of P.files){const path=uniq('dateien/'+safe(f.name));entries.push({name:path,data:f.blob});meta.files.push({id:f.id,name:f.name,type:f.type,size:f.size,path});}
     P.recordings.forEach((r,i)=>{const w=wavFor(r.id);if(!w)return;const path=uniq('aufnahmen/'+String(i+1).padStart(2,'0')+' '+safe(r.name)+'.wav');entries.push({name:path,data:w});meta.recordings.push({id:r.id,name:r.name,created:r.created,dur:r.dur,seg:r.seg??null,path});});
     if(total()){const b=await renderMix();entries.push({name:fname('wav'),data:encodeWav(b)});}
+    if(P.cover){entries.push({name:'cover.png',data:P.cover});meta.cover='cover.png';}
     entries.unshift({name:'Plan.txt',data:planText()});
     entries.unshift({name:'projekt.json',data:JSON.stringify(meta,null,1)});
     // Projektdatei .alpod: innen ein ZIP, aussen eigene Endung (Windows zeigt sie nicht als Ordner)
@@ -2338,6 +2567,7 @@ window.addEventListener('beforeunload',e=>{if(P){saveLocal();if(R.recording){e.p
 
 /* =============== Changelog (kurz, für Nutzer) =============== */
 const CHANGELOG=[
+ {v:'0.24',items:[['neu','Geräusche-Kiste: Klopfen, Tür, Türklingel, Telefon, Schritte, Applaus, Uhr, Schulglocke, Wassertropfen und Wind.'],['neu','Musik wird automatisch leiser, wenn jemand spricht (abschaltbar).'],['neu','Lautstärke wird beim Speichern automatisch angeglichen.'],['neu','«Lange Pausen kürzen» beim bearbeiteten Teil.'],['neu','Vorlagen beim Planen: Interview, Nachrichten, Buchtipp, Hörspiel, «Ich in einer Minute».'],['neu','Planung per E-Mail an die Lehrperson schicken.'],['neu','Fertig-Check vor dem Speichern.'],['neu','Cover zeichnen, mit Stift oder Maus.']]},
  {v:'0.23',items:[['geaendert','Auch Pfeile, Abspielen, Stopp, Aufnahme-Punkt, Rückgängig und Wiederholen sind jetzt gezeichnete Symbole statt Sonderzeichen.']]},
  {v:'0.22',items:[['neu','Dritte Spur: Beim Schneiden mit «+ Spur 3» eine zusätzliche Spur einfügen, z.B. für Geräusche unter Musik und Sprache. Mit × wieder entfernen.']]},
  {v:'0.21',items:[['geaendert','Schlichte, gezeichnete Symbole statt Emojis und Sonderzeichen: z.B. Kopfhörer, Zahnrad, Loops, Dateien, Ordner, Schere und Häkchen. Sie sehen auf allen Geräten gleich aus.']]},
@@ -2393,12 +2623,17 @@ async function openSettings(){
     ${FS_OK?`<div class="row" style="margin-top:8px"><button id="pickDir" class="blue small">${pico('folder')} Ordner wählen …</button><button id="resetDir" class="small">Zurück zu «Downloads»</button></div>
       <p class="hint" style="margin:8px 0 0">Tipp: Wählt einen Ordner in OneDrive, z.B. «Dokumente › Podcasts». Dann wird alles automatisch synchronisiert. Den Ordner «Dokumente» selbst kann man nicht wählen – nehmt einen Unterordner.</p>`
      :`<p class="hint" style="margin:8px 0 0">In diesem Browser kann man keinen eigenen Ordner wählen. Die Dateien landen im Download-Ordner. Mit Edge oder Chrome geht es.</p>`}</div>
+    <h3 style="margin-top:20px">E-Mail der Lehrperson</h3>
+    <input id="teacherMail" type="email" placeholder="z.B. vorname.nachname@schule.ch" style="width:100%">
+    <p class="hint" style="margin:6px 0 0">Für den Knopf «Planung an Lehrperson schicken». Bleibt auf diesem Computer gespeichert.</p>
     <details class="changelog"><summary>${pico('list')} Was ist neu? (Changelog)</summary><div class="clbox">${changelogHtml()}</div></details>
     <p class="hint" style="margin:10px 0 0;text-align:right">${esc(BRAND.name)} · Version ${APP.stage} ${APP.version}</p>`;
   $('.mbox').classList.add('wide');
   const p=dialog(html,[{label:'Fertig',cls:'blue',value:1}]);
   const updWhere=()=>{$('#saveWhere').innerHTML=SAVE.dir?`${pico('folder')} Eigener Ordner: <b>«${esc(SAVE.dir.name)}»</b>`:pico('download')+' Download-Ordner des Browsers (meist «Downloads»)';if($('#resetDir'))$('#resetDir').disabled=!SAVE.dir;};
   updWhere();
+  try{$('#teacherMail').value=(await DB.sget('teacherMail'))||'';}catch(e){}
+  $('#teacherMail').oninput=e=>{try{DB.sput('teacherMail',e.target.value.trim()||null);}catch(_){}};
   if($('#pickDir'))$('#pickDir').onclick=async()=>{
     try{
       const h=await window.showDirectoryPicker({id:'podcast-speicher',mode:'readwrite',startIn:'documents'});
@@ -2488,7 +2723,11 @@ const HELP=[
  ['#segList .segnum','Nummer','Die Reihenfolge im Podcast.'],
  ['#segList .seg','Abschnitt','Ein Teil eures Podcasts mit Titel, Sprecher, Dauer und Stichworten.'],
  ['#addSeg','Abschnitt hinzufügen','Fügt einen neuen, leeren Abschnitt am Ende des Ablaufs hinzu.'],
- ['#exampleSeg','Beispiel-Ablauf','Fügt einen fertigen Beispiel-Ablauf ein (Begrüssung, Thema, Interview, Quiz, Verabschiedung). Den könnt ihr dann anpassen.'],
+ ['#exampleSeg','Vorlage wählen','Füllt euren Ablauf mit einer Vorlage: Klassischer Podcast, Interview, Nachrichten, Buchtipp, Hörspiel oder «Ich in einer Minute». Danach könnt ihr alles anpassen.'],
+ ['#mailPlan','Planung schicken','Öffnet eine E-Mail mit eurer ganzen Planung. Ihr müsst sie nur noch abschicken. Die Adresse der Lehrperson steht in den Einstellungen.'],
+ ['#coverCv','Cover','Hier zeichnet ihr das Bild für euren Podcast. Es wird im Projekt gespeichert.'],
+ ['#coverCols','Farben','Wählt eine Farbe für den Stift.'],
+ ['#coverErase','Radierer','Damit malt ihr weiss – zum Wegradieren.'],
  ['#segSum','Geplante Länge','So lange wird euer Podcast ungefähr, wenn ihr alle Minuten zusammenzählt.'],
  ['#plNotes','Notizen','Platz für alles andere: Ideen, Interviewfragen, Witze, wichtige Wörter …'],
  ['#drop','Dateien hochladen','Zieht Dateien hierher oder klickt auf «auswählen»: PDF, Bilder, Texte oder Geräusche (MP3). Geräusche könnt ihr später im Schnitt einfügen.'],
@@ -2589,6 +2828,11 @@ const HELP=[
  ['#edDel','Teil entfernen','Nimmt den Teil aus der Zeitleiste. Die Aufnahme selbst bleibt erhalten.'],
  ['#editor','Teil bearbeiten','Hier bearbeitet ihr den Teil, den ihr in der Zeitleiste angeklickt habt.'],
  ['#exportWav','Als WAV speichern','Speichert den fertigen Podcast als Audio-Datei im Ordner «Downloads».'],
+ ['#finCheck','Fertig-Check','Die App prüft, ob ein Intro und ein Outro da sind, ob Aufnahmen zu leise sind und ob es lange Pausen gibt.'],
+ ['label:has(#optLoud)','Lautstärke angleichen','Macht den fertigen Podcast gleichmässig laut. Zu leise Stellen werden lauter, nichts übersteuert.'],
+ ['label:has(#optDuck)','Musik leiser beim Sprechen','Musik und Geräusche in Spur 2 und 3 werden automatisch leiser, solange jemand spricht.'],
+ ['#edPause','Lange Pausen kürzen','Sucht in dieser Aufnahme Pausen, die länger als 1,5 Sekunden sind, und kürzt sie auf eine kurze Atempause.'],
+ ['#exportCover','Cover speichern','Speichert euer gezeichnetes Cover als Bild-Datei.'],
  ['#zip2','Ganzes Projekt speichern','Speichert alles als Projektdatei (.alpod) – zum Weiterarbeiten oder Abgeben.'],
 ];
 const HELP_NAV='#helpBtn, .tabs [data-step], [data-go], .subtabs [data-rp], .studiobar [data-rp], #btnHome, [data-open], [data-tut], #tutModal, #modal';
@@ -2672,7 +2916,7 @@ document.addEventListener('keydown',e=>{
 /* =============== Start =============== */
 if(!hasMic)$('#browserHint').textContent='Hinweis: In diesem Browser funktioniert die Aufnahme nicht. Am besten Google Chrome oder Microsoft Edge verwenden.';
 renderStart();
-window.__podcast={get P(){return P},audio,S,R,LOOPB,JINGLES,total1:()=>total1()};
+window.__podcast={get P(){return P},audio,S,R,LOOPB,JINGLES,total1:()=>total1(),duckCurve,speechTimeline,longPauses,renderMix,renderCut,uid};
 }
 </script>
 </body>

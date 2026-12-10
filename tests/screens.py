@@ -17,7 +17,7 @@ async def main():
             await pg.click('#start [data-settings]'); await pg.wait_for_timeout(200); await pg.click('.changelog summary')
             reach = await pg.evaluate("(()=>{const m=document.querySelector('.mbox');m.scrollTop=99999;const r=document.querySelector('#mBtns button').getBoundingClientRect();return r.bottom<=innerHeight&&r.top>=0})()")
             res.append(('einstellungen_fertig_erreichbar', reach)); await pg.click('#mBtns button')
-            await pg.fill('#newName','Test'); await pg.click('#btnNew'); await pg.wait_for_timeout(300); await pg.click('#exampleSeg')
+            await pg.fill('#newName','Test'); await pg.click('#btnNew'); await pg.wait_for_timeout(300); await pg.click('#exampleSeg'); await pg.wait_for_timeout(200); await pg.click('.tplbtn[data-tpl=podcast]'); await pg.wait_for_timeout(200)
             for st in ['plan','rec','cut']:
                 await pg.click(f'.tabs [data-step={st}]'); await pg.wait_for_timeout(500)
                 if st=='rec':

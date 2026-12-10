@@ -139,5 +139,46 @@
     }
    ]
   }
+ },
+ "0.24": {
+  "datei": "0.24.alpod",
+  "browser": "0.24_browser.json",
+  "erwartet": {
+   "name": "Altstand 0.24",
+   "abschnitte": 5,
+   "thema": "",
+   "recordings": [
+    {
+     "name": "Begrüssung",
+     "dur": 1.58
+    }
+   ],
+   "timeline": [
+    {
+     "src": "rec",
+     "at": 0,
+     "len": 1.58
+    },
+    {
+     "src": "j:intro",
+     "at": 1.5789569160997732,
+     "len": 3.2
+    }
+   ],
+   "track2": [
+    {
+     "src": "j:intro",
+     "at": 0
+    }
+   ],
+   "track3": [
+    {
+     "src": "j:intro",
+     "at": 0
+    }
+   ],
+   "cover": true,
+   "vorlage": "podcast"
+  }
  }
 }
