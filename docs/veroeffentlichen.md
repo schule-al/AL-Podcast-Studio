@@ -18,7 +18,7 @@ Mit einem kostenlosen GitHub-Konto funktioniert GitHub Pages nur bei **öffentli
 1. Lizenz ist entschieden (28.11.2026): «frei nutzbar für Schulen», CC BY-NC 4.0, siehe `LICENSE`. Schullogo und -name sind ausgenommen.
 2. Auf GitHub im Repository: **Settings › General**, ganz unten «Danger Zone», dann **Change visibility › Make public**.
 3. **Settings › Pages**: bei *Source* «Deploy from a branch», Branch `main`, Ordner `/ (root)`, *Save*.
-4. 1–2 Minuten warten, dann https://mrprimeminister6.github.io/AL-Podcast-Studio/ öffnen und testen: Startseite, «App öffnen», Mikrofon-Freigabe, Aufnahme, Projekt speichern.
+4. 1–2 Minuten warten, dann https://schule-al.github.io/AL-Podcast-Studio/ öffnen und testen: Startseite, «App öffnen», Mikrofon-Freigabe, Aufnahme, Projekt speichern.
 5. Optional: Auf der Startseite des Repositorys rechts beim Zahnrad (*About*) die Website-Adresse eintragen und «Use your GitHub Pages website» anhaken.
 
 ## Gut zu wissen

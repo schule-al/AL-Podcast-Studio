@@ -18,8 +18,8 @@ Sobald das Repository öffentlich und GitHub Pages eingeschaltet ist, gibt es zw
 
 | Für wen | Adresse |
 |---|---|
-| Startseite (Lehrpersonen, Eltern) – mit Bildern, «App öffnen» und «Herunterladen» | https://mrprimeminister6.github.io/AL-Podcast-Studio/ |
-| Direkt zur App (z.B. für die Kinder) | https://mrprimeminister6.github.io/AL-Podcast-Studio/dist/AL-Podcast-Studio.html |
+| Startseite (Lehrpersonen, Eltern) – mit Bildern, «App öffnen» und «Herunterladen» | https://schule-al.github.io/AL-Podcast-Studio/ |
+| Direkt zur App (z.B. für die Kinder) | https://schule-al.github.io/AL-Podcast-Studio/dist/AL-Podcast-Studio.html |
 
 Die Startseite (`index.html`) liest die Versionsnummer selbst aus `CHANGELOG.md` – sie muss bei neuen Versionen nicht angepasst werden. Die Datei `.nojekyll` sorgt dafür, dass GitHub alles unverändert ausliefert. Schritte zum Einschalten: [docs/veroeffentlichen.md](docs/veroeffentlichen.md).
 
