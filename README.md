@@ -1,5 +1,7 @@
 # AL-Podcast-Studio
 
+![Titelbild](docs/bilder/titelbild.jpg)
+
 Eine einfache Podcast-App für Schulkinder – entwickelt mit Claude am Schulhaus Altstetterstrasse, Zürich.
 Aktuelle Version: **Alpha 0.22** (Änderungen: [CHANGELOG.md](CHANGELOG.md))
 
