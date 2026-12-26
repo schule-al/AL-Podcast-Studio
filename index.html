@@ -72,6 +72,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-betw
  .step:nth-child(even) .txt{order:0}
 }
 </style>
+<script src="https://schule-al.github.io/status.js" defer></script>
 </head>
 <body>
 <header class="studio">
@@ -101,12 +102,13 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-betw
   <div>
    <div class="onair"><i></i>ON AIR</div>
    <h1>AL-Podcast-Studio</h1>
-   <p class="lead">Plant, nehmt auf und schneidet euren eigenen Podcast. Läuft direkt im Browser, ohne Installation und ohne Konto.</p>
+   <p class="lead">Die Kinder planen einen eigenen Podcast, nehmen ihn auf und schneiden ihn zur fertigen Tondatei. Die App läuft im Browser, ohne Installation und ohne Konto.</p>
+      <div class="al-status-box" data-app="AL-Podcast-Studio"><span class="al-status">Alpha · in Entwicklung</span><span>Wir sind noch dran. Die App wurde noch nicht mit Kindern getestet, Fehler sind möglich.</span></div>
    <div class="actions">
     <a class="btn primary" href="dist/AL-Podcast-Studio.html"><svg viewBox="0 0 24 24" width="1.1em" height="1.1em" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true" style="vertical-align:-.18em"><path d="M7 5l12 7-12 7z"/></svg> App öffnen</a>
     <a class="btn ghost" href="dist/AL-Podcast-Studio.html" download="AL-Podcast-Studio.html">Herunterladen</a>
    </div>
-   <p class="meta"><span id="ver">Alpha-Version</span> · für Chrome und Edge · <a href="https://github.com/schule-al/AL-Podcast-Studio/blob/main/CHANGELOG.md">Was ist neu?</a></p>
+   <p class="meta"><span id="ver">Version</span> · für Chrome und Edge · <a href="https://github.com/schule-al/AL-Podcast-Studio/blob/main/CHANGELOG.md">Was ist neu?</a></p>
   </div>
  </div>
 </header>
@@ -115,7 +117,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-betw
 <section class="steps">
  <div class="wrap">
   <h2>In drei Schritten zum Podcast</h2>
-  <p>Oben in der App sind die drei Schritte immer sichtbar. Ihr könnt jederzeit zurückspringen und etwas ändern.</p>
+  <p>Die drei Schritte sind in der App immer sichtbar. Die Kinder können jederzeit zurückspringen und etwas ändern.</p>
 
   <article class="step plan">
    <div class="txt">
@@ -131,7 +133,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-betw
    <div class="txt">
     <span class="num">2</span>
     <h3>Aufnehmen</h3>
-    <p>Zuerst die Einstellungen prüfen, dann ab ins Aufnahme-Studio: Abschnitt wählen, Stichworte lesen, Aufnahme starten.</p>
+    <p>Die Kinder prüfen zuerst das Mikrofon. Dann wählen sie einen Abschnitt, lesen ihre Stichworte und starten die Aufnahme.</p>
     <ul><li>Timer zeigt die geplante Zeit</li><li>Dezente Stimm-Klänge, Stimmhöhe</li><li>Mithören nur mit Headset</li></ul>
    </div>
    <figure class="shot"><img src="docs/bilder/aufnehmen.png" alt="Aufnahme-Studio: links der Ablauf, rechts Timer, Stichworte und der rote Knopf Aufnahme starten" width="1366" height="768" loading="lazy"></figure>
@@ -155,7 +157,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-betw
   <dl>
    <div><dt>Browser</dt><dd>Am besten Chrome oder Edge auf einem Laptop oder Tablet.</dd></div>
    <div><dt>Headset</dt><dd>Zum Mithören beim Aufnehmen braucht es Kopfhörer, sonst pfeift es.</dd></div>
-   <div><dt>Speichern</dt><dd>Projekte bleiben auf eurem Gerät. Am Ende der Lektion mit «Projekt speichern» als .alpod-Datei sichern, zum Beispiel in OneDrive.</dd></div>
+   <div><dt>Speichern</dt><dd>Projekte bleiben auf dem Gerät. Am Ende der Lektion mit «Projekt speichern» als .alpod-Datei sichern, zum Beispiel in OneDrive.</dd></div>
    <div><dt>Ohne Internet</dt><dd>Wer die Datei herunterlädt, kann sie per Doppelklick öffnen und auch offline arbeiten.</dd></div>
   </dl>
  </div>
@@ -170,7 +172,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-betw
 </footer>
 <script>
 // Versionsnummer aus CHANGELOG.md lesen, damit diese Seite nie von Hand angepasst werden muss
-fetch('CHANGELOG.md').then(r=>r.ok?r.text():'').then(t=>{const m=t.match(/^##\s+((?:Alpha|Beta|Version)\s+[\d.]+)/m);if(m)document.getElementById('ver').textContent=m[1]}).catch(()=>{});
+fetch('CHANGELOG.md').then(r=>r.ok?r.text():'').then(t=>{const m=t.match(/^##\s+((?:Alpha|Beta|Version)\s+[\d.]+)/m);if(m)document.getElementById('ver').textContent=m[1].replace(/^(Alpha|Beta)\s+/,'Version ')}).catch(()=>{});
 </script>
 </body>
 </html>
